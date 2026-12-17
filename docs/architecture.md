@@ -4,9 +4,9 @@
 
 | 位置 | 职责 |
 |---|---|
-| `src/adaptive_rag/` | Python 包。当前可导入并读取安装版本 |
+| `src/adaptive_rag/retrieval/` | 单篇切分 `chunk_markdown`，整库读取与去重 `load_knowledge` |
 | `knowledge/` | 版本化的 Markdown 演示政策，作为开发和测试的共同输入 |
-| `tests/` | 从仓库外验证安装结果，后续按功能添加测试 |
+| `tests/` | 验证包安装、真实样例切分、重叠边界、稳定编号和去重 |
 | `docs/` | 记录技术路线、设计和实测结果 |
 | `environment.yml` | 定义开发环境及 Python 版本 |
 | `pyproject.toml` | 定义包元数据、开发依赖、pytest 与 Ruff 配置 |
@@ -19,7 +19,7 @@
 回答      问题 + 候选片段 → 模型生成 → 校验引用 → 回答与出处
 ```
 
-先建立一条可逐步检查的检索链路。切分和检索放在 `retrieval/`，模型适配放在 `providers/`，等各自开始实现时再创建。工作流、工具、评测与前端按路线逐步加入。
+当前已完成[文档到片段](chunking.md)。`load_knowledge` 返回有序的 `list[Chunk]`，下一步用片段正文构建向量，保留对应的来源字段。模型适配计划放在 `providers/`。工作流、工具、评测与前端按路线逐步加入。
 
 ## 作为验收样例的包邮问题
 

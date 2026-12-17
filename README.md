@@ -2,7 +2,7 @@
 
 面向电商客服的自适应检索问答项目。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线，从一个能追溯到原文的政策问答开始，逐步实现混合检索、策略路由、工具调用和评测。
 
-当前处于 **Phase 1 基础 RAG**。已建立 Python 包、开发环境和安装测试。文档切分、检索与生成尚未实现。
+当前处于 **Phase 1 基础 RAG**。已实现 Markdown 解析、切分和精确去重。向量检索与回答生成尚未实现。
 
 ## 安装与验证
 
@@ -30,4 +30,10 @@ python -m ruff format --check .
 
 这个问题涉及[配送说明](knowledge/shipping.md)里的地区与费用条款，以及[包邮券规则](knowledge/coupons.md)。第一阶段要能追踪每段证据来自哪个文件、哪个标题，并让答案引用到具体片段。
 
-参见[项目架构](docs/architecture.md)、[开发路线](docs/roadmap.md)、[开发约定](AGENTS.md)和[来源说明](NOTICE.md)。
+在项目根目录运行示例，查看 3 份政策生成的 11 个片段。留意 `shipping_6c5f3232_00` 和 `shipping_6c5f3232_01` 分别能回答什么。
+
+```powershell
+python examples/inspect_chunks.py
+```
+
+参见[切分示例与源码导读](docs/chunking.md)、[项目架构](docs/architecture.md)、[开发路线](docs/roadmap.md)、[开发约定](AGENTS.md)和[来源说明](NOTICE.md)。
