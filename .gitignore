@@ -1,0 +1,40 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+config.toml
+*.key
+*.pem
+secrets.json
+credentials.json
+
+# Python, editors and build output
+.venv/
+venv/
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Model weights, generated indexes, logs and local sessions
+/models/
+/data/
+/logs/
+/.cache/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.bin
+*.db
+*.sqlite*
+*.log
+node_modules/

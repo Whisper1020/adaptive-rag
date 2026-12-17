@@ -1,0 +1,8 @@
+name: adaptive-rag-dev
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools>=75
+  - wheel
+variables:
+  PYTHONNOUSERSITE: "1"
