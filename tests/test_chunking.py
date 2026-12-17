@@ -16,7 +16,8 @@ def test_shipping_sections_separate_region_from_fee():
     assert "8 元偏远附加费" in fee.content and "包邮门槛" not in fee.content
     assert fee.chunk_id == "shipping_6c5f3232_01"
     assert fee.document_id == timing.document_id == "shipping_6c5f3232"
-    assert fee.title == fee.category == "shipping"
+    assert fee.title == "配送说明"
+    assert fee.category == "shipping"
     assert fee.source == "shipping.md"
 
 
