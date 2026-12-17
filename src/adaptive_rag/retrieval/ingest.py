@@ -1,10 +1,11 @@
-"""Read the top-level Markdown policies in deterministic order."""
+"""Read policies in deterministic order and keep parents for follow-up context."""
 
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from .chunking import Chunk, Document, parse_markdown, split_markdown
+from ..ingestion.parsers import parser_for
+from ..schemas.document import Chunk, Document
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,18 +39,16 @@ def load_corpus(directory: Path) -> Corpus:
     chunks: dict[str, Chunk] = {}
     seen: set[str] = set()
     for path in sorted(directory.iterdir()):
-        if (
-            path.name.startswith(".")
-            or path.suffix.lower() != ".md"
-            or not path.is_file()
-        ):
+        if path.name.startswith((".", "~$")) or not path.is_file():
             continue
-        text = path.read_text(encoding="utf-8-sig")
-        document = parse_markdown(text, source=path.name)
+        parser = parser_for(path.suffix)
+        if parser is None:
+            continue
+        document, passages = parser.parse(path)
         if document.document_id in documents:
             raise ValueError(f"Duplicate document ID for {path.name}")
         documents[document.document_id] = document
-        for chunk in split_markdown(document):
+        for chunk in passages:
             if chunk.content in seen:
                 continue
             seen.add(chunk.content)

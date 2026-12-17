@@ -1,0 +1,141 @@
+[
+  {
+    "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+    "mode": "chunk",
+    "hits": [
+      [
+        "shipping_6c5f3232_01",
+        0.72691
+      ],
+      [
+        "shipping_cod_9a3c8717_02",
+        0.67784
+      ],
+      [
+        "coupons_2d68704d_01",
+        0.63626
+      ],
+      [
+        "shipping_address_7242689a_01",
+        0.59342
+      ],
+      [
+        "faq_1021b2da_02",
+        0.58917
+      ]
+    ],
+    "sent_ids": [
+      "shipping_6c5f3232_01",
+      "shipping_cod_9a3c8717_02",
+      "coupons_2d68704d_01",
+      "shipping_address_7242689a_01",
+      "faq_1021b2da_02"
+    ],
+    "context_chars": 672,
+    "answer": {
+      "answer": "实付满59元可免基础运费，但包邮券不能抵扣偏远附加费。如果新疆的具体收货地址被判定为偏远地区，仍需支付8元附加费。现有政策未说明该地址是否属于偏远地区，建议填写完整地址后查看结算页是否加收。",
+      "citation_chunk_ids": [
+        "shipping_6c5f3232_01",
+        "coupons_2d68704d_01"
+      ],
+      "refused": false
+    },
+    "tokens": 716
+  },
+  {
+    "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+    "mode": "parent",
+    "hits": [
+      [
+        "shipping_6c5f3232_01",
+        0.72691
+      ],
+      [
+        "shipping_cod_9a3c8717_02",
+        0.67784
+      ],
+      [
+        "coupons_2d68704d_01",
+        0.63626
+      ],
+      [
+        "shipping_address_7242689a_01",
+        0.59342
+      ],
+      [
+        "faq_1021b2da_02",
+        0.58917
+      ]
+    ],
+    "sent_ids": [
+      "shipping_6c5f3232_01",
+      "shipping_cod_9a3c8717_02",
+      "coupons_2d68704d_01",
+      "shipping_address_7242689a_01",
+      "faq_1021b2da_02",
+      "shipping_6c5f3232_00",
+      "shipping_6c5f3232_02",
+      "shipping_6c5f3232_03",
+      "shipping_cod_9a3c8717_01",
+      "shipping_cod_9a3c8717_03",
+      "coupons_2d68704d_00",
+      "coupons_2d68704d_02",
+      "shipping_address_7242689a_02",
+      "shipping_address_7242689a_03",
+      "faq_1021b2da_00",
+      "faq_1021b2da_01",
+      "faq_1021b2da_03"
+    ],
+    "context_chars": 2321,
+    "answer": {
+      "answer": "按配送政策，寄往新疆仍需收取 8 元偏远附加费。订单实付满 59 元免的是基础运费，包邮券不能抵扣这笔附加费。具体订单的费用可在填写完整收货地址后查看结算明细。",
+      "citation_chunk_ids": [
+        "shipping_6c5f3232_01",
+        "shipping_6c5f3232_00",
+        "coupons_2d68704d_01"
+      ],
+      "refused": false
+    },
+    "tokens": 1577
+  },
+  {
+    "query": "包邮券 SHIP0 每个账号每月最多可以领取几张？",
+    "mode": "chunk",
+    "hits": [
+      [
+        "coupons_2d68704d_01",
+        0.68113
+      ],
+      [
+        "membership_plus_ab644d62_01",
+        0.61743
+      ],
+      [
+        "coupons_2d68704d_00",
+        0.6086
+      ],
+      [
+        "promo_stacking_a3820716_01",
+        0.59826
+      ],
+      [
+        "promo_stacking_a3820716_02",
+        0.58355
+      ]
+    ],
+    "sent_ids": [
+      "coupons_2d68704d_01",
+      "membership_plus_ab644d62_01",
+      "coupons_2d68704d_00",
+      "promo_stacking_a3820716_01",
+      "promo_stacking_a3820716_02"
+    ],
+    "context_chars": 726,
+    "answer": {
+      "answer": "现有政策未说明包邮券 SHIP0 每个账号的每月领取上限，无法确认最多能领几张。建议查看 SHIP0 领券页面的活动规则，或联系客服确认。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "tokens": 661
+  }
+]

@@ -1,40 +1,39 @@
-# 项目结构与数据流
+# 一条政策问答如何运行
 
-## 当前边界
-
-| 位置 | 职责 |
-|---|---|
-| `src/adaptive_rag/retrieval/` | 单篇切分 `chunk_markdown`，父子索引 `load_corpus`，只取子块 `load_knowledge` |
-| `knowledge/` | 版本化的 Markdown 演示政策，作为开发和测试的共同输入 |
-| `tests/` | 验证包安装、真实样例切分、重叠边界、稳定编号和去重 |
-| `docs/` | 记录技术路线、设计和实测结果 |
-| `environment.yml` | 定义开发环境及 Python 版本 |
-| `pyproject.toml` | 定义包元数据、开发依赖、pytest 与 Ruff 配置 |
-
-## Phase 1 计划中的数据流
+从 [RAGPipeline.ask](../src/adaptive_rag/pipeline.py) 开始读。问题是「如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？」。要解释回答，依次核对检索器找到了哪些片段、模型实际看到了什么、最终引用了哪些条款。
 
 ```text
-建索引    政策文档 → 按标题切块 → 片段向量 → 带来源的索引
-提问      用户问题 → 问题向量   → 相似度检索 → 候选片段
-回答      问题 + 候选片段 → 模型生成 → 校验引用 → 回答与出处
+启动一次
+  读取目录 → 选择解析器 → Document 与 Chunk → 去重 → 章节加正文 → BGE → 内存矩阵
+每次提问
+  问题 → BGE → 归一化点积 → 排名前五的子块
+                           ↓
+                按需补充同篇片段 → 证据预算
+                           ↓
+            OpenAI Responses → JSON 校验 → 过滤超出证据范围的引用
 ```
 
-当前已完成[文档到片段及父文档展开](chunking.md)。`load_corpus` 分别保存原始文档和去重的子块，`load_knowledge` 仍返回有序的 `list[Chunk]`。构建索引时可比较 `content`、`section_text` 和 `retrieval_text`。命中后可按需展开父文档。后续模型适配计划放在 `providers/`。
+## 1. 从原始文件取得正文
 
-## 其他文件格式的接入思路
+[加载入口](../src/adaptive_rag/retrieval/ingest.py) 对目录第一层按文件名排序。隐藏文件、Word 临时文件、子目录和不支持的扩展名跳过。支持的文件解析出错会提示失败，避免无声丢失政策。
 
-上游 [parse_path](https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/app/retrieval/unstructured_parser.py#L230) 在启用且可加载 Unstructured 时优先调用它，出错时 Markdown 可回退，其他格式会记录警告并跳过。上游的 [elements_to_chunks](https://github.com/JEen-wang/Adaptive-rag/blob/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/app/retrieval/unstructured_parser.py#L129) 忽略页眉、页脚和分页符，遇到标题更新章节，连续正文合并后分窗，表格与有文字的图片单独成块。
+- [Markdown](../src/adaptive_rag/ingestion/parsers/markdown.py) 读取首个一级标题，按一至三级标题分节，节内按 500 字符分窗、相邻窗口重叠 60 字符。详见[切分导读](chunking.md)。
+- [Unstructured](../src/adaptive_rag/ingestion/parsers/unstructured.py) 按需加载。DOCX 利用原生段落和表格。图片、无文本页或混合 PDF 使用 `hi_res`。每页都有文字时先尝试 `fast`。若提取异常、没有文本、标题占字符数至少一半，或连续标题中前一条像完整中文句子，则尝试 `hi_res`。这些启发式规则仍可能漏检或误判。
+- 跳过页眉、页脚及分页符。按章节和页码分开合并正文，保留来源页码和元素类型。表格单独保存，有 HTML 时按行和单元格取文本，没有结构时保留提取结果，不推测列。图片 OCR 会清理汉字间的额外空格。多格式解析仅对部分连续数字做掩码，Markdown 不做脱敏。
+- [Document 与 Chunk](../src/adaptive_rag/schemas/document.py) 分别保存父文档和可引用子块。片段 ID 在整库正文去重之前生成，正文完全重复时只索引第一个来源。
 
-当前只加载 Markdown。将来用带页码和表格的 PDF、DOCX 与扫描件分别验证提取、表格保真和 OCR。保留元素的来源页码、类型和表格结构，先脱敏，再写入父块及子块。长文档按章节或页组建父块，避免提供无关整本材料。检索文本拼装、命中分组和出处记录可以共用。解析失败与跳过的文件应可追踪。
+## 2. 从问题找到子块
 
-## 作为验收样例的包邮问题
+[本地 BGE](../src/adaptive_rag/providers/embeddings.py) 默认在 CPU 上运行。内置政策形成 127 × 512 的 float32 矩阵。[VectorIndex](../src/adaptive_rag/retrieval/vector.py) 检查维度、有限值和零向量，归一化后通过矩阵点积计算余弦相似度。相同分数按原顺序返回。模型对超长输入截断，编码前给出警告。
 
-「实付满 59 元，用包邮券寄到新疆还要付附加费吗？」包含三个判断。
+构建索引和查询使用同一个模型。只对文档侧切换三种文本表示。一个交互进程只建一次索引，修改知识库后需重启。此阶段不做改写、关键词融合或重排。
 
-| 要核对的条件 | 可以回查的章节 |
-|---|---|
-| 政策中对新疆的地区描述 | [配送说明 · 默认时效](../knowledge/shipping.md#默认时效) |
-| 免基础运费的门槛和偏远附加费金额 | [配送说明 · 包邮门槛](../knowledge/shipping.md#包邮门槛) |
-| 包邮券能否抵扣附加费 | [优惠券规则 · 包邮券 SHIP0](../knowledge/coupons.md#包邮券-ship0)、[偏远与岛屿配送补充](../knowledge/shipping_remote.md) |
+## 3. 从子块构造证据
 
-评测时分别记录检索到的片段、模型实际看到的证据和最终引用。两段都来自配送说明时，仅核对文件名无法判断两段是否都被检索到。时效段提供了地区描述，逐个地址的收费规则仍需单独证据。
+[build_context](../src/adaptive_rag/retrieval/context.py) 默认保留命中子块。`parent` 模式先保留排序，再按父文档首次命中顺序补充同篇可检索子块。长于证据预算的文档仅补同章节同页的近邻。所有片段保留独立 ID。包含标题、章节、页码与正文的 JSON 行按字符计数，默认共用 4000 字符预算，包含换行符。放不下的整条跳过。该预算不含系统指令和用户问题，也不等价于模型 Token 数。
+
+## 4. 从证据得到回答
+
+[提示词](../src/adaptive_rag/generation/prompts.py) 将政策视为数据，要求说明不确定的条件。[Responses 适配器](../src/adaptive_rag/providers/openai.py) 使用固定官方端点，关闭重定向并指定 `store=false`。[回答解析](../src/adaptive_rag/generation/answer.py) 做严格字段校验。无证据时不发请求。无效 JSON、正常回答缺少引用、拒答附带引用或越界引用都会返回保守答复。网络或模型响应失败会报告错误。
+
+引用存在性检查只能验证模型使用了允许的编号。条款能否支持具体结论仍需核对原文。例子和局限见[Phase 1 实测](phase1.md)。

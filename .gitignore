@@ -28,6 +28,7 @@ build/
 /models/
 /data/
 /logs/
+/replay.json
 /.cache/
 *.safetensors
 *.onnx

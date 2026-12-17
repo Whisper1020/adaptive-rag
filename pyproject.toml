@@ -4,14 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptive-rag"
-version = "0.1.0"
+version = "0.2.0"
 description = "Adaptive retrieval for e-commerce customer support"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "numpy>=1.26,<3",
+    "httpx>=0.28,<1",
+    "python-dotenv>=1,<2",
+    "pydantic>=2.10,<3",
+]
+
+[project.scripts]
+adaptive-rag = "adaptive_rag.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3,<10", "pytest-asyncio>=1,<2", "ruff>=0.8,<1"]
+bge = ["sentence-transformers==3.4.1", "transformers==4.56.2", "torch==2.9.1"]
+docs = [
+    "unstructured[pdf,docx]==0.18.11",
+    "unstructured-inference==1.0.5",
+    "beautifulsoup4>=4.12,<5",
+    "pypdf>=5,<7",
+    "torchvision==0.24.1",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

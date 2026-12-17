@@ -1,39 +1,70 @@
 # adaptive-rag
 
-面向电商客服的自适应检索问答项目。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线，从一个能追溯到原文的政策问答开始，逐步实现混合检索、策略路由、工具调用和评测。
+一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。当前完成 Phase 1，支持本地检索与 OpenAI 生成。混合检索、工作流、业务工具与网页服务见[后续路线](docs/roadmap.md)。
 
-当前处于 **Phase 1 基础 RAG**。已实现 Markdown 解析、切分、精确去重、带标题的检索文本与短文档父子分块。向量检索与回答生成尚未实现。
+## 从一个问题开始
 
-## 安装与验证
+> 如果订单实付满 59 元，同时使用包邮券，寄到新疆还收附加费吗？
 
-在项目根目录执行。首次安装用 Conda 创建 Python 3.12 环境，已有该环境时跳过第一行。
+[配送说明](knowledge/shipping.md)把地区归类和收费规则写在不同章节。默认检索的前五个片段找到了收费规则，仍会漏掉地区归类。加上 `--context parent` 可以比较补充同篇证据后，答案和引用发生了什么变化。详见[实测记录](docs/phase1.md)。
+
+## 安装
+
+在仓库根目录用 PowerShell 执行。已安装的电脑日常只需激活环境。首次运行会下载 BGE 模型，后续可用本地缓存。
 
 ```powershell
 conda env create -f environment.yml
 conda activate adaptive-rag-dev
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,bge]"
+python -m adaptive_rag --retrieve-only "包邮券能抵偏远附加费吗？"
 ```
 
-每次开发前激活 `adaptive-rag-dev`。可编辑安装后，修改 `src/adaptive_rag/` 下的 Python 代码可直接生效。以下检查在本地完成，无需 API 密钥或模型权重。
+- 基础包 `pip install -e .` 支持 Markdown 解析、上下文和生成接口。CLI 检索需要 `bge`。开发测试用 `dev`。
+- 默认读取当前目录下 `knowledge/` 的第一层文件。可传 `--knowledge <目录>`，不会递归扫描子目录。内置 39 篇政策均为公开演示数据，见[来源与许可](NOTICE.md)。
+- `--retrieve-only` 不调用 OpenAI。`--offline` 进一步限制为缓存模型并关闭 NLTK 自动下载。首次离线运行前请备齐模型与所需资源。
+
+## 问答与证据
+
+在线模式读取进程环境变量 `OPENAI_API_KEY`，也可通过 `--env-file <路径>` 指定密钥文件。只向 OpenAI 官方 Responses 端点发送系统提示词、本次问题和预算内证据，使用 `gpt-6.2-sol`。每次问答可能产生费用，请勿输入真实订单或敏感数据。
 
 ```powershell
-python -c "import adaptive_rag; print(adaptive_rag.__version__, adaptive_rag.__file__)"
+python -m adaptive_rag --trace "包邮券能抵偏远附加费吗？"
+python -m adaptive_rag --context parent --trace "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？"
+python -m adaptive_rag --offline --json "NEW10 满多少能用？"
+```
+
+省略问题可连续提问，输入 `/quit` 退出。同一进程复用内存索引，每次提问独立，重启后重新索引。也可使用安装后的 `adaptive-rag` 命令。
+
+| 参数 | 默认值 | 作用 |
+|---|---|---|
+| `--text-mode` | `section` | `body` 纯正文、`section` 章节与正文、`full` 加上文档标题 |
+| `--top-k` | 5 | 按向量相似度取前 K 个子块 |
+| `--context` | `chunk` | `parent` 可补充同篇政策的其他片段 |
+| `--max-context-chars` | 4000 | 限制序列化后的证据字符数，完整保留可容纳的片段 |
+| `--trace` | 关闭 | 同时显示排名和实际证据 |
+| `--json` | 关闭 | 输出命中、预算内证据、回答和来源，便于程序检查 |
+
+## 可选的多格式解析
+
+```powershell
+python -m pip install -e ".[bge,docs]"
+python -m nltk.downloader punkt_tab averaged_perceptron_tagger_eng
+python examples/inspect_documents.py .\samples\policy.pdf .\samples\policy.docx
+```
+
+最后一行的文件路径请替换为本机样本。DOCX 用原生解析，PDF 和常用图片的高分辨率解析依赖 Poppler、Tesseract 及 `chi_sim`、`eng` 语言包。将命令行工具加入 PATH，运行 `pdftoppm -v` 和 `tesseract --list-langs` 核对。首次版面解析还需要本地 YOLOX 权重或可下载权重的网络。解析失败会报告出错文件。输入应为可信的公开政策，简单掩码无法保证去除所有个人信息。
+
+## 测试与源码
+
+```powershell
 python -m pip check
 python -m pytest -q
 python -m ruff check .
 python -m ruff format --check .
-```
-
-## 从一个问题开始
-
-「实付满 59 元，用包邮券寄到新疆还要付附加费吗？」
-
-这个问题涉及[配送说明](knowledge/shipping.md)里的地区与费用条款，以及[包邮券规则](knowledge/coupons.md)。第一阶段要能追踪每段证据来自哪个文件、哪个标题，并让答案引用到具体片段。
-
-在项目根目录运行示例，查看 3 份政策生成的 11 个片段。示例还会展示带标题的检索文本，模拟命中「包邮门槛」后展开配送政策。请区分命中的子块和额外提供的上下文。
-
-```powershell
 python examples/inspect_chunks.py
+python examples/check_phase1.py
 ```
 
-参见[切分示例与源码导读](docs/chunking.md)、[项目架构](docs/architecture.md)、[开发路线](docs/roadmap.md)、[开发约定](AGENTS.md)和[来源说明](NOTICE.md)。
+pytest 使用本地测试替身。最后一个脚本需要已缓存的 BGE，默认不调用云端。显式增加 `--live` 才会向 OpenAI 发送 3 次演示请求。
+
+参见[数据流与代码入口](docs/architecture.md)、[切分导读](docs/chunking.md)、[开发约定](AGENTS.md)。
