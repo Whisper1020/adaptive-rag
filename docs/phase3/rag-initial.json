@@ -1,0 +1,2058 @@
+{
+  "part": "rag",
+  "model": "gpt-6.2-sol",
+  "load_ms": 7980.500600000596,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "bge-reranker-base",
+  "multi_context": "parent",
+  "cases": {
+    "r058": {
+      "query": "跨境购能七天无理由吗？清关多久？",
+      "R-A": {
+        "hits": [
+          {
+            "id": "cross_border_60f6605a_02",
+            "rank": 1,
+            "score": 0.9987748265266418,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 2,
+            "score": 0.9815264344215393,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_01",
+            "rank": 3,
+            "score": 0.9681839346885681,
+            "source": "rerank"
+          },
+          {
+            "id": "cross_border_60f6605a_01",
+            "rank": 4,
+            "score": 0.8370187878608704,
+            "source": "rerank"
+          },
+          {
+            "id": "return_apparel_bef262ac_01",
+            "rank": 5,
+            "score": 0.7762126922607422,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01"
+        ],
+        "chars": 754,
+        "ms": 3500.109700000394,
+        "answer": {
+          "answer": "跨境商品不支持 7 天无理由退货。如有质量问题，须在签收后 7 日内申请退货。保税仓发货的商品通常需要 3–7 天清关，需提供身份证信息；具体订单的清关时间以实际进度为准。",
+          "citation_chunk_ids": [
+            "cross_border_60f6605a_02",
+            "cross_border_60f6605a_01"
+          ],
+          "refused": false
+        },
+        "grade": {
+          "relevant": true,
+          "sufficient": true,
+          "missing_aspect": "",
+          "rationale": "跨境商品不适用七天无理由退货；保税仓发货通常需3–7天清关，并须提供身份证信息。"
+        },
+        "calls": [
+          {
+            "stage": "fixed",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 758,
+            "ms": 2980.3164999993896
+          },
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 645,
+            "ms": 1928.407100000186
+          }
+        ]
+      },
+      "R-B": {
+        "hits": [
+          {
+            "id": "cross_border_60f6605a_02",
+            "rank": 1,
+            "score": 0.9987748265266418,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 2,
+            "score": 0.9815264344215393,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_01",
+            "rank": 3,
+            "score": 0.9681839346885681,
+            "source": "rerank"
+          },
+          {
+            "id": "cross_border_60f6605a_01",
+            "rank": 4,
+            "score": 0.8370187878608704,
+            "source": "rerank"
+          },
+          {
+            "id": "return_apparel_bef262ac_01",
+            "rank": 5,
+            "score": 0.7762126922607422,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01",
+          "cross_border_60f6605a_03",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_05",
+          "return_apparel_bef262ac_02",
+          "return_apparel_bef262ac_03"
+        ],
+        "chars": 1652,
+        "ms": 519.996999999421,
+        "answer": null,
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "非保税仓发货（如海外直邮）的跨境订单通常需要多久清关",
+          "rationale": "证据明确跨境商品不适用七天无理由退货，但通常3–7天的清关时长仅适用于保税仓发货，不能推及其他发货方式。"
+        },
+        "calls": [
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1177,
+            "ms": 2314.5487000001594
+          }
+        ]
+      },
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "generate",
+          "verify"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.99,
+            "rationale": "询问跨境购七天无理由退货政策和一般清关时效。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.99,
+            "rationale": "询问跨境购七天无理由退货政策和一般清关时效。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.99,
+          "rationale": "需分别查证跨境购七天无理由退货的适用规则和一般清关时效，不涉及实时订单状态。",
+          "complexity": "multi_hop"
+        },
+        "reason": null,
+        "stop": "sufficient",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "跨境购能七天无理由吗？清关多久？",
+            "grade_status": "insufficient",
+            "new_hits": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01"
+            ],
+            "context_ms": 0.20419999964360613,
+            "evidence_ids": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03"
+            ],
+            "accumulated": 5,
+            "evidence_count": 11,
+            "grade_ms": 2091.3470999985293,
+            "grade": {
+              "relevant": true,
+              "sufficient": false,
+              "missing_aspect": "非保税仓发货的跨境购订单通常需要多久清关",
+              "rationale": "证据明确跨境商品不适用七天无理由退货，但清关通常需3–7天仅适用于保税仓发货，不能推及其他发货方式。"
+            },
+            "feedback_ms": 1436.562099999719,
+            "hits": [
+              {
+                "id": "cross_border_60f6605a_02",
+                "rank": 1,
+                "score": 0.9987748265266418,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 2,
+                "score": 0.9815264344215393,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_01",
+                "rank": 3,
+                "score": 0.9681839346885681,
+                "source": "rerank"
+              },
+              {
+                "id": "cross_border_60f6605a_01",
+                "rank": 4,
+                "score": 0.8370187878608704,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_01",
+                "rank": 5,
+                "score": 0.7762126922607422,
+                "source": "rerank"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "query": "非保税仓发货的跨境购订单，通常需要多长时间完成清关？",
+            "grade_status": "insufficient",
+            "new_hits": [
+              "shipping_6c5f3232_00",
+              "repair_onsite_ede3d888_03",
+              "invoice_vat_d600f1a3_01"
+            ],
+            "context_ms": 0.291900001684553,
+            "evidence_ids": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "shipping_6c5f3232_00",
+              "repair_onsite_ede3d888_03",
+              "invoice_vat_d600f1a3_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03",
+              "shipping_6c5f3232_01",
+              "shipping_6c5f3232_02",
+              "shipping_6c5f3232_03",
+              "repair_onsite_ede3d888_01",
+              "repair_onsite_ede3d888_02",
+              "invoice_vat_d600f1a3_00",
+              "invoice_vat_d600f1a3_02",
+              "invoice_vat_d600f1a3_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "shipping_6c5f3232_00",
+              "repair_onsite_ede3d888_03",
+              "invoice_vat_d600f1a3_01",
+              "shipping_6c5f3232_01",
+              "shipping_6c5f3232_02",
+              "shipping_6c5f3232_03",
+              "repair_onsite_ede3d888_01",
+              "repair_onsite_ede3d888_02",
+              "invoice_vat_d600f1a3_00",
+              "invoice_vat_d600f1a3_02",
+              "invoice_vat_d600f1a3_03"
+            ],
+            "accumulated": 8,
+            "evidence_count": 22,
+            "grade_ms": 2537.53289999986,
+            "grade": {
+              "relevant": true,
+              "sufficient": false,
+              "missing_aspect": "非保税仓发货的跨境购订单（如海外直邮）的通常清关时效",
+              "rationale": "证据明确跨境商品不适用七天无理由退货，但通常3–7天的清关时效仅适用于保税仓发货，不能推及其他发货方式。"
+            },
+            "feedback_ms": 2596.72479999972,
+            "hits": [
+              {
+                "id": "cross_border_60f6605a_01",
+                "rank": 1,
+                "score": 0.9893566966056824,
+                "source": "rerank"
+              },
+              {
+                "id": "cross_border_60f6605a_02",
+                "rank": 2,
+                "score": 0.9820936322212219,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_6c5f3232_00",
+                "rank": 3,
+                "score": 0.6590189933776855,
+                "source": "rerank"
+              },
+              {
+                "id": "repair_onsite_ede3d888_03",
+                "rank": 4,
+                "score": 0.277161568403244,
+                "source": "rerank"
+              },
+              {
+                "id": "invoice_vat_d600f1a3_01",
+                "rank": 5,
+                "score": 0.2027745246887207,
+                "source": "rerank"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "query": "跨境购非保税仓发货（如海外直邮）订单的常规清关时效是多少？",
+            "grade_status": "sufficient",
+            "new_hits": [
+              "shipping_cod_9a3c8717_01",
+              "missing_wrong_item_3dcbac87_01"
+            ],
+            "context_ms": 0.2313999993930338,
+            "evidence_ids": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "shipping_6c5f3232_00",
+              "repair_onsite_ede3d888_03",
+              "invoice_vat_d600f1a3_01",
+              "shipping_cod_9a3c8717_01",
+              "missing_wrong_item_3dcbac87_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03",
+              "shipping_6c5f3232_01",
+              "shipping_6c5f3232_02",
+              "shipping_6c5f3232_03",
+              "repair_onsite_ede3d888_01",
+              "repair_onsite_ede3d888_02",
+              "invoice_vat_d600f1a3_00",
+              "invoice_vat_d600f1a3_02",
+              "invoice_vat_d600f1a3_03",
+              "shipping_cod_9a3c8717_02",
+              "shipping_cod_9a3c8717_03",
+              "missing_wrong_item_3dcbac87_02"
+            ],
+            "skipped_ids": [
+              "missing_wrong_item_3dcbac87_03"
+            ],
+            "new_evidence": [
+              "shipping_cod_9a3c8717_01",
+              "missing_wrong_item_3dcbac87_01",
+              "shipping_cod_9a3c8717_02",
+              "shipping_cod_9a3c8717_03",
+              "missing_wrong_item_3dcbac87_02"
+            ],
+            "accumulated": 10,
+            "evidence_count": 27,
+            "grade_ms": 2210.104300000239,
+            "grade": {
+              "relevant": true,
+              "sufficient": true,
+              "missing_aspect": "",
+              "rationale": "《跨境购须知》明确跨境商品不适用七天无理由退货，保税仓发货通常需3–7天清关，且清关需提供身份证信息。"
+            },
+            "hits": [
+              {
+                "id": "cross_border_60f6605a_01",
+                "rank": 1,
+                "score": 0.9635956287384033,
+                "source": "rerank"
+              },
+              {
+                "id": "cross_border_60f6605a_02",
+                "rank": 2,
+                "score": 0.9537602066993713,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_6c5f3232_00",
+                "rank": 3,
+                "score": 0.7348371744155884,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_cod_9a3c8717_01",
+                "rank": 4,
+                "score": 0.2401733547449112,
+                "source": "rerank"
+              },
+              {
+                "id": "missing_wrong_item_3dcbac87_01",
+                "rank": 5,
+                "score": 0.19345486164093018,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01",
+          "shipping_6c5f3232_00",
+          "repair_onsite_ede3d888_03",
+          "invoice_vat_d600f1a3_01",
+          "shipping_cod_9a3c8717_01",
+          "missing_wrong_item_3dcbac87_01",
+          "cross_border_60f6605a_03",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_05",
+          "return_apparel_bef262ac_02",
+          "return_apparel_bef262ac_03",
+          "shipping_6c5f3232_01",
+          "shipping_6c5f3232_02",
+          "shipping_6c5f3232_03",
+          "repair_onsite_ede3d888_01",
+          "repair_onsite_ede3d888_02",
+          "invoice_vat_d600f1a3_00",
+          "invoice_vat_d600f1a3_02",
+          "invoice_vat_d600f1a3_03",
+          "shipping_cod_9a3c8717_02",
+          "shipping_cod_9a3c8717_03",
+          "missing_wrong_item_3dcbac87_02"
+        ],
+        "checks": [
+          {
+            "status": "supported",
+            "complete": true,
+            "span_count": 0
+          }
+        ],
+        "validations": [
+          "valid"
+        ],
+        "corrected": false,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 267,
+            "ms": 1823.1123999994452
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 222,
+            "ms": 2087.496599999213
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1171,
+            "ms": 2091.3082999995822
+          },
+          {
+            "stage": "feedback",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 252,
+            "ms": 1436.3266000000294
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1998,
+            "ms": 2537.492999999813
+          },
+          {
+            "stage": "feedback",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 285,
+            "ms": 2596.632299999328
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 2344,
+            "ms": 2210.0405000001047
+          },
+          {
+            "stage": "generate",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 2447,
+            "ms": 2756.610599999476
+          },
+          {
+            "stage": "check",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 2476,
+            "ms": 2322.290600000997
+          }
+        ],
+        "usage": {
+          "requests": 9,
+          "success": 9,
+          "failed": 0,
+          "known_tokens": 11462,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.8826000012049917,
+          "classify": 1823.4575000005862,
+          "route": 2088.4525000001304,
+          "multi": 12420.115299999452,
+          "generate": 2756.8339000008564,
+          "verify": 2322.4145000003773,
+          "total": 21424.014300000636
+        },
+        "answer": {
+          "answer": "跨境商品不支持 7 天无理由退货。如有质量问题，须在签收后 7 天内申请。保税仓发货的商品通常需要 3–7 天清关，需提供身份证信息；具体订单的清关时间无法仅凭这一常规时效确定。",
+          "citation_chunk_ids": [
+            "cross_border_60f6605a_02",
+            "cross_border_60f6605a_01"
+          ],
+          "refused": false
+        },
+        "failures": []
+      }
+    },
+    "xinjiang": {
+      "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+      "R-A": {
+        "hits": [
+          {
+            "id": "coupons_2d68704d_01",
+            "rank": 1,
+            "score": 0.9990405440330505,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_6c5f3232_01",
+            "rank": 2,
+            "score": 0.998766303062439,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_cod_9a3c8717_02",
+            "rank": 3,
+            "score": 0.9405372142791748,
+            "source": "rerank"
+          },
+          {
+            "id": "faq_1021b2da_02",
+            "rank": 4,
+            "score": 0.8805482387542725,
+            "source": "rerank"
+          },
+          {
+            "id": "promo_stacking_a3820716_02",
+            "rank": 5,
+            "score": 0.8651553988456726,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "coupons_2d68704d_01",
+          "shipping_6c5f3232_01",
+          "shipping_cod_9a3c8717_02",
+          "faq_1021b2da_02",
+          "promo_stacking_a3820716_02"
+        ],
+        "chars": 665,
+        "ms": 3011.884599998666,
+        "answer": {
+          "answer": "订单实付满59元免基础运费，但包邮券不能抵扣偏远附加费。如果您的新疆收货地址被划为偏远地区，仍需支付8元附加费。现有政策未列明该地址是否属于偏远地区，请填写完整地址后查看结算页的运费明细。",
+          "citation_chunk_ids": [
+            "coupons_2d68704d_01",
+            "shipping_6c5f3232_01"
+          ],
+          "refused": false
+        },
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "配送规则中新疆是否属于加收 8 元偏远附加费的地区",
+          "rationale": "证据说明实付满 59 元免基础运费，且包邮券不能抵扣偏远附加费，但未说明新疆是否属于该附加费的适用地区。"
+        },
+        "calls": [
+          {
+            "stage": "fixed",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 703,
+            "ms": 2648.773400000209
+          },
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 611,
+            "ms": 3524.0623999998206
+          }
+        ]
+      },
+      "R-B": {
+        "hits": [
+          {
+            "id": "coupons_2d68704d_01",
+            "rank": 1,
+            "score": 0.9990405440330505,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_6c5f3232_01",
+            "rank": 2,
+            "score": 0.998766303062439,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_cod_9a3c8717_02",
+            "rank": 3,
+            "score": 0.9405372142791748,
+            "source": "rerank"
+          },
+          {
+            "id": "faq_1021b2da_02",
+            "rank": 4,
+            "score": 0.8805482387542725,
+            "source": "rerank"
+          },
+          {
+            "id": "promo_stacking_a3820716_02",
+            "rank": 5,
+            "score": 0.8651553988456726,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "coupons_2d68704d_01",
+          "shipping_6c5f3232_01",
+          "shipping_cod_9a3c8717_02",
+          "faq_1021b2da_02",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_02",
+          "shipping_6c5f3232_00",
+          "shipping_6c5f3232_02",
+          "shipping_6c5f3232_03",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_03",
+          "faq_1021b2da_00",
+          "faq_1021b2da_01",
+          "faq_1021b2da_03",
+          "promo_stacking_a3820716_01",
+          "promo_stacking_a3820716_03"
+        ],
+        "chars": 2313,
+        "ms": 363.25769999712065,
+        "answer": null,
+        "grade": {
+          "relevant": true,
+          "sufficient": true,
+          "missing_aspect": "",
+          "rationale": "配送说明明确将新疆列为偏远地区。订单实付满59元仅免基础运费，包邮券不能抵扣偏远附加费，因此仍收8元附加费。"
+        },
+        "calls": [
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1450,
+            "ms": 3215.7355999988795
+          }
+        ]
+      },
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "generate",
+          "verify",
+          "correct",
+          "verify"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问实付满59元且使用包邮券时，寄往新疆是否仍收取配送附加费。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问实付满59元且使用包邮券时，寄往新疆是否仍收取配送附加费。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.98,
+          "rationale": "需结合满59元包邮门槛、包邮券适用规则和新疆地区附加费例外，判断是否仍收费。",
+          "complexity": "multi_hop"
+        },
+        "reason": null,
+        "stop": "sufficient",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+            "grade_status": "sufficient",
+            "new_hits": [
+              "coupons_2d68704d_01",
+              "shipping_6c5f3232_01",
+              "shipping_cod_9a3c8717_02",
+              "faq_1021b2da_02",
+              "promo_stacking_a3820716_02"
+            ],
+            "context_ms": 0.1326000001427019,
+            "evidence_ids": [
+              "coupons_2d68704d_01",
+              "shipping_6c5f3232_01",
+              "shipping_cod_9a3c8717_02",
+              "faq_1021b2da_02",
+              "promo_stacking_a3820716_02",
+              "coupons_2d68704d_00",
+              "coupons_2d68704d_02",
+              "shipping_6c5f3232_00",
+              "shipping_6c5f3232_02",
+              "shipping_6c5f3232_03",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_03",
+              "faq_1021b2da_00",
+              "faq_1021b2da_01",
+              "faq_1021b2da_03",
+              "promo_stacking_a3820716_01",
+              "promo_stacking_a3820716_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "coupons_2d68704d_01",
+              "shipping_6c5f3232_01",
+              "shipping_cod_9a3c8717_02",
+              "faq_1021b2da_02",
+              "promo_stacking_a3820716_02",
+              "coupons_2d68704d_00",
+              "coupons_2d68704d_02",
+              "shipping_6c5f3232_00",
+              "shipping_6c5f3232_02",
+              "shipping_6c5f3232_03",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_03",
+              "faq_1021b2da_00",
+              "faq_1021b2da_01",
+              "faq_1021b2da_03",
+              "promo_stacking_a3820716_01",
+              "promo_stacking_a3820716_03"
+            ],
+            "accumulated": 5,
+            "evidence_count": 17,
+            "grade_ms": 2048.712699999669,
+            "grade": {
+              "relevant": true,
+              "sufficient": true,
+              "missing_aspect": "",
+              "rationale": "配送说明将新疆列为偏远地区，需加收8元附加费。实付满59元免的是基础运费，包邮券也不能抵扣偏远附加费。"
+            },
+            "hits": [
+              {
+                "id": "coupons_2d68704d_01",
+                "rank": 1,
+                "score": 0.9990405440330505,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_6c5f3232_01",
+                "rank": 2,
+                "score": 0.998766303062439,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_cod_9a3c8717_02",
+                "rank": 3,
+                "score": 0.9405372142791748,
+                "source": "rerank"
+              },
+              {
+                "id": "faq_1021b2da_02",
+                "rank": 4,
+                "score": 0.8805482387542725,
+                "source": "rerank"
+              },
+              {
+                "id": "promo_stacking_a3820716_02",
+                "rank": 5,
+                "score": 0.8651553988456726,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "coupons_2d68704d_01",
+          "shipping_6c5f3232_01",
+          "shipping_cod_9a3c8717_02",
+          "faq_1021b2da_02",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_02",
+          "shipping_6c5f3232_00",
+          "shipping_6c5f3232_02",
+          "shipping_6c5f3232_03",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_03",
+          "faq_1021b2da_00",
+          "faq_1021b2da_01",
+          "faq_1021b2da_03",
+          "promo_stacking_a3820716_01",
+          "promo_stacking_a3820716_03"
+        ],
+        "checks": [
+          {
+            "status": "unsupported",
+            "complete": true,
+            "span_count": 1
+          },
+          {
+            "status": "supported",
+            "complete": true,
+            "span_count": 0
+          }
+        ],
+        "validations": [
+          "valid",
+          "valid"
+        ],
+        "corrected": true,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 283,
+            "ms": 2136.418699999922
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 233,
+            "ms": 2116.275099999257
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1450,
+            "ms": 2048.6634999997477
+          },
+          {
+            "stage": "generate",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1550,
+            "ms": 2495.9775999996054
+          },
+          {
+            "stage": "check",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1591,
+            "ms": 2314.201700000922
+          },
+          {
+            "stage": "correct",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1805,
+            "ms": 3120.50679999993
+          },
+          {
+            "stage": "recheck",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1553,
+            "ms": 2703.665600000022
+          }
+        ],
+        "usage": {
+          "requests": 7,
+          "success": 7,
+          "failed": 0,
+          "known_tokens": 8465,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.03290000131528359,
+          "classify": 2136.490299999423,
+          "route": 2116.3620999996056,
+          "multi": 2470.493400000123,
+          "generate": 2496.0833999994065,
+          "verify": 5018.0672999995295,
+          "correct": 3120.667900000626,
+          "total": 17373.88640000063
+        },
+        "answer": {
+          "answer": "按政策，新疆属于偏远地区，仍需收取 8 元偏远附加费。订单实付满 59 元免的是基础运费，包邮券不能抵扣这笔附加费。",
+          "citation_chunk_ids": [
+            "shipping_6c5f3232_00",
+            "shipping_6c5f3232_01",
+            "coupons_2d68704d_01"
+          ],
+          "refused": false
+        },
+        "failures": []
+      }
+    },
+    "custom": {
+      "query": "定制商品超过七天但存在质量问题，还能退货吗？",
+      "R-A": {
+        "hits": [
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 1,
+            "score": 0.9996832609176636,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_04",
+            "rank": 2,
+            "score": 0.9974966645240784,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_01",
+            "rank": 3,
+            "score": 0.9970430731773376,
+            "source": "rerank"
+          },
+          {
+            "id": "return_electronics_ecb5e89c_03",
+            "rank": 4,
+            "score": 0.9896460175514221,
+            "source": "rerank"
+          },
+          {
+            "id": "cross_border_60f6605a_02",
+            "rank": 5,
+            "score": 0.9753223657608032,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_01",
+          "return_electronics_ecb5e89c_03",
+          "cross_border_60f6605a_02"
+        ],
+        "chars": 748,
+        "ms": 4213.028500000291,
+        "answer": {
+          "answer": "可以，但要能证明质量问题，并满足适用的售后时限。定制商品不适用 7 天无理由退货，但破损、错发或与描述严重不符的，不会仅因超过 7 天就不能退。若是数码商品，须在签收后 15 日内提交视频凭证，超期转保修，不能原单退货；若是跨境商品，须在签收后 7 日内申请。具体能否退货，需要确认商品类别、签收日期和质量问题凭证。",
+          "citation_chunk_ids": [
+            "return_policy_2f2e66b9_02",
+            "return_policy_2f2e66b9_04",
+            "return_electronics_ecb5e89c_03",
+            "cross_border_60f6605a_02"
+          ],
+          "refused": false
+        },
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "普通非数码、非跨境定制商品因质量问题申请退货的时限及起算日。",
+          "rationale": "定制商品不适用七天无理由退货，但有质量问题仍可退货。证据只列明了数码和跨境商品的质量退货时限，不能据此判断普通定制商品超过七天后是否仍在申请期限内。"
+        },
+        "calls": [
+          {
+            "stage": "fixed",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 840,
+            "ms": 3771.6792000010173
+          },
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 702,
+            "ms": 2677.6043999998365
+          }
+        ]
+      },
+      "R-B": {
+        "hits": [
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 1,
+            "score": 0.9996832609176636,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_04",
+            "rank": 2,
+            "score": 0.9974966645240784,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_01",
+            "rank": 3,
+            "score": 0.9970430731773376,
+            "source": "rerank"
+          },
+          {
+            "id": "return_electronics_ecb5e89c_03",
+            "rank": 4,
+            "score": 0.9896460175514221,
+            "source": "rerank"
+          },
+          {
+            "id": "cross_border_60f6605a_02",
+            "rank": 5,
+            "score": 0.9753223657608032,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_01",
+          "return_electronics_ecb5e89c_03",
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_05",
+          "return_electronics_ecb5e89c_01",
+          "return_electronics_ecb5e89c_02",
+          "cross_border_60f6605a_01",
+          "cross_border_60f6605a_03"
+        ],
+        "chars": 1669,
+        "ms": 441.3814999988972,
+        "answer": null,
+        "grade": {
+          "relevant": true,
+          "sufficient": true,
+          "missing_aspect": "",
+          "rationale": "定制商品不适用7天无理由退货，但质量问题仍可退货。超过7天后，普通订单仍可在签收后15日内提交质量问题凭证，审核通过后退货；数码商品须提交视频凭证，跨境商品则须在签收后7日内申请。"
+        },
+        "calls": [
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1205,
+            "ms": 2614.85569999968
+          }
+        ]
+      },
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "generate",
+          "verify"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问定制商品超过七天后因质量问题能否退货，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问定制商品超过七天后因质量问题能否退货，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.98,
+          "rationale": "需结合定制商品的退货限制、七天期限与质量问题的例外规则，无需查询实时订单。",
+          "complexity": "multi_hop"
+        },
+        "reason": null,
+        "stop": "sufficient",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "定制商品超过七天但存在质量问题，还能退货吗？",
+            "grade_status": "sufficient",
+            "new_hits": [
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_01",
+              "return_electronics_ecb5e89c_03",
+              "cross_border_60f6605a_02"
+            ],
+            "context_ms": 0.18069999896397348,
+            "evidence_ids": [
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_01",
+              "return_electronics_ecb5e89c_03",
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_05",
+              "return_electronics_ecb5e89c_01",
+              "return_electronics_ecb5e89c_02",
+              "cross_border_60f6605a_01",
+              "cross_border_60f6605a_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_01",
+              "return_electronics_ecb5e89c_03",
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_05",
+              "return_electronics_ecb5e89c_01",
+              "return_electronics_ecb5e89c_02",
+              "cross_border_60f6605a_01",
+              "cross_border_60f6605a_03"
+            ],
+            "accumulated": 5,
+            "evidence_count": 11,
+            "grade_ms": 2367.3813000004884,
+            "grade": {
+              "relevant": true,
+              "sufficient": true,
+              "missing_aspect": "",
+              "rationale": "定制商品不适用7天无理由退货，但质量问题仍可申请退货。一般须在签收后15日内提交凭证并通过审核；数码商品须提交视频凭证，跨境商品则须在签收后7日内申请。"
+            },
+            "hits": [
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 1,
+                "score": 0.9996832609176636,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_04",
+                "rank": 2,
+                "score": 0.9974966645240784,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_01",
+                "rank": 3,
+                "score": 0.9970430731773376,
+                "source": "rerank"
+              },
+              {
+                "id": "return_electronics_ecb5e89c_03",
+                "rank": 4,
+                "score": 0.9896460175514221,
+                "source": "rerank"
+              },
+              {
+                "id": "cross_border_60f6605a_02",
+                "rank": 5,
+                "score": 0.9753223657608032,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_01",
+          "return_electronics_ecb5e89c_03",
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_05",
+          "return_electronics_ecb5e89c_01",
+          "return_electronics_ecb5e89c_02",
+          "cross_border_60f6605a_01",
+          "cross_border_60f6605a_03"
+        ],
+        "checks": [
+          {
+            "status": "supported",
+            "complete": true,
+            "span_count": 0
+          }
+        ],
+        "validations": [
+          "valid"
+        ],
+        "corrected": false,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 273,
+            "ms": 2042.5827999988542
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 221,
+            "ms": 2150.0178999995114
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1183,
+            "ms": 2367.3171999998885
+          },
+          {
+            "stage": "generate",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1331,
+            "ms": 3287.863699999434
+          },
+          {
+            "stage": "check",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1341,
+            "ms": 2078.7445999994816
+          }
+        ],
+        "usage": {
+          "requests": 5,
+          "success": 5,
+          "failed": 0,
+          "known_tokens": 4349,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.020900000890833326,
+          "classify": 2042.6621999995405,
+          "route": 2150.077300000703,
+          "multi": 2770.422999999937,
+          "generate": 3287.9867000010563,
+          "verify": 2078.8425999999163,
+          "total": 12337.326299999404
+        },
+        "answer": {
+          "answer": "可以申请。定制商品不适用 7 天无理由退货，但超过 7 天仍可因破损、错发或与描述严重不符等质量问题申请退货。一般须在签收后 15 日内提交凭证，数码商品须提交视频凭证；跨境商品则须在签收后 7 日内申请。能否退货要看订单类型、签收时间和凭证审核结果。",
+          "citation_chunk_ids": [
+            "return_policy_2f2e66b9_02",
+            "return_policy_2f2e66b9_03",
+            "return_electronics_ecb5e89c_03",
+            "cross_border_60f6605a_02"
+          ],
+          "refused": false
+        },
+        "failures": []
+      }
+    },
+    "unknown": {
+      "query": "SHIP0 每个账号每个月最多领取几张？",
+      "R-A": {
+        "hits": [
+          {
+            "id": "promo_stacking_a3820716_02",
+            "rank": 1,
+            "score": 0.5795400142669678,
+            "source": "rerank"
+          },
+          {
+            "id": "coupons_2d68704d_00",
+            "rank": 2,
+            "score": 0.562260091304779,
+            "source": "rerank"
+          },
+          {
+            "id": "coupons_2d68704d_01",
+            "rank": 3,
+            "score": 0.1706797331571579,
+            "source": "rerank"
+          },
+          {
+            "id": "membership_plus_ab644d62_01",
+            "rank": 4,
+            "score": 0.14773504436016083,
+            "source": "rerank"
+          },
+          {
+            "id": "restock_notify_8fe4d981_03",
+            "rank": 5,
+            "score": 0.012149723246693611,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_01",
+          "membership_plus_ab644d62_01",
+          "restock_notify_8fe4d981_03"
+        ],
+        "chars": 709,
+        "ms": 2194.215899999108,
+        "answer": {
+          "answer": "现有政策未说明 SHIP0 每个账号每月最多可领几张。建议查看 SHIP0 领券页面的活动规则，或联系客服确认。",
+          "citation_chunk_ids": [],
+          "refused": true
+        },
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "包邮券 SHIP0 的每账号每月领取张数上限",
+          "rationale": "证据仅说明 SHIP0 的使用条件，未说明每账号每月可领取几张。每月发放 3 张的规则适用于另一种券 PLUS_SHIP。"
+        },
+        "calls": [
+          {
+            "stage": "fixed",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 636,
+            "ms": 1881.3224999994418
+          },
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 618,
+            "ms": 2175.44259999886
+          }
+        ]
+      },
+      "R-B": {
+        "hits": [
+          {
+            "id": "promo_stacking_a3820716_02",
+            "rank": 1,
+            "score": 0.5795400142669678,
+            "source": "rerank"
+          },
+          {
+            "id": "coupons_2d68704d_00",
+            "rank": 2,
+            "score": 0.562260091304779,
+            "source": "rerank"
+          },
+          {
+            "id": "coupons_2d68704d_01",
+            "rank": 3,
+            "score": 0.1706797331571579,
+            "source": "rerank"
+          },
+          {
+            "id": "membership_plus_ab644d62_01",
+            "rank": 4,
+            "score": 0.14773504436016083,
+            "source": "rerank"
+          },
+          {
+            "id": "restock_notify_8fe4d981_03",
+            "rank": 5,
+            "score": 0.012149723246693611,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_01",
+          "membership_plus_ab644d62_01",
+          "restock_notify_8fe4d981_03",
+          "promo_stacking_a3820716_01",
+          "promo_stacking_a3820716_03",
+          "coupons_2d68704d_02",
+          "membership_plus_ab644d62_02",
+          "membership_plus_ab644d62_03",
+          "restock_notify_8fe4d981_01",
+          "restock_notify_8fe4d981_02"
+        ],
+        "chars": 1700,
+        "ms": 313.0913999993936,
+        "answer": null,
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "SHIP0 包邮券每个账号每月的领取张数上限",
+          "rationale": "证据仅说明 SHIP0 的使用条件，未说明每账号每月的领取上限；每月发放 3 张的规则适用于 PLUS_SHIP，而非 SHIP0。"
+        },
+        "calls": [
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1094,
+            "ms": 2129.856600000494
+          }
+        ]
+      },
+      "R-C": {
+        "strategy": "single",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "single",
+          "generate",
+          "refuse"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问 SHIP0 优惠券每个账号的月领取上限",
+            "label": "coupon",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问 SHIP0 优惠券每个账号的月领取上限",
+            "label": "coupon",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.99,
+          "rationale": "只需查询 SHIP0 优惠券的单账号月度领取上限，无需读取实时账号状态。",
+          "complexity": "single_hop"
+        },
+        "reason": "insufficient",
+        "stop": "single_pass",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "SHIP0 每个账号每个月最多领取几张？",
+            "grade_status": "not_run",
+            "new_hits": [
+              "promo_stacking_a3820716_02",
+              "coupons_2d68704d_00",
+              "coupons_2d68704d_01",
+              "membership_plus_ab644d62_01",
+              "restock_notify_8fe4d981_03"
+            ],
+            "context_ms": 0.055300000894931145,
+            "evidence_ids": [
+              "promo_stacking_a3820716_02",
+              "coupons_2d68704d_00",
+              "coupons_2d68704d_01",
+              "membership_plus_ab644d62_01",
+              "restock_notify_8fe4d981_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "promo_stacking_a3820716_02",
+              "coupons_2d68704d_00",
+              "coupons_2d68704d_01",
+              "membership_plus_ab644d62_01",
+              "restock_notify_8fe4d981_03"
+            ],
+            "accumulated": 5,
+            "evidence_count": 5,
+            "hits": [
+              {
+                "id": "promo_stacking_a3820716_02",
+                "rank": 1,
+                "score": 0.5795400142669678,
+                "source": "rerank"
+              },
+              {
+                "id": "coupons_2d68704d_00",
+                "rank": 2,
+                "score": 0.562260091304779,
+                "source": "rerank"
+              },
+              {
+                "id": "coupons_2d68704d_01",
+                "rank": 3,
+                "score": 0.1706797331571579,
+                "source": "rerank"
+              },
+              {
+                "id": "membership_plus_ab644d62_01",
+                "rank": 4,
+                "score": 0.14773504436016083,
+                "source": "rerank"
+              },
+              {
+                "id": "restock_notify_8fe4d981_03",
+                "rank": 5,
+                "score": 0.012149723246693611,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_01",
+          "membership_plus_ab644d62_01",
+          "restock_notify_8fe4d981_03"
+        ],
+        "checks": [],
+        "validations": [
+          "abstained"
+        ],
+        "corrected": false,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 261,
+            "ms": 1852.8578999994352
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 214,
+            "ms": 1987.7283000005264
+          },
+          {
+            "stage": "generate",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 644,
+            "ms": 1969.955900000059
+          }
+        ],
+        "usage": {
+          "requests": 3,
+          "success": 3,
+          "failed": 0,
+          "known_tokens": 1119,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.02409999979136046,
+          "classify": 1852.9148999987228,
+          "route": 1987.8141999997752,
+          "single": 309.4023000012385,
+          "generate": 1970.057499998802,
+          "refuse": 0.03889999970851932,
+          "total": 6130.095799999253
+        },
+        "answer": {
+          "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+          "citation_chunk_ids": [],
+          "refused": true
+        },
+        "failures": []
+      }
+    },
+    "r034": {
+      "query": "衣服洗了还能退吗，尺码差多少算质量问题？",
+      "R-A": {
+        "hits": [
+          {
+            "id": "exchange_size_216f0802_02",
+            "rank": 1,
+            "score": 0.9875669479370117,
+            "source": "rerank"
+          },
+          {
+            "id": "size_guide_d5cd5f47_02",
+            "rank": 2,
+            "score": 0.9843384623527527,
+            "source": "rerank"
+          },
+          {
+            "id": "return_apparel_bef262ac_02",
+            "rank": 3,
+            "score": 0.9607082009315491,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 4,
+            "score": 0.732992947101593,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_cod_9a3c8717_03",
+            "rank": 5,
+            "score": 0.35656389594078064,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_02",
+          "shipping_cod_9a3c8717_03"
+        ],
+        "chars": 774,
+        "ms": 3603.450399999929,
+        "answer": {
+          "answer": "衣服洗过后不支持无理由退货。若确有质量问题，政策明确可换货，但未明确已洗衣服能否因质量问题退货，建议联系售后确认。\n请按尺码图示测量：与尺码表相差 1.5 厘米以内（含 1.5 厘米）属于正常误差，不算质量问题；超过 1.5 厘米可免费换货，平台承担双向运费。因测量方式与图示不一致造成的差异，不支持质量退货。",
+          "citation_chunk_ids": [
+            "return_apparel_bef262ac_02",
+            "exchange_size_216f0802_02",
+            "size_guide_d5cd5f47_02"
+          ],
+          "refused": false
+        },
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "已洗涤的非定制服装经确认存在质量问题时，是否可以退货退款，而非仅换货。",
+          "rationale": "证据明确已洗涤服装不适用无理由退货；按图示测量，与尺码表或吊牌标注相差不超过 1.5 厘米属合格，超过 1.5 厘米可按质量问题换货。但针对已洗涤服装，证据未明确质量问题是否也支持退货退款。"
+        },
+        "calls": [
+          {
+            "stage": "fixed",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 861,
+            "ms": 3201.848799999425
+          },
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 764,
+            "ms": 2786.05349999998
+          }
+        ]
+      },
+      "R-B": {
+        "hits": [
+          {
+            "id": "exchange_size_216f0802_02",
+            "rank": 1,
+            "score": 0.9875669479370117,
+            "source": "rerank"
+          },
+          {
+            "id": "size_guide_d5cd5f47_02",
+            "rank": 2,
+            "score": 0.9843384623527527,
+            "source": "rerank"
+          },
+          {
+            "id": "return_apparel_bef262ac_02",
+            "rank": 3,
+            "score": 0.9607082009315491,
+            "source": "rerank"
+          },
+          {
+            "id": "return_policy_2f2e66b9_02",
+            "rank": 4,
+            "score": 0.732992947101593,
+            "source": "rerank"
+          },
+          {
+            "id": "shipping_cod_9a3c8717_03",
+            "rank": 5,
+            "score": 0.35656389594078064,
+            "source": "rerank"
+          }
+        ],
+        "evidence": [
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_02",
+          "shipping_cod_9a3c8717_03",
+          "exchange_size_216f0802_01",
+          "exchange_size_216f0802_03",
+          "size_guide_d5cd5f47_01",
+          "size_guide_d5cd5f47_03",
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_03",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_05",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "chars": 2496,
+        "ms": 401.7694999984087,
+        "answer": null,
+        "grade": {
+          "relevant": true,
+          "sufficient": false,
+          "missing_aspect": "已洗涤服饰经核实存在质量问题（如尺码误差超过 1.5 厘米）时，是否可以退货退款，而非仅换货。",
+          "rationale": "证据明确已洗涤服饰不适用无理由退货，按图示测量的尺码误差在 1.5 厘米以内（含）不算质量问题，超过可换货。但通用质量退款条款未明确是否适用于已洗涤服饰。"
+        },
+        "calls": [
+          {
+            "stage": "external_grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1685,
+            "ms": 2951.3420000002952
+          }
+        ]
+      },
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "refuse"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问衣服洗后的退货条件和尺码偏差的质量判定标准，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问衣服洗后的退货条件和尺码偏差的质量判定标准，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.98,
+          "rationale": "需分别核实洗涤后适用的退货规则和尺码偏差的质量问题认定标准，无需查询实时订单。",
+          "complexity": "multi_hop"
+        },
+        "reason": "insufficient",
+        "stop": "no_new_evidence",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "衣服洗了还能退吗，尺码差多少算质量问题？",
+            "grade_status": "insufficient",
+            "new_hits": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03"
+            ],
+            "context_ms": 0.1498000001447508,
+            "evidence_ids": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "accumulated": 5,
+            "evidence_count": 17,
+            "grade_ms": 3027.1694000002753,
+            "grade": {
+              "relevant": true,
+              "sufficient": false,
+              "missing_aspect": "已洗涤服饰经核实存在质量问题时是否支持退货退款，而不只是换货",
+              "rationale": "证据明确已洗涤服饰不适用无理由退货，按图示测量的尺码误差在±1.5厘米内合格，超过1.5厘米可按质量问题换货。通用质量退款条款未明确适用于已洗涤服饰，因此无法确认此类服饰能否因质量问题退货。"
+            },
+            "feedback_ms": 1691.8527999987418,
+            "hits": [
+              {
+                "id": "exchange_size_216f0802_02",
+                "rank": 1,
+                "score": 0.9875669479370117,
+                "source": "rerank"
+              },
+              {
+                "id": "size_guide_d5cd5f47_02",
+                "rank": 2,
+                "score": 0.9843384623527527,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_02",
+                "rank": 3,
+                "score": 0.9607082009315491,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 4,
+                "score": 0.732992947101593,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_cod_9a3c8717_03",
+                "rank": 5,
+                "score": 0.35656389594078064,
+                "source": "rerank"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "query": "已洗涤服饰经核实存在质量问题时，是否支持退货退款，而非仅支持换货？服饰尺码偏差达到多少可认定为质量问题？",
+            "grade_status": "not_run",
+            "new_hits": [
+              "return_policy_2f2e66b9_05"
+            ],
+            "context_ms": 0.13380000018514693,
+            "evidence_ids": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "return_policy_2f2e66b9_05",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [],
+            "accumulated": 6,
+            "evidence_count": 17,
+            "hits": [
+              {
+                "id": "size_guide_d5cd5f47_02",
+                "rank": 1,
+                "score": 0.9975099563598633,
+                "source": "rerank"
+              },
+              {
+                "id": "exchange_size_216f0802_02",
+                "rank": 2,
+                "score": 0.9962060451507568,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_02",
+                "rank": 3,
+                "score": 0.9941179752349854,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_05",
+                "rank": 4,
+                "score": 0.9867556095123291,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 5,
+                "score": 0.9544656872749329,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_02",
+          "shipping_cod_9a3c8717_03",
+          "return_policy_2f2e66b9_05",
+          "exchange_size_216f0802_01",
+          "exchange_size_216f0802_03",
+          "size_guide_d5cd5f47_01",
+          "size_guide_d5cd5f47_03",
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_03",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_04",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "checks": [],
+        "validations": [],
+        "corrected": false,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 276,
+            "ms": 2160.23259999929
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 226,
+            "ms": 1969.3888000001607
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1671,
+            "ms": 3027.136900000187
+          },
+          {
+            "stage": "feedback",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 283,
+            "ms": 1691.7828999994526
+          }
+        ],
+        "usage": {
+          "requests": 4,
+          "success": 4,
+          "failed": 0,
+          "known_tokens": 2456,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.01900000097521115,
+          "classify": 2160.2833999986615,
+          "route": 1969.4428999991942,
+          "multi": 5802.37920000036,
+          "refuse": 0.04670000089390669,
+          "total": 9935.353099999702
+        },
+        "answer": {
+          "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+          "citation_chunk_ids": [],
+          "refused": true
+        },
+        "failures": []
+      }
+    }
+  }
+}

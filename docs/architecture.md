@@ -1,6 +1,6 @@
 # 一条政策问答如何运行
 
-从 [RAGPipeline.ask](../src/adaptive_rag/pipeline.py) 开始读。问题是「如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？」。要解释回答，依次核对检索器找到了哪些片段、模型实际看到了什么、最终引用了哪些条款。
+固定流程从 [RAGPipeline.ask](../src/adaptive_rag/pipeline.py) 开始读。问题是「如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？」。要解释回答，依次核对检索器找到了哪些片段、模型实际看到了什么、最终引用了哪些条款。
 
 ```text
 启动一次
@@ -42,3 +42,12 @@
 [提示词](../src/adaptive_rag/generation/prompts.py) 将政策视为数据，要求说明不确定的条件。[Responses 适配器](../src/adaptive_rag/providers/openai.py) 使用固定官方端点，关闭重定向并指定 `store=false`。[回答解析](../src/adaptive_rag/generation/answer.py) 做严格字段校验。无证据时不发请求。无效 JSON、正常回答缺少引用、拒答附带引用或越界引用都会返回保守答复。网络或模型响应失败会报告错误。
 
 引用存在性检查只能验证模型使用了允许的编号。条款能否支持具体结论仍需核对原文。例子和局限见[Phase 1 实测](phase1.md)。
+
+
+## 5. 自适应流程
+
+[CLI](../src/adaptive_rag/cli.py) 仅在指定 `--adaptive` 时构建 [AdaptiveRAG](../src/adaptive_rag/agents/graph.py)。图编译一次，每个请求只输入 user_query。护栏先检查输入，通过后分别判断用户想做什么和需要哪些证据。寒暄、业务占位、拒答均可绕过检索。
+
+SINGLE 和 MULTI 复用上面的 `RAGPipeline.retrieve`、`build_context` 及答案校验。MULTI 交给 [SelfRAGLoop](../src/adaptive_rag/retrieval/self_rag.py) 累积候选，使用预算内证据判断是否继续。图中的 verify 节点检查答案，只有明确缺乏支持的草稿才能转到 correct，之后还需重新核验。
+
+以新疆运费问题为例，命中包邮条款后展开同篇地区表，第一轮就能回答。离线只能展示证据和路径，无法给出模型充分性判断。详见[节点图与实测记录](phase3.md)。

@@ -1,0 +1,1297 @@
+{
+  "part": "intent",
+  "model": null,
+  "I-A-all": {
+    "n": 100,
+    "correct": 95,
+    "accuracy": 0.95,
+    "by_label": {
+      "greeting": [
+        5,
+        5
+      ],
+      "chitchat": [
+        5,
+        6
+      ],
+      "faq_policy": [
+        14,
+        16
+      ],
+      "order_inquiry": [
+        6,
+        7
+      ],
+      "logistics": [
+        7,
+        7
+      ],
+      "refund": [
+        6,
+        6
+      ],
+      "return_exchange": [
+        8,
+        8
+      ],
+      "cancel_order": [
+        6,
+        6
+      ],
+      "product_consult": [
+        7,
+        7
+      ],
+      "recommendation": [
+        5,
+        6
+      ],
+      "coupon": [
+        6,
+        6
+      ],
+      "complaint": [
+        6,
+        6
+      ],
+      "human_handoff": [
+        6,
+        6
+      ],
+      "out_of_scope": [
+        8,
+        8
+      ]
+    },
+    "confusion": {
+      "faq_policy -> return_exchange": 2,
+      "recommendation -> faq_policy": 1,
+      "order_inquiry -> logistics": 1,
+      "chitchat -> faq_policy": 1
+    },
+    "average_ms": 0.020969999986846233,
+    "usage": {
+      "requests": 0,
+      "success": 0,
+      "failed": 0,
+      "known_tokens": null,
+      "unknown_usage": 0
+    },
+    "rows": [
+      {
+        "id": "i001",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.11009999980160501,
+        "calls": []
+      },
+      {
+        "id": "i002",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010399999155197293,
+        "calls": []
+      },
+      {
+        "id": "i003",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008899998647393659,
+        "calls": []
+      },
+      {
+        "id": "i004",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005300000339047983,
+        "calls": []
+      },
+      {
+        "id": "i005",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006400001439033076,
+        "calls": []
+      },
+      {
+        "id": "i006",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 1.2683999993896578,
+        "calls": []
+      },
+      {
+        "id": "i007",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.026300000172341242,
+        "calls": []
+      },
+      {
+        "id": "i008",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010300000212737359,
+        "calls": []
+      },
+      {
+        "id": "i009",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.022399999579647556,
+        "calls": []
+      },
+      {
+        "id": "i010",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009899998985929415,
+        "calls": []
+      },
+      {
+        "id": "i011",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.01049999991664663,
+        "calls": []
+      },
+      {
+        "id": "i012",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.011399999493733048,
+        "calls": []
+      },
+      {
+        "id": "i013",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010399999155197293,
+        "calls": []
+      },
+      {
+        "id": "i014",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008799999704933725,
+        "calls": []
+      },
+      {
+        "id": "i015",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009899998985929415,
+        "calls": []
+      },
+      {
+        "id": "i016",
+        "expected": "faq_policy",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00670000008540228,
+        "calls": []
+      },
+      {
+        "id": "i017",
+        "expected": "faq_policy",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007599999662488699,
+        "calls": []
+      },
+      {
+        "id": "i018",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008699998943484388,
+        "calls": []
+      },
+      {
+        "id": "i019",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00940000063565094,
+        "calls": []
+      },
+      {
+        "id": "i020",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010600000678095967,
+        "calls": []
+      },
+      {
+        "id": "i021",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010199999451288022,
+        "calls": []
+      },
+      {
+        "id": "i022",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009299999874201603,
+        "calls": []
+      },
+      {
+        "id": "i023",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00940000063565094,
+        "calls": []
+      },
+      {
+        "id": "i024",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010500001735636033,
+        "calls": []
+      },
+      {
+        "id": "i025",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009899998985929415,
+        "calls": []
+      },
+      {
+        "id": "i026",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007099999493220821,
+        "calls": []
+      },
+      {
+        "id": "i027",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008400000297115184,
+        "calls": []
+      },
+      {
+        "id": "i028",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0071999984356807545,
+        "calls": []
+      },
+      {
+        "id": "i029",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007300001016119495,
+        "calls": []
+      },
+      {
+        "id": "i030",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0068999997893115506,
+        "calls": []
+      },
+      {
+        "id": "i031",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006199999916134402,
+        "calls": []
+      },
+      {
+        "id": "i032",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005899999450775795,
+        "calls": []
+      },
+      {
+        "id": "i033",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006100000973674469,
+        "calls": []
+      },
+      {
+        "id": "i034",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005699999746866524,
+        "calls": []
+      },
+      {
+        "id": "i035",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006100000973674469,
+        "calls": []
+      },
+      {
+        "id": "i036",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006099999154685065,
+        "calls": []
+      },
+      {
+        "id": "i037",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006100000973674469,
+        "calls": []
+      },
+      {
+        "id": "i038",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006199999916134402,
+        "calls": []
+      },
+      {
+        "id": "i039",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00650000038149301,
+        "calls": []
+      },
+      {
+        "id": "i040",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005999998393235728,
+        "calls": []
+      },
+      {
+        "id": "i041",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005399999281507917,
+        "calls": []
+      },
+      {
+        "id": "i042",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00540000110049732,
+        "calls": []
+      },
+      {
+        "id": "i043",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005699999746866524,
+        "calls": []
+      },
+      {
+        "id": "i044",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005500000042957254,
+        "calls": []
+      },
+      {
+        "id": "i045",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005599998985417187,
+        "calls": []
+      },
+      {
+        "id": "i046",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0075000007200287655,
+        "calls": []
+      },
+      {
+        "id": "i047",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0075000007200287655,
+        "calls": []
+      },
+      {
+        "id": "i048",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007799999366397969,
+        "calls": []
+      },
+      {
+        "id": "i049",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007799999366397969,
+        "calls": []
+      },
+      {
+        "id": "i050",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007200000254670158,
+        "calls": []
+      },
+      {
+        "id": "i051",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0072999991971300915,
+        "calls": []
+      },
+      {
+        "id": "i052",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007200000254670158,
+        "calls": []
+      },
+      {
+        "id": "i053",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007100001312210225,
+        "calls": []
+      },
+      {
+        "id": "i054",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006999998731771484,
+        "calls": []
+      },
+      {
+        "id": "i055",
+        "expected": "recommendation",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008800001523923129,
+        "calls": []
+      },
+      {
+        "id": "i056",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00670000008540228,
+        "calls": []
+      },
+      {
+        "id": "i057",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0073999999585794285,
+        "calls": []
+      },
+      {
+        "id": "i058",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0073999999585794285,
+        "calls": []
+      },
+      {
+        "id": "i059",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007200000254670158,
+        "calls": []
+      },
+      {
+        "id": "i060",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00670000008540228,
+        "calls": []
+      },
+      {
+        "id": "i061",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005900001269765198,
+        "calls": []
+      },
+      {
+        "id": "i062",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00520000139658805,
+        "calls": []
+      },
+      {
+        "id": "i063",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005599998985417187,
+        "calls": []
+      },
+      {
+        "id": "i064",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005100000635138713,
+        "calls": []
+      },
+      {
+        "id": "i065",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00540000110049732,
+        "calls": []
+      },
+      {
+        "id": "i066",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004300000000512227,
+        "calls": []
+      },
+      {
+        "id": "i067",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005399999281507917,
+        "calls": []
+      },
+      {
+        "id": "i068",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004399998942972161,
+        "calls": []
+      },
+      {
+        "id": "i069",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004900000931229442,
+        "calls": []
+      },
+      {
+        "id": "i070",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004300000000512227,
+        "calls": []
+      },
+      {
+        "id": "i071",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00399999953515362,
+        "calls": []
+      },
+      {
+        "id": "i072",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00399999953515362,
+        "calls": []
+      },
+      {
+        "id": "i073",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00419999923906289,
+        "calls": []
+      },
+      {
+        "id": "i074",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00399999953515362,
+        "calls": []
+      },
+      {
+        "id": "i075",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004099998477613553,
+        "calls": []
+      },
+      {
+        "id": "i076",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004400000761961564,
+        "calls": []
+      },
+      {
+        "id": "i077",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004100000296602957,
+        "calls": []
+      },
+      {
+        "id": "i078",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009100000170292333,
+        "calls": []
+      },
+      {
+        "id": "i079",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0090000012278324,
+        "calls": []
+      },
+      {
+        "id": "i080",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00799999907030724,
+        "calls": []
+      },
+      {
+        "id": "i081",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008400000297115184,
+        "calls": []
+      },
+      {
+        "id": "i082",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007900000127847306,
+        "calls": []
+      },
+      {
+        "id": "i083",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008299999535665847,
+        "calls": []
+      },
+      {
+        "id": "i084",
+        "expected": "order_inquiry",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007300001016119495,
+        "calls": []
+      },
+      {
+        "id": "i085",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.008600000001024455,
+        "calls": []
+      },
+      {
+        "id": "i086",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007599999662488699,
+        "calls": []
+      },
+      {
+        "id": "i087",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.00670000008540228,
+        "calls": []
+      },
+      {
+        "id": "i088",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005800000508315861,
+        "calls": []
+      },
+      {
+        "id": "i089",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006000000212225132,
+        "calls": []
+      },
+      {
+        "id": "i090",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007099999493220821,
+        "calls": []
+      },
+      {
+        "id": "i091",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007599999662488699,
+        "calls": []
+      },
+      {
+        "id": "i092",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0075000007200287655,
+        "calls": []
+      },
+      {
+        "id": "i093",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0070000005507608876,
+        "calls": []
+      },
+      {
+        "id": "i094",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006199999916134402,
+        "calls": []
+      },
+      {
+        "id": "i095",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006000000212225132,
+        "calls": []
+      },
+      {
+        "id": "i096",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005100000635138713,
+        "calls": []
+      },
+      {
+        "id": "i097",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004999999873689376,
+        "calls": []
+      },
+      {
+        "id": "i098",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004100000296602957,
+        "calls": []
+      },
+      {
+        "id": "i099",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0039000005926936865,
+        "calls": []
+      },
+      {
+        "id": "i100",
+        "expected": "chitchat",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007799999366397969,
+        "calls": []
+      }
+    ]
+  },
+  "I-A": {
+    "n": 14,
+    "correct": 14,
+    "accuracy": 1.0,
+    "by_label": {
+      "greeting": [
+        1,
+        1
+      ],
+      "chitchat": [
+        1,
+        1
+      ],
+      "faq_policy": [
+        1,
+        1
+      ],
+      "order_inquiry": [
+        1,
+        1
+      ],
+      "logistics": [
+        1,
+        1
+      ],
+      "refund": [
+        1,
+        1
+      ],
+      "return_exchange": [
+        1,
+        1
+      ],
+      "cancel_order": [
+        1,
+        1
+      ],
+      "product_consult": [
+        1,
+        1
+      ],
+      "recommendation": [
+        1,
+        1
+      ],
+      "coupon": [
+        1,
+        1
+      ],
+      "complaint": [
+        1,
+        1
+      ],
+      "human_handoff": [
+        1,
+        1
+      ],
+      "out_of_scope": [
+        1,
+        1
+      ]
+    },
+    "confusion": {},
+    "average_ms": 0.011685714395883093,
+    "usage": {
+      "requests": 0,
+      "success": 0,
+      "failed": 0,
+      "known_tokens": null,
+      "unknown_usage": 0
+    },
+    "rows": [
+      {
+        "id": "i001",
+        "expected": "greeting",
+        "actual": "greeting",
+        "initial": "greeting",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.02049999966402538,
+        "calls": []
+      },
+      {
+        "id": "i006",
+        "expected": "chitchat",
+        "actual": "chitchat",
+        "initial": "chitchat",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.014900000678608194,
+        "calls": []
+      },
+      {
+        "id": "i011",
+        "expected": "faq_policy",
+        "actual": "faq_policy",
+        "initial": "faq_policy",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010700001439545304,
+        "calls": []
+      },
+      {
+        "id": "i021",
+        "expected": "order_inquiry",
+        "actual": "order_inquiry",
+        "initial": "order_inquiry",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.010100000508828089,
+        "calls": []
+      },
+      {
+        "id": "i026",
+        "expected": "logistics",
+        "actual": "logistics",
+        "initial": "logistics",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.009100000170292333,
+        "calls": []
+      },
+      {
+        "id": "i031",
+        "expected": "refund",
+        "actual": "refund",
+        "initial": "refund",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.006199999916134402,
+        "calls": []
+      },
+      {
+        "id": "i036",
+        "expected": "return_exchange",
+        "actual": "return_exchange",
+        "initial": "return_exchange",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007499998901039362,
+        "calls": []
+      },
+      {
+        "id": "i041",
+        "expected": "cancel_order",
+        "actual": "cancel_order",
+        "initial": "cancel_order",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.005600000804406591,
+        "calls": []
+      },
+      {
+        "id": "i046",
+        "expected": "product_consult",
+        "actual": "product_consult",
+        "initial": "product_consult",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.0090000012278324,
+        "calls": []
+      },
+      {
+        "id": "i051",
+        "expected": "recommendation",
+        "actual": "recommendation",
+        "initial": "recommendation",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007699998604948632,
+        "calls": []
+      },
+      {
+        "id": "i056",
+        "expected": "coupon",
+        "actual": "coupon",
+        "initial": "coupon",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.007300001016119495,
+        "calls": []
+      },
+      {
+        "id": "i061",
+        "expected": "complaint",
+        "actual": "complaint",
+        "initial": "complaint",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.03279999873484485,
+        "calls": []
+      },
+      {
+        "id": "i066",
+        "expected": "human_handoff",
+        "actual": "human_handoff",
+        "initial": "human_handoff",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.01720000000204891,
+        "calls": []
+      },
+      {
+        "id": "i071",
+        "expected": "out_of_scope",
+        "actual": "out_of_scope",
+        "initial": "out_of_scope",
+        "source": "rules",
+        "failure": null,
+        "ms": 0.004999999873689376,
+        "calls": []
+      }
+    ]
+  }
+}

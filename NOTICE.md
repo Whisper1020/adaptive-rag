@@ -8,4 +8,6 @@
 
 Phase 2 参考同一版本 `app/retrieval/` 的分词、BM25、RRF、混合检索、改写与精排思路，以及 `app/agents/nodes/retrieval.py` 的跨查询去重顺序，适配自建的同步接口和追踪结构。使用上游 `eval/dataset/rag_eval.jsonl` 作外部评测输入，仓库保留自测指标、少量示例问题和 E 组生成的改写建议与排名记录，见[报告](docs/phase2.md)。
 
+Phase 3 参考同一版本的 `app/agents/`、`app/retrieval/adaptive.py`、`app/retrieval/self_rag.py`、`app/guardrails/` 和 `app/prompts/`。沿用 14 个意图标签和五类策略，按本仓库的 Provider、证据预算与校验接口独立实现节点、条件边和反馈循环。评测使用上游 `eval/dataset/intent_100.jsonl` 及上述 RAG 样例，保留逐题指标、代表性问题和演示输出，见[Phase 3 报告](docs/phase3.md)。
+
 以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。

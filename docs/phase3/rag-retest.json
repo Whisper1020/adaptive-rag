@@ -1,0 +1,521 @@
+{
+  "part": "retest",
+  "model": "gpt-6.2-sol",
+  "load_ms": 6635.842300000149,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "bge-reranker-base",
+  "multi_context": "parent",
+  "cases": {
+    "r058": {
+      "query": "跨境购能七天无理由吗？清关多久？",
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "generate",
+          "verify",
+          "correct",
+          "verify"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问跨境购七天无理由退货政策和一般清关时效。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问跨境购七天无理由退货政策和一般清关时效。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.99,
+          "rationale": "需分别查询跨境购七天无理由退货政策和一般清关时效，不涉及具体订单的实时状态。",
+          "complexity": "multi_hop"
+        },
+        "reason": null,
+        "stop": "sufficient",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "跨境购能七天无理由吗？清关多久？",
+            "grade_status": "sufficient",
+            "new_hits": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01"
+            ],
+            "context_ms": 0.12090000018361025,
+            "evidence_ids": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "cross_border_60f6605a_02",
+              "return_policy_2f2e66b9_02",
+              "return_policy_2f2e66b9_01",
+              "cross_border_60f6605a_01",
+              "return_apparel_bef262ac_01",
+              "cross_border_60f6605a_03",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "return_apparel_bef262ac_02",
+              "return_apparel_bef262ac_03"
+            ],
+            "accumulated": 5,
+            "evidence_count": 11,
+            "grade_ms": 2658.626100001129,
+            "grade": {
+              "relevant": true,
+              "sufficient": true,
+              "missing_aspect": "",
+              "rationale": "“跨境购能七天无理由吗？”跨境商品不适用七天无理由退货。“清关多久？”保税仓发货通常需 3–7 天清关，该时效仅适用于保税仓发货。"
+            },
+            "hits": [
+              {
+                "id": "cross_border_60f6605a_02",
+                "rank": 1,
+                "score": 0.9987748265266418,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 2,
+                "score": 0.9815264344215393,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_01",
+                "rank": 3,
+                "score": 0.9681839346885681,
+                "source": "rerank"
+              },
+              {
+                "id": "cross_border_60f6605a_01",
+                "rank": 4,
+                "score": 0.8370187878608704,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_01",
+                "rank": 5,
+                "score": 0.7762126922607422,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01",
+          "cross_border_60f6605a_03",
+          "return_policy_2f2e66b9_03",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_05",
+          "return_apparel_bef262ac_02",
+          "return_apparel_bef262ac_03"
+        ],
+        "checks": [
+          {
+            "status": "unsupported",
+            "complete": true,
+            "span_count": 1
+          },
+          {
+            "status": "supported",
+            "complete": true,
+            "span_count": 0
+          }
+        ],
+        "validations": [
+          "valid",
+          "valid"
+        ],
+        "corrected": true,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 267,
+            "ms": 2386.373999999705
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 220,
+            "ms": 3721.6680999990785
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1313,
+            "ms": 2658.584400000109
+          },
+          {
+            "stage": "generate",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1254,
+            "ms": 3611.268500000733
+          },
+          {
+            "stage": "check",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1291,
+            "ms": 2827.1186999991187
+          },
+          {
+            "stage": "correct",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1545,
+            "ms": 4677.678600000945
+          },
+          {
+            "stage": "recheck",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1332,
+            "ms": 3480.3748999984236
+          }
+        ],
+        "usage": {
+          "requests": 7,
+          "success": 7,
+          "failed": 0,
+          "known_tokens": 7222,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.6159000004117843,
+          "classify": 2386.923600000955,
+          "route": 3722.0680999998876,
+          "multi": 3028.9768999991793,
+          "generate": 3611.3408000001073,
+          "verify": 6307.686200001626,
+          "correct": 4677.799699999014,
+          "total": 23745.508699999846
+        },
+        "answer": {
+          "answer": "跨境商品不支持七天无理由退货。如有质量问题，须在签收后7日内申请，退货至保税仓，国际段运费由平台承担。保税仓发货通常需要3–7天清关，需提供身份证信息；若信息不符导致退关，往返费用由买家承担。仅凭这条政策无法确定具体订单的清关时间。",
+          "citation_chunk_ids": [
+            "cross_border_60f6605a_02",
+            "cross_border_60f6605a_01"
+          ],
+          "refused": false
+        },
+        "failures": []
+      }
+    },
+    "r034": {
+      "query": "衣服洗了还能退吗，尺码差多少算质量问题？",
+      "R-C": {
+        "strategy": "multi",
+        "nodes": [
+          "guardrail",
+          "classify",
+          "route",
+          "multi",
+          "refuse"
+        ],
+        "intent": {
+          "initial": {
+            "confidence": 0.98,
+            "rationale": "询问洗后退货条件和尺码偏差的质量判定标准，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "initial_source": "llm",
+          "final": {
+            "confidence": 0.98,
+            "rationale": "询问洗后退货条件和尺码偏差的质量判定标准，未要求办理退货。",
+            "label": "faq_policy",
+            "prompt_version": "intent_v1"
+          },
+          "source": "llm",
+          "overlay_reason": null,
+          "failure": null
+        },
+        "router": {
+          "source": "llm",
+          "failure": null
+        },
+        "complexity": {
+          "confidence": 0.99,
+          "rationale": "需分别核对洗涤后是否符合退货条件，以及尺码偏差达到何种标准才算质量问题。",
+          "complexity": "multi_hop"
+        },
+        "reason": "insufficient",
+        "stop": "no_new_evidence",
+        "rounds": [
+          {
+            "number": 1,
+            "query": "衣服洗了还能退吗，尺码差多少算质量问题？",
+            "grade_status": "insufficient",
+            "new_hits": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03"
+            ],
+            "context_ms": 0.16730000061215833,
+            "evidence_ids": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_03",
+              "return_policy_2f2e66b9_04",
+              "return_policy_2f2e66b9_05",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "accumulated": 5,
+            "evidence_count": 17,
+            "grade_ms": 3509.0584000008676,
+            "grade": {
+              "relevant": true,
+              "sufficient": false,
+              "missing_aspect": "已洗涤服饰在质量问题审核通过后是否仍可退货退款的适用条款",
+              "rationale": "①「衣服洗了还能退吗」：已洗涤不适用无理由退货，但通用质量退款条款未明确是否适用于已洗涤服饰，服饰细则仅明确质量问题可换货。②「尺码差多少算质量问题」：按图示测量，与尺码表的误差在±1.5cm内（含边界）合格，超过1.5cm可免费换货；与吊牌标注不符超过1.5cm列为质量问题。因测量方式与图示不一致产生的差异不支持质量退货。"
+            },
+            "feedback_ms": 2251.469200000429,
+            "hits": [
+              {
+                "id": "exchange_size_216f0802_02",
+                "rank": 1,
+                "score": 0.9875669479370117,
+                "source": "rerank"
+              },
+              {
+                "id": "size_guide_d5cd5f47_02",
+                "rank": 2,
+                "score": 0.9843384623527527,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_02",
+                "rank": 3,
+                "score": 0.9607082009315491,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 4,
+                "score": 0.732992947101593,
+                "source": "rerank"
+              },
+              {
+                "id": "shipping_cod_9a3c8717_03",
+                "rank": 5,
+                "score": 0.35656389594078064,
+                "source": "rerank"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "query": "已洗涤服饰因尺码偏差被认定为质量问题并通过审核后，是否仍可退货退款？适用哪些条款？",
+            "grade_status": "not_run",
+            "new_hits": [
+              "return_policy_2f2e66b9_05",
+              "return_policy_2f2e66b9_03"
+            ],
+            "context_ms": 0.15890000031504314,
+            "evidence_ids": [
+              "exchange_size_216f0802_02",
+              "size_guide_d5cd5f47_02",
+              "return_apparel_bef262ac_02",
+              "return_policy_2f2e66b9_02",
+              "shipping_cod_9a3c8717_03",
+              "return_policy_2f2e66b9_05",
+              "return_policy_2f2e66b9_03",
+              "exchange_size_216f0802_01",
+              "exchange_size_216f0802_03",
+              "size_guide_d5cd5f47_01",
+              "size_guide_d5cd5f47_03",
+              "return_apparel_bef262ac_01",
+              "return_apparel_bef262ac_03",
+              "return_policy_2f2e66b9_01",
+              "return_policy_2f2e66b9_04",
+              "shipping_cod_9a3c8717_01",
+              "shipping_cod_9a3c8717_02"
+            ],
+            "skipped_ids": [],
+            "new_evidence": [],
+            "accumulated": 7,
+            "evidence_count": 17,
+            "hits": [
+              {
+                "id": "size_guide_d5cd5f47_02",
+                "rank": 1,
+                "score": 0.9940549731254578,
+                "source": "rerank"
+              },
+              {
+                "id": "return_apparel_bef262ac_02",
+                "rank": 2,
+                "score": 0.993742048740387,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_05",
+                "rank": 3,
+                "score": 0.9928563833236694,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_02",
+                "rank": 4,
+                "score": 0.9834346175193787,
+                "source": "rerank"
+              },
+              {
+                "id": "return_policy_2f2e66b9_03",
+                "rank": 5,
+                "score": 0.9553512930870056,
+                "source": "rerank"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_02",
+          "shipping_cod_9a3c8717_03",
+          "return_policy_2f2e66b9_05",
+          "return_policy_2f2e66b9_03",
+          "exchange_size_216f0802_01",
+          "exchange_size_216f0802_03",
+          "size_guide_d5cd5f47_01",
+          "size_guide_d5cd5f47_03",
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_03",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_04",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "checks": [],
+        "validations": [],
+        "corrected": false,
+        "calls": [
+          {
+            "stage": "intent",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 274,
+            "ms": 1841.2855999995372
+          },
+          {
+            "stage": "router",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 222,
+            "ms": 1871.6168999999354
+          },
+          {
+            "stage": "grade",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 1863,
+            "ms": 3509.022099999129
+          },
+          {
+            "stage": "feedback",
+            "model": "gpt-6.2-sol",
+            "success": true,
+            "tokens": 277,
+            "ms": 2251.219800000399
+          }
+        ],
+        "usage": {
+          "requests": 4,
+          "success": 4,
+          "failed": 0,
+          "known_tokens": 2636,
+          "unknown_usage": 0
+        },
+        "ms": {
+          "guardrail": 0.024200000552809797,
+          "classify": 1841.3502000003064,
+          "route": 1871.6765000008309,
+          "multi": 6491.037400001005,
+          "refuse": 0.04810000064026099,
+          "total": 10207.377200000337
+        },
+        "answer": {
+          "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+          "citation_chunk_ids": [],
+          "refused": true
+        },
+        "failures": []
+      }
+    }
+  }
+}

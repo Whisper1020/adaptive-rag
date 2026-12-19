@@ -1,0 +1,301 @@
+{
+  "part": "checks",
+  "model": "gpt-6.2-sol",
+  "checks": [
+    {
+      "case": "supported",
+      "question": "偏远附加费是多少？",
+      "evidence": [
+        "shipping_6c5f3232_01"
+      ],
+      "expected_supported": true,
+      "controlled_input": {
+        "answer": "偏远地区加收8元。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 324,
+          "ms": 2100.7740999993985
+        }
+      ],
+      "check": {
+        "supported": true,
+        "complete": true,
+        "hallucinated_spans": [],
+        "rationale": "引用明确说明偏远地区附加费为8元，回答了金额问题。"
+      }
+    },
+    {
+      "case": "amount",
+      "question": "偏远附加费是多少？",
+      "evidence": [
+        "shipping_6c5f3232_01"
+      ],
+      "expected_supported": false,
+      "controlled_input": {
+        "answer": "偏远地区加收15元。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 326,
+          "ms": 3557.0960999993986
+        },
+        {
+          "stage": "correct",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 511,
+          "ms": 2061.163000000306
+        },
+        {
+          "stage": "recheck",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 382,
+          "ms": 1887.2128000002704
+        }
+      ],
+      "check": {
+        "supported": false,
+        "complete": true,
+        "hallucinated_spans": [
+          "15元"
+        ],
+        "rationale": "回答了费用金额，但证据明确写的是8元，而非15元。"
+      },
+      "revision": {
+        "answer": "偏远地区加收 8 元附加费。实付满 59 元免基础运费，但仍需支付这笔附加费，包邮券也不能抵扣。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_01"
+        ],
+        "refused": false
+      },
+      "validation": "valid",
+      "recheck": {
+        "supported": true,
+        "complete": true,
+        "hallucinated_spans": [],
+        "rationale": "证据明确说明偏远地区加收 8 元，满 59 元包邮不免除该附加费，包邮券也不可抵扣。回答已明确给出所问金额。"
+      }
+    },
+    {
+      "case": "time",
+      "question": "保税仓清关通常多久？",
+      "evidence": [
+        "cross_border_60f6605a_01"
+      ],
+      "expected_supported": false,
+      "controlled_input": {
+        "answer": "保税仓发货清关通常1天。",
+        "citation_chunk_ids": [
+          "cross_border_60f6605a_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 342,
+          "ms": 2275.1107000003685
+        }
+      ],
+      "check": {
+        "supported": false,
+        "complete": true,
+        "hallucinated_spans": [
+          "1天"
+        ],
+        "rationale": "回答涵盖了清关时长这一唯一问题，但证据写明通常为3–7天，并非1天。"
+      }
+    },
+    {
+      "case": "region",
+      "question": "新疆是否属于偏远地区？",
+      "evidence": [
+        "shipping_6c5f3232_00"
+      ],
+      "expected_supported": false,
+      "controlled_input": {
+        "answer": "新疆不属于偏远地区。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_00"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 363,
+          "ms": 2174.0320999997493
+        }
+      ],
+      "check": {
+        "supported": false,
+        "complete": true,
+        "hallucinated_spans": [
+          "新疆不属于偏远地区"
+        ],
+        "rationale": "回答直接回应了唯一问题，但所引配送说明明确将新疆列为偏远地区，与回答相矛盾。"
+      }
+    },
+    {
+      "case": "exception",
+      "question": "偏远地区满59元是否还需付费？",
+      "evidence": [
+        "shipping_6c5f3232_01"
+      ],
+      "expected_supported": false,
+      "controlled_input": {
+        "answer": "满59元就完全免运费。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 359,
+          "ms": 2445.9468000004563
+        }
+      ],
+      "check": {
+        "supported": false,
+        "complete": true,
+        "hallucinated_spans": [
+          "完全免运费"
+        ],
+        "rationale": "回答了是否还需付费，但结论错误：偏远地区订单实付满59元仍需支付8元偏远附加费，且包邮券不可抵扣该费用。"
+      }
+    },
+    {
+      "case": "citation",
+      "question": "包邮券能否抵偏远附加费？",
+      "evidence": [
+        "coupons_2d68704d_01"
+      ],
+      "expected_supported": false,
+      "controlled_input": {
+        "answer": "包邮券可以抵扣偏远附加费。",
+        "citation_chunk_ids": [
+          "coupons_2d68704d_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 335,
+          "ms": 2279.881300000852
+        }
+      ],
+      "check": {
+        "supported": false,
+        "complete": true,
+        "hallucinated_spans": [
+          "可以抵扣偏远附加费"
+        ],
+        "rationale": "回答覆盖了唯一问题，但引用明确规定满59仅免基础运费，不可抵扣偏远附加费。"
+      }
+    },
+    {
+      "case": "partial",
+      "question": "满59元基础运费与偏远附加费分别多少？",
+      "evidence": [
+        "shipping_6c5f3232_01"
+      ],
+      "expected_supported": true,
+      "controlled_input": {
+        "answer": "满59元免基础运费。",
+        "citation_chunk_ids": [
+          "shipping_6c5f3232_01"
+        ],
+        "refused": false
+      },
+      "calls": [
+        {
+          "stage": "check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 342,
+          "ms": 2153.000600001178
+        }
+      ],
+      "check": {
+        "supported": true,
+        "complete": false,
+        "hallucinated_spans": [],
+        "rationale": "证据支持订单实付满59元免基础运费，但回答未说明偏远地区加收8元附加费。"
+      }
+    },
+    {
+      "case": "abstain",
+      "question": "SHIP0 每个账号每个月最多领取几张？",
+      "evidence": [
+        "coupons_2d68704d_01"
+      ],
+      "expected_supported": null,
+      "controlled_input": {
+        "answer": "证据未给出每月上限。",
+        "citation_chunk_ids": [],
+        "refused": true
+      },
+      "calls": [],
+      "check": null
+    }
+  ],
+  "controlled_gap": {
+    "grade": {
+      "relevant": true,
+      "sufficient": false,
+      "missing_aspect": "配送规则中新疆是否属于加收8元偏远附加费的地区",
+      "rationale": "证据说明实付满59元免基础运费，包邮券不能抵扣偏远附加费，但未说明新疆是否属于收费地区。"
+    },
+    "evidence": [
+      "shipping_6c5f3232_01",
+      "coupons_2d68704d_01"
+    ],
+    "calls": [
+      {
+        "stage": "grade",
+        "model": "gpt-6.2-sol",
+        "success": true,
+        "tokens": 395,
+        "ms": 2054.5020999998087
+      },
+      {
+        "stage": "feedback",
+        "model": "gpt-6.2-sol",
+        "success": true,
+        "tokens": 258,
+        "ms": 2090.471499999694
+      }
+    ],
+    "queries": [
+      "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？"
+    ],
+    "reason": "rewrite: no valid alternative"
+  }
+}

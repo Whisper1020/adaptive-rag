@@ -1,6 +1,11 @@
 """Adapter for the official OpenAI Responses endpoint."""
 
+from contextvars import ContextVar
+
 import httpx
+
+# Per-task usage avoids subtracting a shared counter across concurrent requests.
+request_tokens: ContextVar[int | None] = ContextVar("request_tokens", default=None)
 
 ENDPOINT = "https://api.openai.com/v1/responses"
 MODEL = "gpt-6.2-sol"
@@ -19,6 +24,7 @@ class OpenAIResponses:
         self.total_tokens = 0
 
     async def generate(self, system: str, user: str) -> str:
+        request_tokens.set(None)
         body = {
             "model": MODEL,
             "store": False,
@@ -62,7 +68,10 @@ class OpenAIResponses:
             )
             if not text.strip():
                 raise ValueError()
-            self.total_tokens += int(payload.get("usage", {}).get("total_tokens", 0))
+            usage = (payload.get("usage") or {}).get("total_tokens")
+            if isinstance(usage, int) and usage >= 0:
+                request_tokens.set(usage)
+                self.total_tokens += usage
             return text
         except (ValueError, KeyError, TypeError, AttributeError):
             raise RuntimeError("OpenAI 响应不完整或模型不匹配") from None

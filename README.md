@@ -1,6 +1,6 @@
 # adaptive-rag
 
-一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答与 [Phase 2 混合检索](docs/phase2.md)。工作流、业务工具与网页服务见[后续路线](docs/roadmap.md)。
+一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md) 和 [Phase 3 自适应工作流](docs/phase3.md)。业务工具与网页服务见[后续路线](docs/roadmap.md)。
 
 ## 从一个问题开始
 
@@ -25,7 +25,7 @@ python -m adaptive_rag --retrieve-only "包邮券能抵偏远附加费吗？"
 
 ## 问答与证据
 
-在线模式读取进程环境变量 `OPENAI_API_KEY`，也可通过 `--env-file <路径>` 指定密钥文件。只向 OpenAI 官方 Responses 端点发送系统提示词、本次问题和预算内证据，使用 `gpt-6.2-sol`。每次问答可能产生费用，请勿输入真实订单或敏感数据。
+在线模式读取进程环境变量 `OPENAI_API_KEY`，也可通过 `--env-file <路径>` 指定密钥文件。向 OpenAI 官方 Responses 端点发送各阶段提示、问题和所需的预算内证据，自适应模式还可能发送分类、缺口、先前查询、草稿和核验反馈，使用 `gpt-6.2-sol`。每次问答可能产生费用，请勿输入真实订单或敏感数据。
 
 ```powershell
 python -m adaptive_rag --trace "包邮券能抵偏远附加费吗？"
@@ -65,6 +65,17 @@ python examples/inspect_documents.py .\samples\policy.pdf .\samples\policy.docx
 ```
 
 最后一行的文件路径请替换为本机样本。DOCX 用原生解析，PDF 和常用图片的高分辨率解析依赖 Poppler、Tesseract 及 `chi_sim`、`eng` 语言包。将命令行工具加入 PATH，运行 `pdftoppm -v` 和 `tesseract --list-langs` 核对。首次版面解析还需要本地 YOLOX 权重或可下载权重的网络。解析失败会报告出错文件。输入应为可信的公开政策，简单掩码无法保证去除所有个人信息。
+
+## Phase 3 自适应问答
+
+加 `--adaptive` 后由 LangGraph 在直接答复、单轮检索、多轮检索、业务占位和拒答间选择。下列命令均离线。第二条需要本地 BGE 和重排权重，权重存放在独立目录时可指定 `--reranker-model`。
+
+```powershell
+python -m adaptive_rag --adaptive --offline --trace "你好"
+python -m adaptive_rag --adaptive --offline --retrieve-only --json "跨境购能七天无理由吗？清关多久？"
+```
+
+在线生成请配置密钥并移除 `--offline` 与 `--retrieve-only`。一次提问可能触发多次付费请求。MULTI 默认最多查 3 轮，先展开同篇证据再判断缺口。所有自适应知识库答复都要检查引用和事实，最多纠错一次。订单、物流等操作仍未接入。见[设计、逐题实验与复现方式](docs/phase3.md)。
 
 ## 测试与源码
 

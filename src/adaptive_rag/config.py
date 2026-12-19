@@ -25,7 +25,19 @@ class Settings:
     reranker_max_length: int = 512
     offline: bool = False
 
+    multi_context: ContextMode = "parent"
+    max_retrieval_hops: int = 3
+    max_correction_attempts: int = 1
+
+    @classmethod
+    def adaptive(cls, **overrides):
+        return cls(**({"retriever": "hybrid", "rerank": True} | overrides))
+
     def __post_init__(self):
+        if self.multi_context not in {"chunk", "parent"} or self.max_retrieval_hops < 1:
+            raise ValueError("无效的多轮证据设置")
+        if self.max_correction_attempts not in (0, 1):
+            raise ValueError("纠错只允许零次或一次")
         if self.top_k < 1 or self.max_context_chars < 1:
             raise ValueError("top_k 和上下文预算必须为正数")
         if self.context not in {"chunk", "parent"} or self.text_mode not in {

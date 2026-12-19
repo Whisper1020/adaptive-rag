@@ -1,0 +1,82 @@
+{
+  "part": "feedback",
+  "model": "gpt-6.2-sol",
+  "load_ms": 7464.1303999997035,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "bge-reranker-base",
+  "multi_context": "parent",
+  "original": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+  "missing_aspect": "配送规则中新疆是否属于加收8元偏远附加费的地区",
+  "queries": [
+    "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+    "配送政策中，订单实付满59元且使用包邮券时，寄往新疆是否仍需支付偏远地区附加费？"
+  ],
+  "reason": null,
+  "calls": [
+    {
+      "stage": "feedback",
+      "model": "gpt-6.2-sol",
+      "success": true,
+      "tokens": 330,
+      "ms": 2040.015200000198
+    },
+    {
+      "stage": "grade",
+      "model": "gpt-6.2-sol",
+      "success": true,
+      "tokens": 827,
+      "ms": 3289.419099999577
+    }
+  ],
+  "initial": [
+    "shipping_6c5f3232_01",
+    "coupons_2d68704d_01"
+  ],
+  "hits": [
+    {
+      "id": "shipping_6c5f3232_01",
+      "rank": 1,
+      "score": 0.9996321201324463,
+      "source": "rerank"
+    },
+    {
+      "id": "coupons_2d68704d_01",
+      "rank": 2,
+      "score": 0.9996285438537598,
+      "source": "rerank"
+    },
+    {
+      "id": "shipping_remote_104aa5d1_00",
+      "rank": 3,
+      "score": 0.9893654584884644,
+      "source": "rerank"
+    },
+    {
+      "id": "shipping_address_7242689a_01",
+      "rank": 4,
+      "score": 0.9257714748382568,
+      "source": "rerank"
+    },
+    {
+      "id": "shipping_split_5cae1477_01",
+      "rank": 5,
+      "score": 0.88234543800354,
+      "source": "rerank"
+    }
+  ],
+  "failures": [],
+  "evidence": [
+    "shipping_6c5f3232_01",
+    "coupons_2d68704d_01",
+    "shipping_remote_104aa5d1_00",
+    "shipping_address_7242689a_01",
+    "shipping_split_5cae1477_01"
+  ],
+  "context": "chunk",
+  "grade": {
+    "relevant": true,
+    "sufficient": false,
+    "missing_aspect": "偏远附加费适用地区清单中，新疆是否全境或仅部分地区适用。",
+    "rationale": "子问题：如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？证据明确满59元免基础运费，包邮券不可抵扣8元偏远附加费，但未说明新疆是否属于该附加费的适用范围。"
+  }
+}

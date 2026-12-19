@@ -13,6 +13,7 @@ from .vector import Hit
 class Context:
     text: str
     evidence: tuple[Chunk, ...]
+    skipped_ids: tuple[str, ...] = ()
 
 
 def _render(chunk: Chunk) -> str:
@@ -51,6 +52,7 @@ def build_context(corpus: Corpus, hits: list[Hit], settings: Settings) -> Contex
 
     kept: dict[str, Chunk] = {}
     lines = []
+    skipped = []
     remaining = settings.max_context_chars
     for chunk in candidates:
         if chunk.chunk_id in kept:
@@ -58,8 +60,11 @@ def build_context(corpus: Corpus, hits: list[Hit], settings: Settings) -> Contex
         line = _render(chunk)
         cost = len(line) + int(bool(lines))
         if cost > remaining:
+            skipped.append(chunk.chunk_id)
             continue
         kept[chunk.chunk_id] = chunk
         lines.append(line)
         remaining -= cost
-    return Context("\n".join(lines), tuple(kept.values()))
+    return Context(
+        "\n".join(lines), tuple(kept.values()), tuple(dict.fromkeys(skipped))
+    )

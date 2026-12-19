@@ -99,14 +99,16 @@ class RAGPipeline:
         recall.hits = recall.stages[s.retriever]
         return recall
 
-    async def ask(
-        self, query: str, *, context_mode: ContextMode | None = None
-    ) -> Result:
-        s = (
-            self.settings
-            if context_mode is None
-            else replace(self.settings, context=context_mode)
-        )
+    async def retrieve(
+        self,
+        query: str,
+        *,
+        rewriter: QueryRewriter | None = None,
+        allow_rewrite: bool = True,
+    ) -> tuple[list[Hit], dict]:
+        """Retrieve only. A feedback round supplies its own query without nested rewrites."""
+        s = self.settings
+        rewriter = rewriter or self.rewriter
         query = query.strip()
         validate_query(query, s.top_k)
         start = perf_counter()
@@ -126,13 +128,13 @@ class RAGPipeline:
         failures: list[str] = []
         queries = [query]
         models = {}
-        if s.rewrite:
+        if s.rewrite and allow_rewrite:
             if s.offline:
                 failures.append("rewrite: offline")
             else:
-                if self.rewriter.model is not None and s.max_queries > 1:
-                    models["rewrite"] = _model_name(self.rewriter.model)
-                rewriting = await self.rewriter.rewrite(query, s.max_queries)
+                if rewriter.model is not None and s.max_queries > 1:
+                    models["rewrite"] = _model_name(rewriter.model)
+                rewriting = await rewriter.rewrite(query, s.max_queries)
                 queries = rewriting.queries
                 if rewriting.reason:
                     failures.append(rewriting.reason)
@@ -142,7 +144,7 @@ class RAGPipeline:
         for q in queries:
             recall = await asyncio.to_thread(self._recall, q)
             for stage, ms in recall.ms.items():
-                timings[stage] += ms
+                timings[stage] = timings.get(stage, 0.0) + ms
             failures.extend(recall.failures)
             batches.append(recall.hits)
             runs.append(
@@ -178,6 +180,39 @@ class RAGPipeline:
             timings["rerank"] = _ms(t)
         hits = ranked[: s.top_k]
         timings["retrieval"] = _ms(start)
+        trace = dict(
+            original=query,
+            queries=queries,
+            runs=runs,
+            merged=describe(merged),
+            origins=origins,
+            reranked=describe(ranked) if ranked is not merged else None,
+            final=describe(hits),
+            models=models,
+            failures=failures,
+            ms=timings,
+        )
+        if "rerank" in models and isinstance(self.scorer, CrossEncoderScorer):
+            trace["reranker"] = dict(
+                model=s.reranker_model,
+                device=s.reranker_device,
+                load_ms=self.scorer.load_ms,
+            )
+        return hits, trace
+
+    async def ask(
+        self, query: str, *, context_mode: ContextMode | None = None
+    ) -> Result:
+        s = (
+            self.settings
+            if context_mode is None
+            else replace(self.settings, context=context_mode)
+        )
+        start = perf_counter()
+        query = query.strip()
+        hits, trace = await self.retrieve(query)
+        timings = trace["ms"]
+        models = trace["models"]
         t = perf_counter()
         context = build_context(self.corpus, hits, s)
         timings["context"] = _ms(t)
@@ -189,23 +224,5 @@ class RAGPipeline:
             answer = await generate_answer(self.model, query, context)
             timings["generation"] = _ms(t)
         timings["total"] = _ms(start)
-        trace = dict(
-            original=query,
-            queries=queries,
-            runs=runs,
-            merged=describe(merged),
-            origins=origins,
-            reranked=describe(ranked) if ranked is not merged else None,
-            final=describe(hits),
-            evidence_ids=[c.chunk_id for c in context.evidence],
-            models=models,
-            failures=failures,
-            ms=timings,
-        )
-        if "rerank" in models and isinstance(self.scorer, CrossEncoderScorer):
-            trace["reranker"] = dict(
-                model=s.reranker_model,
-                device=s.reranker_device,
-                load_ms=self.scorer.load_ms,
-            )
+        trace["evidence_ids"] = [c.chunk_id for c in context.evidence]
         return Result(hits, context, answer, trace)
