@@ -4,9 +4,9 @@
 
 ```text
 启动一次
-  读取目录 → 选择解析器 → Document 与 Chunk → 去重 → 章节加正文 → BGE → 内存矩阵
+  读取目录 → 解析与去重 → 按模式构建 BGE 矩阵、BM25 词项统计或两者
 每次提问
-  问题 → BGE → 归一化点积 → 排名前五的子块
+  问题 → 可选改写 → 逐条 Dense / BM25 / RRF → 按 ID 合并 → 可选精排 → 前五子块
                            ↓
                 按需补充同篇片段 → 证据预算
                            ↓
@@ -26,7 +26,12 @@
 
 [本地 BGE](../src/adaptive_rag/providers/embeddings.py) 默认在 CPU 上运行。内置政策形成 127 × 512 的 float32 矩阵。[VectorIndex](../src/adaptive_rag/retrieval/vector.py) 检查维度、有限值和零向量，归一化后通过矩阵点积计算余弦相似度。相同分数按原顺序返回。模型对超长输入截断，编码前给出警告。
 
-构建索引和查询使用同一个模型。只对文档侧切换三种文本表示。一个交互进程只建一次索引，修改知识库后需重启。此阶段不做改写、关键词融合或重排。
+构建索引和查询使用同一个模型。只对文档侧切换三种文本表示。一个交互进程只建一次索引，修改知识库后需重启。以上是默认 Dense 路径。Phase 2 保持该路径可复现，并加入下列选择。
+
+- [Retriever](../src/adaptive_rag/retrieval/base.py) 要求同步 `search`。`Hit.source` 区分 dense、bm25、rrf 和 rerank。`build_index` 按配置构建索引。BM25 单路不加载向量模型。
+- 可选 [QueryRewriter](../src/adaptive_rag/retrieval/query_rewrite.py) 保留原问题。每个问题独立取候选。[HybridRetriever](../src/adaptive_rag/retrieval/hybrid.py) 按 Dense、BM25 顺序召回，各取 8 个。按名次 [RRF 融合](../src/adaptive_rag/retrieval/fusion.py) 后保留 8 个。跨问题按首次命中去重。
+- 可选 [CrossEncoderScorer](../src/adaptive_rag/providers/reranker.py) 用原问题与候选文本成对打分。精排失败保留合并顺序。最后才取 `top_k`。具体条件和真实推理对照见 [Phase 2](phase2.md)。
+- `Result.trace` 记录执行问题、每路排名、合并来源、精排前后顺序、证据、耗时与降级。检索无匹配可返回空证据，两路异常会报错。
 
 ## 3. 从子块构造证据
 

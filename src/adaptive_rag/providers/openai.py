@@ -7,6 +7,8 @@ MODEL = "gpt-6.2-sol"
 
 
 class OpenAIResponses:
+    model_name = MODEL
+
     def __init__(
         self, api_key: str, *, transport: httpx.AsyncBaseTransport | None = None
     ):

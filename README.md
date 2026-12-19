@@ -1,6 +1,6 @@
 # adaptive-rag
 
-一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。当前完成 Phase 1，支持本地检索与 OpenAI 生成。混合检索、工作流、业务工具与网页服务见[后续路线](docs/roadmap.md)。
+一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答与 [Phase 2 混合检索](docs/phase2.md)。工作流、业务工具与网页服务见[后续路线](docs/roadmap.md)。
 
 ## 从一个问题开始
 
@@ -19,7 +19,7 @@ python -m pip install -e ".[dev,bge]"
 python -m adaptive_rag --retrieve-only "包邮券能抵偏远附加费吗？"
 ```
 
-- 基础包 `pip install -e .` 支持 Markdown 解析、上下文和生成接口。CLI 检索需要 `bge`。开发测试用 `dev`。
+- 基础包 `pip install -e .` 支持 Markdown 解析、BM25、上下文和生成接口。Dense、混合与精排需要 `bge`。开发测试用 `dev`。
 - 默认读取当前目录下 `knowledge/` 的第一层文件。可传 `--knowledge <目录>`，不会递归扫描子目录。内置 39 篇政策均为公开演示数据，见[来源与许可](NOTICE.md)。
 - `--retrieve-only` 不调用 OpenAI。`--offline` 进一步限制为缓存模型并关闭 NLTK 自动下载。首次离线运行前请备齐模型与所需资源。
 
@@ -43,6 +43,18 @@ python -m adaptive_rag --offline --json "NEW10 满多少能用？"
 | `--max-context-chars` | 4000 | 限制序列化后的证据字符数，完整保留可容纳的片段 |
 | `--trace` | 关闭 | 同时显示排名和实际证据 |
 | `--json` | 关闭 | 输出命中、预算内证据、回答和来源，便于程序检查 |
+
+## Phase 2 混合检索
+
+保留纯向量默认配置。`--retriever bm25` 只用关键词，`--retriever hybrid` 组合两路。`--recall-k 8` 控制混合模式下的各路与融合深度，`--rrf-k 60` 控制名次平滑，`--top-k 5` 限制最终条数。`--rerank` 对合并候选使用本地精排。`--rewrite` 在在线问答中额外请求一次模型，默认最多执行原问题和一条改写，`--offline` 与 `--retrieve-only` 都跳过远程改写。
+
+```powershell
+python -m adaptive_rag --offline --retriever bm25 "NEW10满多少能用"
+python -m adaptive_rag --offline --retriever hybrid --trace "私拆耳机还保修吗"
+python -m adaptive_rag --offline --retriever hybrid --rerank --json "积分怎么抵钱"
+```
+
+最后一条需要已缓存的 `BAAI/bge-reranker-base` 或用 `--reranker-model` 指定本地目录。缺失时保留融合顺序，检查 `trace.failures`。65 题 CPU 实测中，Dense、混合、混合加精排的首位命中分别为 53、56、58。增加真实 LLM 改写后，64 题采用改写、1 题回退，首位命中仍为 58。平均检索耗时由 0.50 秒升至 2.58 秒，改写默认关闭。详见[实验报告与付费边界](docs/phase2.md)、[A～D 摘要](docs/phase2-results.json)及[D/E 逐题对照](docs/phase2-e-results.json)。
 
 ## 可选的多格式解析
 

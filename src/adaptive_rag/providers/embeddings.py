@@ -8,6 +8,8 @@ MODEL = "BAAI/bge-small-zh-v1.5"
 
 
 class BGE:
+    model_name = MODEL
+
     def __init__(self, *, offline: bool = False, device: str = "cpu"):
         try:
             from sentence_transformers import SentenceTransformer

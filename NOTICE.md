@@ -6,4 +6,6 @@
 
 [ingestion](src/adaptive_rag/ingestion/) 与 [retrieval](src/adaptive_rag/retrieval/) 参考并改写了上游 [app/retrieval](https://github.com/JEen-wang/Adaptive-rag/tree/2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8/app/retrieval) 的文档分类、文本清理、滑动分窗、片段编号和多格式元素处理逻辑。保留上游的正文去重与本地 BGE 检索思路。解析回退、标题增强、父文档扩展、证据预算与引用约束见[架构说明](docs/architecture.md)。
 
+Phase 2 参考同一版本 `app/retrieval/` 的分词、BM25、RRF、混合检索、改写与精排思路，以及 `app/agents/nodes/retrieval.py` 的跨查询去重顺序，适配自建的同步接口和追踪结构。使用上游 `eval/dataset/rag_eval.jsonl` 作外部评测输入，仓库保留自测指标、少量示例问题和 E 组生成的改写建议与排名记录，见[报告](docs/phase2.md)。
+
 以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。

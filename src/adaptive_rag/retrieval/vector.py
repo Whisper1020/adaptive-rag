@@ -1,20 +1,11 @@
 """Exact cosine search. Chunk rows and their vectors share one stable order."""
 
-from dataclasses import dataclass
-
 import numpy as np
 
 from ..config import TextMode
 from ..providers.base import Embedder
-from ..schemas.document import Chunk
+from .base import Hit, index_text, validate_query
 from .ingest import Corpus
-
-
-@dataclass(frozen=True, slots=True)
-class Hit:
-    chunk: Chunk
-    score: float
-    rank: int
 
 
 def _unit_rows(raw: np.ndarray, rows: int) -> np.ndarray:
@@ -33,17 +24,11 @@ class VectorIndex:
         self.chunks = tuple(corpus.chunks.values())
         if not self.chunks:
             raise ValueError("知识库没有可检索片段")
-        field = {
-            "body": "content",
-            "section": "section_text",
-            "full": "retrieval_text",
-        }[mode]
-        texts = [getattr(c, field) for c in self.chunks]
+        texts = [index_text(c, mode) for c in self.chunks]
         self.matrix = _unit_rows(embedder.encode(texts), len(texts))
 
     def search(self, query: str, top_k: int = 5) -> list[Hit]:
-        if not query.strip() or top_k <= 0:
-            raise ValueError("查询不能为空，top_k 必须大于零")
+        validate_query(query, top_k)
         vector = _unit_rows(self.embedder.encode([query]), 1)[0]
         if self.matrix.shape[1] != vector.size:
             raise ValueError("查询和索引的向量维度不同")

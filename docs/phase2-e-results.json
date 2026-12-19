@@ -1,0 +1,2554 @@
+{
+  "date": "2026-12-19",
+  "dataset": "JEen-wang/Adaptive-rag@2a12a62/eval/dataset/rag_eval.jsonl",
+  "settings": {
+    "documents": 39,
+    "chunks": 127,
+    "mode": "section",
+    "recall_k": 8,
+    "top_k": 5,
+    "rrf_k": 60,
+    "llm": "gpt-6.2-sol",
+    "embedding": "BAAI/bge-small-zh-v1.5",
+    "embedding_device": "cpu",
+    "embedding_load_ms": 6081.73,
+    "reranker": "bge-reranker-base",
+    "reranker_device": "cpu",
+    "batch_size": 8,
+    "reranker_max_length": 512,
+    "reranker_load_ms": 641.11,
+    "max_queries": 2,
+    "model_store": false,
+    "extra_probe": false
+  },
+  "groups": {
+    "D": {
+      "n": 65,
+      "counts": {
+        "top1": 58,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.892308,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.946154,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "mean_ms": {
+        "rewrite": 0.0,
+        "dense": 7.1729,
+        "bm25": 0.3431,
+        "rrf": 0.0303,
+        "merge": 0.0278,
+        "rerank": 496.6178,
+        "context": 0.0662,
+        "generation": 0.0,
+        "retrieval": 504.5112,
+        "total": 504.5783
+      },
+      "degraded": [],
+      "index_build_ms": 725.2,
+      "rr5_up": [
+        "r006",
+        "r009",
+        "r014",
+        "r021",
+        "r022",
+        "r027",
+        "r029",
+        "r031",
+        "r060"
+      ],
+      "rr5_down": [
+        "r008",
+        "r019"
+      ]
+    },
+    "E": {
+      "n": 65,
+      "counts": {
+        "top1": 58,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.892308,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.946154,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 10.630769,
+        "final": 5
+      },
+      "mean_ms": {
+        "rewrite": 2041.4858,
+        "dense": 15.9659,
+        "bm25": 0.6904,
+        "rrf": 0.0672,
+        "merge": 0.0315,
+        "rerank": 521.575,
+        "context": 0.057,
+        "generation": 0.0,
+        "retrieval": 2580.4667,
+        "total": 2580.5245
+      },
+      "degraded": [
+        "r038"
+      ],
+      "index_build_ms": 1194.93,
+      "total_tokens": 9166
+    }
+  },
+  "comparison": {
+    "api_completed": 64,
+    "usage": 9166,
+    "n_rewritten": 64,
+    "failures": [
+      [
+        "r038",
+        [
+          "rewrite: RuntimeError"
+        ]
+      ]
+    ],
+    "added_count": 171,
+    "added_mean": 2.6308,
+    "more_candidates": 62,
+    "new_top5_count": 24,
+    "new_top5_queries": 19,
+    "top1_chunk_changed": [],
+    "rank_up": [],
+    "rank_down": [],
+    "timings_ms": {
+      "rewrite": {
+        "mean": 2041.486,
+        "median": 1799.099,
+        "p95": 4144.403,
+        "max": 5336.376
+      },
+      "rerank": {
+        "mean": 521.575,
+        "median": 514.242,
+        "p95": 766.757,
+        "max": 875.475
+      },
+      "retrieval": {
+        "mean": 2580.467,
+        "median": 2349.816,
+        "p95": 4930.975,
+        "max": 5830.482
+      }
+    },
+    "exact_top5_changes": 19,
+    "new_top5_relevant_queries": [
+      "r014"
+    ],
+    "new_top5_doc_added_queries": [
+      "r002",
+      "r004",
+      "r007",
+      "r011",
+      "r016",
+      "r019",
+      "r020",
+      "r028",
+      "r033",
+      "r036",
+      "r044",
+      "r045",
+      "r049",
+      "r050",
+      "r057",
+      "r058",
+      "r059"
+    ],
+    "rewrite_choices": {
+      "1": 50,
+      "2": 14
+    }
+  },
+  "cases": [
+    {
+      "id": "r001",
+      "rewrite": "定制商品是否适用七天无理由退货政策？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 5336.376,
+      "retrieval_ms": 5830.482,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_02",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_01",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_02",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_01",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [],
+      "added_top5": [],
+      "suggestions": [
+        "定制商品是否适用七天无理由退货政策？"
+      ]
+    },
+    {
+      "id": "r002",
+      "rewrite": "订单满59是否包邮？偏远地区是否适用满59包邮政策？",
+      "failures": [],
+      "tokens": 148,
+      "rewrite_ms": 4561.302,
+      "retrieval_ms": 5093.186,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_01",
+        "coupons_2d68704d_01",
+        "promo_stacking_a3820716_02",
+        "shipping_cod_9a3c8717_02",
+        "shipping_6c5f3232_00"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_01",
+        "coupons_2d68704d_01",
+        "promo_stacking_a3820716_02",
+        "shipping_cod_9a3c8717_02",
+        "shipping_split_5cae1477_01"
+      ],
+      "added": [
+        "shipping_split_5cae1477_01",
+        "shipping_cod_9a3c8717_01"
+      ],
+      "added_top5": [
+        "shipping_split_5cae1477_01"
+      ],
+      "suggestions": [
+        "订单满59是否包邮？偏远地区是否适用满59包邮政策？"
+      ]
+    },
+    {
+      "id": "r003",
+      "rewrite": "商品存在质量问题时，运费由谁承担？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 1900.361,
+      "retrieval_ms": 2349.816,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_03",
+        "pickup_return_d230b6de_03",
+        "return_custom_d31491b4_02",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_01"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_03",
+        "pickup_return_d230b6de_03",
+        "return_custom_d31491b4_02",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_01"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "shipping_remote_104aa5d1_02",
+        "logistics_exception_b97f65d5_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "商品存在质量问题时，运费由谁承担？"
+      ]
+    },
+    {
+      "id": "r004",
+      "rewrite": "电子发票开具时效是多久？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 2014.977,
+      "retrieval_ms": 2573.91,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_01",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_01",
+        "invoice_vat_d600f1a3_02",
+        "missing_wrong_item_3dcbac87_01"
+      ],
+      "E_top5": [
+        "faq_1021b2da_01",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_01",
+        "shipping_6c5f3232_00",
+        "shipping_remote_104aa5d1_03"
+      ],
+      "added": [
+        "shipping_6c5f3232_00",
+        "shipping_remote_104aa5d1_03",
+        "shipping_6c5f3232_02"
+      ],
+      "added_top5": [
+        "shipping_6c5f3232_00",
+        "shipping_remote_104aa5d1_03"
+      ],
+      "suggestions": [
+        "电子发票开具时效是多久？"
+      ]
+    },
+    {
+      "id": "r005",
+      "rewrite": "数码商品的保修期限是多久？",
+      "failures": [],
+      "tokens": 137,
+      "rewrite_ms": 1710.256,
+      "retrieval_ms": 2140.223,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_1f88fd5f_00",
+        "warranty_jewelry_579c96b6_01",
+        "return_electronics_ecb5e89c_03",
+        "repair_onsite_ede3d888_01",
+        "return_policy_2f2e66b9_04"
+      ],
+      "E_top5": [
+        "warranty_1f88fd5f_00",
+        "warranty_jewelry_579c96b6_01",
+        "return_electronics_ecb5e89c_03",
+        "repair_onsite_ede3d888_01",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_01",
+        "live_presale_2eba858e_01",
+        "shipping_split_5cae1477_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "数码商品的保修期限是多久？"
+      ]
+    },
+    {
+      "id": "r006",
+      "rewrite": "花呗是否支持分期付款？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 1688.587,
+      "retrieval_ms": 2236.765,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_00",
+        "points_expiry_52095870_00",
+        "payment_methods_82a85cb2_02",
+        "installment_huabei_55f3f6f1_01",
+        "installment_huabei_55f3f6f1_02"
+      ],
+      "E_top5": [
+        "faq_1021b2da_00",
+        "points_expiry_52095870_00",
+        "payment_methods_82a85cb2_02",
+        "installment_huabei_55f3f6f1_01",
+        "installment_huabei_55f3f6f1_02"
+      ],
+      "added": [
+        "shipping_cod_9a3c8717_01",
+        "price_protect_f0bf249d_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "花呗是否支持分期付款？"
+      ]
+    },
+    {
+      "id": "r007",
+      "rewrite": "订单未支付多久会被取消？",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 1844.169,
+      "retrieval_ms": 2149.695,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_00",
+        "promo_stacking_a3820716_03",
+        "repair_onsite_ede3d888_03",
+        "shipping_split_5cae1477_02",
+        "restock_notify_8fe4d981_03"
+      ],
+      "E_top5": [
+        "faq_1021b2da_00",
+        "promo_stacking_a3820716_03",
+        "repair_onsite_ede3d888_03",
+        "shipping_6c5f3232_02",
+        "shipping_split_5cae1477_02"
+      ],
+      "added": [
+        "shipping_6c5f3232_02"
+      ],
+      "added_top5": [
+        "shipping_6c5f3232_02"
+      ],
+      "suggestions": [
+        "订单未支付多久会被取消？",
+        "未支付订单的取消时限"
+      ]
+    },
+    {
+      "id": "r008",
+      "rewrite": "购物积分如何抵扣订单金额？",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 1931.425,
+      "retrieval_ms": 2380.265,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "points_expiry_52095870_00",
+        "faq_1021b2da_02",
+        "points_expiry_52095870_03",
+        "points_expiry_52095870_02",
+        "coupons_2d68704d_02"
+      ],
+      "E_top5": [
+        "points_expiry_52095870_00",
+        "faq_1021b2da_02",
+        "points_expiry_52095870_03",
+        "points_expiry_52095870_02",
+        "coupons_2d68704d_02"
+      ],
+      "added": [
+        "invoice_vat_d600f1a3_03",
+        "gift_card_25ceb666_02",
+        "cross_border_60f6605a_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "购物积分如何抵扣订单金额？",
+        "积分抵扣规则及使用方式是什么？"
+      ]
+    },
+    {
+      "id": "r009",
+      "rewrite": "客服服务时间的截止时间是几点？",
+      "failures": [],
+      "tokens": 134,
+      "rewrite_ms": 2118.037,
+      "retrieval_ms": 2577.896,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "complaint_sla_f6fe97f8_01",
+        "shipping_6c5f3232_02",
+        "install_appliance_ff51ceed_01"
+      ],
+      "E_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "complaint_sla_f6fe97f8_01",
+        "shipping_6c5f3232_02",
+        "install_appliance_ff51ceed_01"
+      ],
+      "added": [
+        "refund_timeline_dbf0b0cb_02",
+        "complaint_sla_f6fe97f8_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "客服服务时间的截止时间是几点？"
+      ]
+    },
+    {
+      "id": "r010",
+      "rewrite": "夜间是否可以审核退款申请？",
+      "failures": [],
+      "tokens": 134,
+      "rewrite_ms": 2046.576,
+      "retrieval_ms": 2634.573,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "return_policy_2f2e66b9_04",
+        "return_electronics_ecb5e89c_03",
+        "return_policy_2f2e66b9_03"
+      ],
+      "E_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_01",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "installment_huabei_55f3f6f1_03",
+        "shipping_6c5f3232_02",
+        "shipping_address_7242689a_02",
+        "return_policy_2f2e66b9_01"
+      ],
+      "added_top5": [
+        "return_policy_2f2e66b9_01"
+      ],
+      "suggestions": [
+        "夜间是否可以审核退款申请？"
+      ]
+    },
+    {
+      "id": "r011",
+      "rewrite": "已拆封的数码产品是否适用无理由退货政策？",
+      "failures": [],
+      "tokens": 147,
+      "rewrite_ms": 1713.868,
+      "retrieval_ms": 2466.064,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_05",
+        "return_policy_2f2e66b9_01",
+        "return_food_287bf71d_02",
+        "return_food_287bf71d_01",
+        "return_policy_2f2e66b9_04"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_05",
+        "return_policy_2f2e66b9_01",
+        "return_food_287bf71d_02",
+        "return_food_287bf71d_01",
+        "return_apparel_bef262ac_02"
+      ],
+      "added": [
+        "cross_border_60f6605a_02",
+        "return_apparel_bef262ac_02",
+        "return_custom_d31491b4_00"
+      ],
+      "added_top5": [
+        "return_apparel_bef262ac_02"
+      ],
+      "suggestions": [
+        "已拆封的数码产品是否适用无理由退货政策？"
+      ]
+    },
+    {
+      "id": "r012",
+      "rewrite": "商品存在质量问题时，提交凭证的时限是几天？",
+      "failures": [],
+      "tokens": 146,
+      "rewrite_ms": 3019.975,
+      "retrieval_ms": 3426.245,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_03",
+        "return_electronics_ecb5e89c_03",
+        "refund_timeline_dbf0b0cb_02",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_03",
+        "return_electronics_ecb5e89c_03",
+        "refund_timeline_dbf0b0cb_02",
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "商品存在质量问题时，提交凭证的时限是几天？"
+      ]
+    },
+    {
+      "id": "r013",
+      "rewrite": "超过7天且商品无质量问题，是否可以退货？",
+      "failures": [],
+      "tokens": 144,
+      "rewrite_ms": 1641.776,
+      "retrieval_ms": 2128.661,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_01",
+        "cross_border_60f6605a_02",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_01",
+        "cross_border_60f6605a_02",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "repair_onsite_ede3d888_03",
+        "size_guide_d5cd5f47_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "超过7天且商品无质量问题，是否可以退货？"
+      ]
+    },
+    {
+      "id": "r014",
+      "rewrite": "贴身服饰清洗后是否符合退货条件？",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 1757.793,
+      "retrieval_ms": 2540.063,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_policy_2f2e66b9_05",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_01",
+        "return_policy_2f2e66b9_04",
+        "size_guide_d5cd5f47_02"
+      ],
+      "E_top5": [
+        "return_policy_2f2e66b9_05",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_01",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "installment_huabei_55f3f6f1_03",
+        "return_policy_2f2e66b9_02",
+        "shipping_split_5cae1477_01",
+        "repair_onsite_ede3d888_03"
+      ],
+      "added_top5": [
+        "return_policy_2f2e66b9_02"
+      ],
+      "suggestions": [
+        "贴身服饰清洗后是否符合退货条件？"
+      ]
+    },
+    {
+      "id": "r015",
+      "rewrite": "江浙沪地区的发货时效是多久？",
+      "failures": [],
+      "tokens": 140,
+      "rewrite_ms": 1838.36,
+      "retrieval_ms": 2447.897,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_00",
+        "shipping_6c5f3232_02",
+        "shipping_cod_9a3c8717_01",
+        "cross_border_60f6605a_01",
+        "restock_notify_8fe4d981_01"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_00",
+        "shipping_6c5f3232_02",
+        "shipping_cod_9a3c8717_01",
+        "cross_border_60f6605a_01",
+        "restock_notify_8fe4d981_01"
+      ],
+      "added": [
+        "shipping_split_5cae1477_03",
+        "return_policy_2f2e66b9_04",
+        "shipping_remote_104aa5d1_03",
+        "invoice_vat_d600f1a3_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "江浙沪地区的发货时效是多久？"
+      ]
+    },
+    {
+      "id": "r016",
+      "rewrite": "配送到新疆的预计送达时效是多久？",
+      "failures": [],
+      "tokens": 137,
+      "rewrite_ms": 1736.902,
+      "retrieval_ms": 2304.684,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_00",
+        "shipping_remote_104aa5d1_03",
+        "shipping_6c5f3232_02",
+        "restock_notify_8fe4d981_01",
+        "price_protect_f0bf249d_03"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_00",
+        "shipping_remote_104aa5d1_03",
+        "shipping_6c5f3232_02",
+        "restock_notify_8fe4d981_01",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_04",
+        "shipping_remote_104aa5d1_00",
+        "restock_notify_8fe4d981_02",
+        "refund_timeline_dbf0b0cb_02",
+        "repair_onsite_ede3d888_03"
+      ],
+      "added_top5": [
+        "return_policy_2f2e66b9_04"
+      ],
+      "suggestions": [
+        "配送到新疆的预计送达时效是多久？"
+      ]
+    },
+    {
+      "id": "r017",
+      "rewrite": "偏远地区配送附加费的收费标准是多少？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 1517.967,
+      "retrieval_ms": 2039.429,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "shipping_remote_104aa5d1_00",
+        "shipping_6c5f3232_01",
+        "shipping_address_7242689a_01",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_01"
+      ],
+      "E_top5": [
+        "shipping_remote_104aa5d1_00",
+        "shipping_6c5f3232_01",
+        "shipping_address_7242689a_01",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_01"
+      ],
+      "added": [
+        "warranty_jewelry_579c96b6_03",
+        "install_appliance_ff51ceed_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "偏远地区配送附加费的收费标准是多少？"
+      ]
+    },
+    {
+      "id": "r018",
+      "rewrite": "订单支付后未发货，多久可以催促发货？",
+      "failures": [],
+      "tokens": 155,
+      "rewrite_ms": 1861.179,
+      "retrieval_ms": 2363.142,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_02",
+        "repair_onsite_ede3d888_03",
+        "shipping_split_5cae1477_03",
+        "live_presale_2eba858e_02",
+        "restock_notify_8fe4d981_01"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_02",
+        "repair_onsite_ede3d888_03",
+        "shipping_split_5cae1477_03",
+        "live_presale_2eba858e_02",
+        "restock_notify_8fe4d981_01"
+      ],
+      "added": [
+        "promo_stacking_a3820716_03",
+        "shipping_address_7242689a_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "订单支付后未发货，多久可以催促发货？",
+        "支付后订单未发货的催发货时间规定"
+      ]
+    },
+    {
+      "id": "r019",
+      "rewrite": "物流信息停止更新多久后可以联系客服？",
+      "failures": [],
+      "tokens": 150,
+      "rewrite_ms": 1865.447,
+      "retrieval_ms": 2306.101,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "logistics_exception_b97f65d5_00",
+        "shipping_6c5f3232_03",
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "logistics_exception_b97f65d5_03"
+      ],
+      "E_top5": [
+        "logistics_exception_b97f65d5_00",
+        "shipping_6c5f3232_03",
+        "faq_1021b2da_03",
+        "shipping_address_7242689a_03",
+        "handoff_hours_2d7a34e9_01"
+      ],
+      "added": [
+        "shipping_address_7242689a_03",
+        "privacy_cs_0c4fad81_01",
+        "cross_border_60f6605a_01"
+      ],
+      "added_top5": [
+        "shipping_address_7242689a_03"
+      ],
+      "suggestions": [
+        "物流信息停止更新多久后可以联系客服？",
+        "物流停滞多长时间可以联系平台客服？"
+      ]
+    },
+    {
+      "id": "r020",
+      "rewrite": "家居百货的保修期限为几个月？",
+      "failures": [],
+      "tokens": 140,
+      "rewrite_ms": 2187.793,
+      "retrieval_ms": 2629.567,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_1f88fd5f_00",
+        "repair_onsite_ede3d888_01",
+        "warranty_jewelry_579c96b6_01",
+        "return_policy_2f2e66b9_04",
+        "warranty_battery_a9dec946_03"
+      ],
+      "E_top5": [
+        "warranty_1f88fd5f_00",
+        "repair_onsite_ede3d888_01",
+        "warranty_jewelry_579c96b6_01",
+        "price_protect_f0bf249d_01",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "live_presale_2eba858e_01",
+        "price_protect_f0bf249d_01"
+      ],
+      "added_top5": [
+        "price_protect_f0bf249d_01"
+      ],
+      "suggestions": [
+        "家居百货的保修期限为几个月？"
+      ]
+    },
+    {
+      "id": "r021",
+      "rewrite": "商品进水是否属于保修范围？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 1588.047,
+      "retrieval_ms": 2040.385,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_1f88fd5f_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "repair_onsite_ede3d888_01",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "E_top5": [
+        "warranty_1f88fd5f_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "repair_onsite_ede3d888_01",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "shipping_cod_9a3c8717_01",
+        "return_custom_d31491b4_02",
+        "shipping_split_5cae1477_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "商品进水是否属于保修范围？"
+      ]
+    },
+    {
+      "id": "r022",
+      "rewrite": "保修检测需要多长时间？",
+      "failures": [],
+      "tokens": 144,
+      "rewrite_ms": 1799.099,
+      "retrieval_ms": 2140.666,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_1f88fd5f_02",
+        "repair_onsite_ede3d888_01",
+        "warranty_battery_a9dec946_01",
+        "return_policy_2f2e66b9_04",
+        "warranty_1f88fd5f_00"
+      ],
+      "E_top5": [
+        "warranty_1f88fd5f_02",
+        "repair_onsite_ede3d888_01",
+        "warranty_battery_a9dec946_01",
+        "return_policy_2f2e66b9_04",
+        "warranty_1f88fd5f_00"
+      ],
+      "added": [
+        "repair_onsite_ede3d888_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "保修检测需要多长时间？",
+        "保修服务的检测时限是多久？"
+      ]
+    },
+    {
+      "id": "r023",
+      "rewrite": "优惠券 NEW10 的最低订单金额使用门槛是多少？",
+      "failures": [],
+      "tokens": 140,
+      "rewrite_ms": 1626.223,
+      "retrieval_ms": 2191.433,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "complaint_sla_f6fe97f8_03",
+        "return_custom_d31491b4_03",
+        "live_presale_2eba858e_03"
+      ],
+      "E_top5": [
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "complaint_sla_f6fe97f8_03",
+        "return_custom_d31491b4_03",
+        "live_presale_2eba858e_03"
+      ],
+      "added": [
+        "shipping_6c5f3232_01",
+        "gift_card_25ceb666_02",
+        "price_protect_f0bf249d_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "优惠券 NEW10 的最低订单金额使用门槛是多少？"
+      ]
+    },
+    {
+      "id": "r024",
+      "rewrite": "新客券是否可以与品类券叠加使用？",
+      "failures": [],
+      "tokens": 146,
+      "rewrite_ms": 1517.438,
+      "retrieval_ms": 1964.577,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "coupons_2d68704d_00",
+        "coupons_2d68704d_02",
+        "return_custom_d31491b4_03",
+        "gift_card_25ceb666_02",
+        "membership_plus_ab644d62_03"
+      ],
+      "E_top5": [
+        "coupons_2d68704d_00",
+        "coupons_2d68704d_02",
+        "return_custom_d31491b4_03",
+        "gift_card_25ceb666_02",
+        "membership_plus_ab644d62_03"
+      ],
+      "added": [
+        "warranty_1f88fd5f_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "新客券是否可以与品类券叠加使用？"
+      ]
+    },
+    {
+      "id": "r025",
+      "rewrite": "包邮券是否适用于抵扣偏远附加费？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 1684.882,
+      "retrieval_ms": 2233.229,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_01",
+        "shipping_remote_104aa5d1_00",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_01",
+        "coupons_2d68704d_02"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_01",
+        "shipping_remote_104aa5d1_00",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_01",
+        "coupons_2d68704d_02"
+      ],
+      "added": [
+        "invoice_vat_d600f1a3_03",
+        "shipping_remote_104aa5d1_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "包邮券是否适用于抵扣偏远附加费？"
+      ]
+    },
+    {
+      "id": "r026",
+      "rewrite": "积分是否可以用于抵扣运费？",
+      "failures": [],
+      "tokens": 135,
+      "rewrite_ms": 1534.569,
+      "retrieval_ms": 2111.636,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "coupons_2d68704d_02",
+        "payment_methods_82a85cb2_02",
+        "faq_1021b2da_02",
+        "return_custom_d31491b4_03",
+        "coupons_2d68704d_01"
+      ],
+      "E_top5": [
+        "coupons_2d68704d_02",
+        "payment_methods_82a85cb2_02",
+        "faq_1021b2da_02",
+        "return_custom_d31491b4_03",
+        "coupons_2d68704d_01"
+      ],
+      "added": [
+        "invoice_vat_d600f1a3_03",
+        "shipping_split_5cae1477_01",
+        "points_expiry_52095870_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "积分是否可以用于抵扣运费？"
+      ]
+    },
+    {
+      "id": "r027",
+      "rewrite": "定制商品是否适用优惠券码 NEW10？",
+      "failures": [],
+      "tokens": 140,
+      "rewrite_ms": 1778.509,
+      "retrieval_ms": 2242.727,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "return_custom_d31491b4_03",
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "shipping_cod_9a3c8717_01",
+        "return_custom_d31491b4_00"
+      ],
+      "E_top5": [
+        "return_custom_d31491b4_03",
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "shipping_cod_9a3c8717_01",
+        "return_custom_d31491b4_00"
+      ],
+      "added": [
+        "gift_card_25ceb666_02",
+        "promo_stacking_a3820716_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "定制商品是否适用优惠券码 NEW10？"
+      ]
+    },
+    {
+      "id": "r028",
+      "rewrite": "退款原路退回的到账时效",
+      "failures": [],
+      "tokens": 143,
+      "rewrite_ms": 2079.807,
+      "retrieval_ms": 2655.983,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "refund_timeline_dbf0b0cb_01",
+        "return_policy_2f2e66b9_03",
+        "price_protect_f0bf249d_03",
+        "repair_onsite_ede3d888_03",
+        "faq_1021b2da_03"
+      ],
+      "E_top5": [
+        "refund_timeline_dbf0b0cb_01",
+        "return_policy_2f2e66b9_03",
+        "price_protect_f0bf249d_03",
+        "repair_onsite_ede3d888_03",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_04",
+        "shipping_address_7242689a_03",
+        "refund_timeline_dbf0b0cb_03",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added_top5": [
+        "return_electronics_ecb5e89c_03"
+      ],
+      "suggestions": [
+        "退款原路退回的到账时效",
+        "退款退回原支付渠道需要多久"
+      ]
+    },
+    {
+      "id": "r029",
+      "rewrite": "商品签收后是否需要检查包装？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 1665.981,
+      "retrieval_ms": 2284.566,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_03",
+        "missing_wrong_item_3dcbac87_01",
+        "return_food_287bf71d_01",
+        "pickup_return_d230b6de_02",
+        "logistics_exception_b97f65d5_03"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_03",
+        "missing_wrong_item_3dcbac87_01",
+        "return_food_287bf71d_01",
+        "pickup_return_d230b6de_02",
+        "logistics_exception_b97f65d5_03"
+      ],
+      "added": [
+        "price_protect_f0bf249d_01",
+        "invoice_vat_d600f1a3_01",
+        "shipping_split_5cae1477_01",
+        "repair_onsite_ede3d888_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "商品签收后是否需要检查包装？"
+      ]
+    },
+    {
+      "id": "r030",
+      "rewrite": "电子发票是否支持拆分开具？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 1718.611,
+      "retrieval_ms": 2266.852,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "faq_1021b2da_01",
+        "invoice_vat_d600f1a3_03",
+        "packaging_gift_89a65515_02",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_02"
+      ],
+      "E_top5": [
+        "faq_1021b2da_01",
+        "invoice_vat_d600f1a3_03",
+        "packaging_gift_89a65515_02",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_02"
+      ],
+      "added": [
+        "shipping_cod_9a3c8717_01",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "电子发票是否支持拆分开具？"
+      ]
+    },
+    {
+      "id": "r031",
+      "rewrite": "自行拆解耳机后是否仍享受保修？",
+      "failures": [],
+      "tokens": 154,
+      "rewrite_ms": 1945.637,
+      "retrieval_ms": 2603.967,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_1f88fd5f_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "return_electronics_ecb5e89c_02",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "E_top5": [
+        "warranty_1f88fd5f_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "return_electronics_ecb5e89c_02",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "shipping_split_5cae1477_01",
+        "pickup_return_d230b6de_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "自行拆解耳机后是否仍享受保修？",
+        "未经授权拆卸耳机是否影响保修资格？"
+      ]
+    },
+    {
+      "id": "r032",
+      "rewrite": "预售商品的发货时间以什么为准？",
+      "failures": [],
+      "tokens": 150,
+      "rewrite_ms": 1814.1,
+      "retrieval_ms": 2407.066,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_6c5f3232_02",
+        "shipping_6c5f3232_00",
+        "pickup_return_d230b6de_01",
+        "faq_1021b2da_03",
+        "restock_notify_8fe4d981_02"
+      ],
+      "E_top5": [
+        "shipping_6c5f3232_02",
+        "shipping_6c5f3232_00",
+        "pickup_return_d230b6de_01",
+        "faq_1021b2da_03",
+        "restock_notify_8fe4d981_02"
+      ],
+      "added": [
+        "invoice_vat_d600f1a3_01",
+        "installment_huabei_55f3f6f1_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "预售商品的发货时间以什么为准？",
+        "预售商品发货时间如何确定？"
+      ]
+    },
+    {
+      "id": "r033",
+      "rewrite": "耳机绑定序列号后是否仍适用七天无理由退货政策？",
+      "failures": [],
+      "tokens": 152,
+      "rewrite_ms": 1955.283,
+      "retrieval_ms": 2780.683,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_electronics_ecb5e89c_01",
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_01",
+        "shipping_cod_9a3c8717_03",
+        "account_security_afb16737_02"
+      ],
+      "E_top5": [
+        "return_electronics_ecb5e89c_01",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04",
+        "cross_border_60f6605a_02"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_05",
+        "cross_border_60f6605a_02",
+        "return_custom_d31491b4_00",
+        "repair_onsite_ede3d888_03"
+      ],
+      "added_top5": [
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02",
+        "cross_border_60f6605a_02"
+      ],
+      "suggestions": [
+        "耳机绑定序列号后是否仍适用七天无理由退货政策？"
+      ]
+    },
+    {
+      "id": "r034",
+      "rewrite": "衣服洗过后是否仍可退货",
+      "failures": [],
+      "tokens": 159,
+      "rewrite_ms": 2090.17,
+      "retrieval_ms": 2849.908,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "size_guide_d5cd5f47_02",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_03",
+        "return_policy_2f2e66b9_04"
+      ],
+      "E_top5": [
+        "size_guide_d5cd5f47_02",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_03",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "shipping_split_5cae1477_01",
+        "return_apparel_bef262ac_01",
+        "exchange_size_216f0802_01",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "衣服洗过后是否仍可退货",
+        "衣服尺码偏差达到多少可认定为质量问题"
+      ]
+    },
+    {
+      "id": "r035",
+      "rewrite": "生鲜商品拆封后是否可以退货？",
+      "failures": [],
+      "tokens": 155,
+      "rewrite_ms": 4144.403,
+      "retrieval_ms": 4930.975,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_food_287bf71d_02",
+        "return_food_287bf71d_03",
+        "return_food_287bf71d_01",
+        "return_policy_2f2e66b9_05",
+        "return_electronics_ecb5e89c_02"
+      ],
+      "E_top5": [
+        "return_food_287bf71d_02",
+        "return_food_287bf71d_03",
+        "return_food_287bf71d_01",
+        "return_policy_2f2e66b9_05",
+        "return_electronics_ecb5e89c_02"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_02",
+        "shipping_split_5cae1477_01",
+        "shipping_split_5cae1477_02",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "生鲜商品拆封后是否可以退货？",
+        "生鲜商品变质的赔付规则是什么？"
+      ]
+    },
+    {
+      "id": "r036",
+      "rewrite": "下单后定制文案可修改的时间期限是多久？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 1726.363,
+      "retrieval_ms": 2249.444,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "return_custom_d31491b4_01",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02",
+        "return_electronics_ecb5e89c_03",
+        "promo_stacking_a3820716_03"
+      ],
+      "E_top5": [
+        "return_custom_d31491b4_01",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02",
+        "refund_timeline_dbf0b0cb_02",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "refund_timeline_dbf0b0cb_02",
+        "shipping_6c5f3232_02",
+        "warranty_1f88fd5f_00",
+        "warranty_1f88fd5f_02"
+      ],
+      "added_top5": [
+        "refund_timeline_dbf0b0cb_02"
+      ],
+      "suggestions": [
+        "下单后定制文案可修改的时间期限是多久？"
+      ]
+    },
+    {
+      "id": "r037",
+      "rewrite": "同一件衣服的换货次数上限是多少？",
+      "failures": [],
+      "tokens": 143,
+      "rewrite_ms": 1596.842,
+      "retrieval_ms": 2182.026,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "exchange_size_216f0802_01",
+        "return_apparel_bef262ac_03",
+        "return_apparel_bef262ac_01",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02"
+      ],
+      "E_top5": [
+        "exchange_size_216f0802_01",
+        "return_apparel_bef262ac_03",
+        "return_apparel_bef262ac_01",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02"
+      ],
+      "added": [
+        "points_expiry_52095870_03",
+        "shipping_split_5cae1477_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "同一件衣服的换货次数上限是多少？"
+      ]
+    },
+    {
+      "id": "r038",
+      "rewrite": null,
+      "failures": [
+        "rewrite: RuntimeError"
+      ],
+      "tokens": 0,
+      "rewrite_ms": 5027.482,
+      "retrieval_ms": 5412.008,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "missing_wrong_item_3dcbac87_02",
+        "missing_wrong_item_3dcbac87_01",
+        "price_protect_f0bf249d_03",
+        "points_expiry_52095870_01",
+        "logistics_exception_b97f65d5_02"
+      ],
+      "E_top5": [
+        "missing_wrong_item_3dcbac87_02",
+        "missing_wrong_item_3dcbac87_01",
+        "price_protect_f0bf249d_03",
+        "points_expiry_52095870_01",
+        "logistics_exception_b97f65d5_02"
+      ],
+      "added": [],
+      "added_top5": [],
+      "suggestions": []
+    },
+    {
+      "id": "r039",
+      "rewrite": "花呗退款后额度什么时候恢复",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 1745.435,
+      "retrieval_ms": 2256.239,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "refund_timeline_dbf0b0cb_01",
+        "membership_plus_ab644d62_02",
+        "repair_onsite_ede3d888_03",
+        "refund_timeline_dbf0b0cb_03",
+        "points_expiry_52095870_02"
+      ],
+      "E_top5": [
+        "refund_timeline_dbf0b0cb_01",
+        "membership_plus_ab644d62_02",
+        "repair_onsite_ede3d888_03",
+        "refund_timeline_dbf0b0cb_03",
+        "points_expiry_52095870_02"
+      ],
+      "added": [
+        "cross_border_60f6605a_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "花呗退款后额度什么时候恢复",
+        "花呗退款后的额度恢复时效"
+      ]
+    },
+    {
+      "id": "r040",
+      "rewrite": "上门取件码以什么开头，上门取件费用是多少？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 2669.451,
+      "retrieval_ms": 3275.552,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "pickup_return_d230b6de_01",
+        "pickup_return_d230b6de_03",
+        "packaging_gift_89a65515_01",
+        "missing_wrong_item_3dcbac87_03",
+        "repair_onsite_ede3d888_02"
+      ],
+      "E_top5": [
+        "pickup_return_d230b6de_01",
+        "pickup_return_d230b6de_03",
+        "packaging_gift_89a65515_01",
+        "missing_wrong_item_3dcbac87_03",
+        "repair_onsite_ede3d888_02"
+      ],
+      "added": [
+        "shipping_cod_9a3c8717_02",
+        "repair_onsite_ede3d888_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "上门取件码以什么开头，上门取件费用是多少？"
+      ]
+    },
+    {
+      "id": "r041",
+      "rewrite": "舟山岛屿运费计费规则",
+      "failures": [],
+      "tokens": 148,
+      "rewrite_ms": 1697.733,
+      "retrieval_ms": 2205.335,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_remote_104aa5d1_01",
+        "shipping_remote_104aa5d1_00",
+        "membership_plus_ab644d62_01",
+        "coupons_2d68704d_01",
+        "return_policy_2f2e66b9_03"
+      ],
+      "E_top5": [
+        "shipping_remote_104aa5d1_01",
+        "shipping_remote_104aa5d1_00",
+        "membership_plus_ab644d62_01",
+        "coupons_2d68704d_01",
+        "return_policy_2f2e66b9_03"
+      ],
+      "added": [
+        "coupons_2d68704d_02",
+        "points_expiry_52095870_00"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "舟山岛屿运费计费规则",
+        "舟山岛屿运费计算标准"
+      ]
+    },
+    {
+      "id": "r042",
+      "rewrite": "订单拆单发货是否会收取两次运费？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 1680.938,
+      "retrieval_ms": 2180.38,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_split_5cae1477_01",
+        "shipping_address_7242689a_03",
+        "missing_wrong_item_3dcbac87_02",
+        "shipping_split_5cae1477_03",
+        "pickup_return_d230b6de_03"
+      ],
+      "E_top5": [
+        "shipping_split_5cae1477_01",
+        "shipping_address_7242689a_03",
+        "missing_wrong_item_3dcbac87_02",
+        "shipping_split_5cae1477_03",
+        "pickup_return_d230b6de_03"
+      ],
+      "added": [
+        "installment_huabei_55f3f6f1_03",
+        "shipping_cod_9a3c8717_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "订单拆单发货是否会收取两次运费？"
+      ]
+    },
+    {
+      "id": "r043",
+      "rewrite": "货到付款手续费的收费标准是什么，哪些地区支持货到付款？",
+      "failures": [],
+      "tokens": 144,
+      "rewrite_ms": 1720.15,
+      "retrieval_ms": 2122.97,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_cod_9a3c8717_01",
+        "shipping_cod_9a3c8717_02",
+        "shipping_6c5f3232_01",
+        "gift_card_25ceb666_02",
+        "payment_methods_82a85cb2_01"
+      ],
+      "E_top5": [
+        "shipping_cod_9a3c8717_01",
+        "shipping_cod_9a3c8717_02",
+        "shipping_6c5f3232_01",
+        "gift_card_25ceb666_02",
+        "payment_methods_82a85cb2_01"
+      ],
+      "added": [
+        "invoice_vat_d600f1a3_01",
+        "warranty_jewelry_579c96b6_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "货到付款手续费的收费标准是什么，哪些地区支持货到付款？"
+      ]
+    },
+    {
+      "id": "r044",
+      "rewrite": "物流显示已签收但实际未收到货的处理流程",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 1646.643,
+      "retrieval_ms": 2177.528,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "logistics_exception_b97f65d5_03",
+        "shipping_6c5f3232_03",
+        "missing_wrong_item_3dcbac87_01",
+        "return_electronics_ecb5e89c_03",
+        "repair_onsite_ede3d888_03"
+      ],
+      "E_top5": [
+        "logistics_exception_b97f65d5_03",
+        "shipping_6c5f3232_03",
+        "missing_wrong_item_3dcbac87_01",
+        "account_security_afb16737_03",
+        "return_electronics_ecb5e89c_03"
+      ],
+      "added": [
+        "shipping_split_5cae1477_03",
+        "faq_1021b2da_03",
+        "account_security_afb16737_03",
+        "return_apparel_bef262ac_01"
+      ],
+      "added_top5": [
+        "account_security_afb16737_03"
+      ],
+      "suggestions": [
+        "物流显示已签收但实际未收到货的处理流程"
+      ]
+    },
+    {
+      "id": "r045",
+      "rewrite": "订单已有运单号后，是否仍可将收货地址修改为外省地址？",
+      "failures": [],
+      "tokens": 152,
+      "rewrite_ms": 1972.027,
+      "retrieval_ms": 2639.718,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "shipping_address_7242689a_02",
+        "shipping_split_5cae1477_03",
+        "shipping_address_7242689a_01",
+        "account_security_afb16737_02",
+        "privacy_cs_0c4fad81_01"
+      ],
+      "E_top5": [
+        "shipping_address_7242689a_02",
+        "shipping_split_5cae1477_03",
+        "shipping_address_7242689a_01",
+        "payment_methods_82a85cb2_03",
+        "shipping_split_5cae1477_02"
+      ],
+      "added": [
+        "shipping_split_5cae1477_02",
+        "payment_methods_82a85cb2_03",
+        "invoice_vat_d600f1a3_01"
+      ],
+      "added_top5": [
+        "payment_methods_82a85cb2_03",
+        "shipping_split_5cae1477_02"
+      ],
+      "suggestions": [
+        "订单已有运单号后，是否仍可将收货地址修改为外省地址？"
+      ]
+    },
+    {
+      "id": "r046",
+      "rewrite": "充电电池的保修期限是多久？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 3304.552,
+      "retrieval_ms": 3839.844,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_battery_a9dec946_01",
+        "repair_onsite_ede3d888_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "warranty_1f88fd5f_02"
+      ],
+      "E_top5": [
+        "warranty_battery_a9dec946_01",
+        "repair_onsite_ede3d888_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "warranty_1f88fd5f_02"
+      ],
+      "added": [
+        "warranty_battery_a9dec946_02",
+        "shipping_split_5cae1477_03",
+        "complaint_sla_f6fe97f8_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "充电电池的保修期限是多久？"
+      ]
+    },
+    {
+      "id": "r047",
+      "rewrite": "空调安装打孔数量超过两个时是否收费？",
+      "failures": [],
+      "tokens": 141,
+      "rewrite_ms": 1896.951,
+      "retrieval_ms": 2472.052,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "install_appliance_ff51ceed_02",
+        "repair_onsite_ede3d888_02",
+        "install_appliance_ff51ceed_01",
+        "packaging_gift_89a65515_03",
+        "warranty_jewelry_579c96b6_03"
+      ],
+      "E_top5": [
+        "install_appliance_ff51ceed_02",
+        "repair_onsite_ede3d888_02",
+        "install_appliance_ff51ceed_01",
+        "packaging_gift_89a65515_03",
+        "warranty_jewelry_579c96b6_03"
+      ],
+      "added": [
+        "refund_timeline_dbf0b0cb_02",
+        "repair_onsite_ede3d888_01",
+        "shipping_split_5cae1477_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "空调安装打孔数量超过两个时是否收费？"
+      ]
+    },
+    {
+      "id": "r048",
+      "rewrite": "超过保修期后，上门检测费的收费标准是多少？",
+      "failures": [],
+      "tokens": 141,
+      "rewrite_ms": 1672.963,
+      "retrieval_ms": 2119.385,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "repair_onsite_ede3d888_02",
+        "repair_onsite_ede3d888_01",
+        "pickup_return_d230b6de_03",
+        "install_appliance_ff51ceed_02",
+        "shipping_cod_9a3c8717_02"
+      ],
+      "E_top5": [
+        "repair_onsite_ede3d888_02",
+        "repair_onsite_ede3d888_01",
+        "pickup_return_d230b6de_03",
+        "install_appliance_ff51ceed_02",
+        "shipping_cod_9a3c8717_02"
+      ],
+      "added": [
+        "warranty_jewelry_579c96b6_03",
+        "warranty_1f88fd5f_00"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "超过保修期后，上门检测费的收费标准是多少？"
+      ]
+    },
+    {
+      "id": "r049",
+      "rewrite": "镀金饰品的保修期限为多少天？",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 2052.111,
+      "retrieval_ms": 2637.619,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "warranty_jewelry_579c96b6_01",
+        "warranty_1f88fd5f_00",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04",
+        "repair_onsite_ede3d888_01"
+      ],
+      "E_top5": [
+        "warranty_jewelry_579c96b6_01",
+        "warranty_1f88fd5f_00",
+        "price_protect_f0bf249d_01",
+        "warranty_battery_a9dec946_03",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "repair_onsite_ede3d888_03",
+        "price_protect_f0bf249d_01",
+        "live_presale_2eba858e_01"
+      ],
+      "added_top5": [
+        "price_protect_f0bf249d_01"
+      ],
+      "suggestions": [
+        "镀金饰品的保修期限为多少天？"
+      ]
+    },
+    {
+      "id": "r050",
+      "rewrite": "花呗12期分期费率大概是多少？",
+      "failures": [],
+      "tokens": 143,
+      "rewrite_ms": 1841.762,
+      "retrieval_ms": 2377.983,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "installment_huabei_55f3f6f1_02",
+        "installment_huabei_55f3f6f1_01",
+        "shipping_cod_9a3c8717_02",
+        "price_protect_f0bf249d_01",
+        "gift_card_25ceb666_01"
+      ],
+      "E_top5": [
+        "installment_huabei_55f3f6f1_02",
+        "installment_huabei_55f3f6f1_01",
+        "points_expiry_52095870_00",
+        "shipping_cod_9a3c8717_02",
+        "price_protect_f0bf249d_01"
+      ],
+      "added": [
+        "installment_huabei_55f3f6f1_03",
+        "points_expiry_52095870_00"
+      ],
+      "added_top5": [
+        "points_expiry_52095870_00"
+      ],
+      "suggestions": [
+        "花呗12期分期费率大概是多少？"
+      ]
+    },
+    {
+      "id": "r051",
+      "rewrite": "增值税专用发票开具需要几个工作日？",
+      "failures": [],
+      "tokens": 142,
+      "rewrite_ms": 1574.494,
+      "retrieval_ms": 2038.372,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "invoice_vat_d600f1a3_01",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_03",
+        "invoice_vat_d600f1a3_02",
+        "privacy_cs_0c4fad81_03"
+      ],
+      "E_top5": [
+        "invoice_vat_d600f1a3_01",
+        "invoice_vat_d600f1a3_00",
+        "invoice_vat_d600f1a3_03",
+        "invoice_vat_d600f1a3_02",
+        "privacy_cs_0c4fad81_03"
+      ],
+      "added": [
+        "shipping_6c5f3232_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "增值税专用发票开具需要几个工作日？"
+      ]
+    },
+    {
+      "id": "r052",
+      "rewrite": "PLUS会员每月可领取几张运费券？",
+      "failures": [],
+      "tokens": 141,
+      "rewrite_ms": 1588.352,
+      "retrieval_ms": 1947.754,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "membership_plus_ab644d62_01",
+        "promo_stacking_a3820716_01",
+        "membership_plus_ab644d62_03",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_02"
+      ],
+      "E_top5": [
+        "membership_plus_ab644d62_01",
+        "promo_stacking_a3820716_01",
+        "membership_plus_ab644d62_03",
+        "coupons_2d68704d_01",
+        "membership_plus_ab644d62_02"
+      ],
+      "added": [],
+      "added_top5": [],
+      "suggestions": [
+        "PLUS会员每月可领取几张运费券？"
+      ]
+    },
+    {
+      "id": "r053",
+      "rewrite": "积分有效期为几个月？",
+      "failures": [],
+      "tokens": 133,
+      "rewrite_ms": 1733.273,
+      "retrieval_ms": 2297.262,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "points_expiry_52095870_01",
+        "points_expiry_52095870_00",
+        "installment_huabei_55f3f6f1_01",
+        "points_expiry_52095870_03",
+        "warranty_1f88fd5f_00"
+      ],
+      "E_top5": [
+        "points_expiry_52095870_01",
+        "points_expiry_52095870_00",
+        "installment_huabei_55f3f6f1_01",
+        "points_expiry_52095870_03",
+        "warranty_1f88fd5f_00"
+      ],
+      "added": [
+        "shipping_remote_104aa5d1_03",
+        "complaint_sla_f6fe97f8_01",
+        "live_presale_2eba858e_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "积分有效期为几个月？"
+      ]
+    },
+    {
+      "id": "r054",
+      "rewrite": "客服是否可以向用户索要短信验证码？",
+      "failures": [],
+      "tokens": 137,
+      "rewrite_ms": 1640.075,
+      "retrieval_ms": 2043.932,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "account_security_afb16737_01",
+        "privacy_cs_0c4fad81_01",
+        "privacy_cs_0c4fad81_02",
+        "account_security_afb16737_02",
+        "complaint_sla_f6fe97f8_02"
+      ],
+      "E_top5": [
+        "account_security_afb16737_01",
+        "privacy_cs_0c4fad81_01",
+        "privacy_cs_0c4fad81_02",
+        "account_security_afb16737_02",
+        "complaint_sla_f6fe97f8_02"
+      ],
+      "added": [
+        "cross_border_60f6605a_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "客服是否可以向用户索要短信验证码？"
+      ]
+    },
+    {
+      "id": "r055",
+      "rewrite": "礼品卡的最低面值是多少？礼品卡是否不能提现？",
+      "failures": [],
+      "tokens": 145,
+      "rewrite_ms": 1746.595,
+      "retrieval_ms": 2283.109,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "gift_card_25ceb666_01",
+        "packaging_gift_89a65515_01",
+        "invoice_vat_d600f1a3_03",
+        "gift_card_25ceb666_02",
+        "price_protect_f0bf249d_02"
+      ],
+      "E_top5": [
+        "gift_card_25ceb666_01",
+        "packaging_gift_89a65515_01",
+        "invoice_vat_d600f1a3_03",
+        "gift_card_25ceb666_02",
+        "price_protect_f0bf249d_02"
+      ],
+      "added": [
+        "shipping_address_7242689a_02",
+        "repair_onsite_ede3d888_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "礼品卡的最低面值是多少？礼品卡是否不能提现？"
+      ]
+    },
+    {
+      "id": "r056",
+      "rewrite": "T恤M码胸围尺寸是多少？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 1706.129,
+      "retrieval_ms": 2282.92,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "size_guide_d5cd5f47_01",
+        "warranty_jewelry_579c96b6_03",
+        "exchange_size_216f0802_02",
+        "size_guide_d5cd5f47_03",
+        "return_apparel_bef262ac_02"
+      ],
+      "E_top5": [
+        "size_guide_d5cd5f47_01",
+        "warranty_jewelry_579c96b6_03",
+        "exchange_size_216f0802_02",
+        "size_guide_d5cd5f47_03",
+        "return_apparel_bef262ac_02"
+      ],
+      "added": [
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "T恤M码胸围尺寸是多少？"
+      ]
+    },
+    {
+      "id": "r057",
+      "rewrite": "直播定金订单在尾款支付开始后还能退款吗？",
+      "failures": [],
+      "tokens": 144,
+      "rewrite_ms": 2210.784,
+      "retrieval_ms": 3103.088,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "live_presale_2eba858e_01",
+        "live_presale_2eba858e_02",
+        "membership_plus_ab644d62_02",
+        "promo_stacking_a3820716_03",
+        "price_protect_f0bf249d_02"
+      ],
+      "E_top5": [
+        "live_presale_2eba858e_01",
+        "live_presale_2eba858e_02",
+        "membership_plus_ab644d62_02",
+        "promo_stacking_a3820716_03",
+        "refund_timeline_dbf0b0cb_03"
+      ],
+      "added": [
+        "refund_timeline_dbf0b0cb_03",
+        "repair_onsite_ede3d888_03",
+        "faq_1021b2da_00"
+      ],
+      "added_top5": [
+        "refund_timeline_dbf0b0cb_03"
+      ],
+      "suggestions": [
+        "直播定金订单在尾款支付开始后还能退款吗？"
+      ]
+    },
+    {
+      "id": "r058",
+      "rewrite": "跨境购商品是否适用七天无理由退货？",
+      "failures": [],
+      "tokens": 157,
+      "rewrite_ms": 1797.871,
+      "retrieval_ms": 2565.346,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_04",
+        "cross_border_60f6605a_01",
+        "return_apparel_bef262ac_01"
+      ],
+      "E_top5": [
+        "cross_border_60f6605a_02",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "added": [
+        "return_policy_2f2e66b9_02",
+        "repair_onsite_ede3d888_03",
+        "return_custom_d31491b4_00"
+      ],
+      "added_top5": [
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_02"
+      ],
+      "suggestions": [
+        "跨境购商品是否适用七天无理由退货？",
+        "跨境购清关需要多长时间？"
+      ]
+    },
+    {
+      "id": "r059",
+      "rewrite": "投诉的规定回复时限是多久？",
+      "failures": [],
+      "tokens": 146,
+      "rewrite_ms": 1781.494,
+      "retrieval_ms": 2574.687,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "complaint_sla_f6fe97f8_01",
+        "refund_timeline_dbf0b0cb_02",
+        "return_policy_2f2e66b9_03",
+        "faq_1021b2da_03",
+        "privacy_cs_0c4fad81_01"
+      ],
+      "E_top5": [
+        "complaint_sla_f6fe97f8_01",
+        "refund_timeline_dbf0b0cb_02",
+        "return_policy_2f2e66b9_03",
+        "shipping_6c5f3232_02",
+        "faq_1021b2da_03"
+      ],
+      "added": [
+        "repair_onsite_ede3d888_03",
+        "missing_wrong_item_3dcbac87_01",
+        "shipping_6c5f3232_02",
+        "privacy_cs_0c4fad81_03"
+      ],
+      "added_top5": [
+        "shipping_6c5f3232_02"
+      ],
+      "suggestions": [
+        "投诉的规定回复时限是多久？",
+        "投诉最迟须在多长时间内回复？"
+      ]
+    },
+    {
+      "id": "r060",
+      "rewrite": "凌晨是否支持转人工进行退款审核？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 1814.632,
+      "retrieval_ms": 2553.225,
+      "D_rank": 2,
+      "E_rank": 2,
+      "D_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "return_policy_2f2e66b9_04",
+        "account_security_afb16737_02",
+        "return_policy_2f2e66b9_03"
+      ],
+      "E_top5": [
+        "faq_1021b2da_03",
+        "handoff_hours_2d7a34e9_01",
+        "return_policy_2f2e66b9_04",
+        "account_security_afb16737_02",
+        "return_policy_2f2e66b9_03"
+      ],
+      "added": [
+        "handoff_hours_2d7a34e9_03",
+        "repair_onsite_ede3d888_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "凌晨是否支持转人工进行退款审核？"
+      ]
+    },
+    {
+      "id": "r061",
+      "rewrite": "价保有效期为几天，商品降价后价差达到多少可以申请补差价？",
+      "failures": [],
+      "tokens": 151,
+      "rewrite_ms": 1960.707,
+      "retrieval_ms": 2352.617,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "price_protect_f0bf249d_01",
+        "price_protect_f0bf249d_03",
+        "return_apparel_bef262ac_03",
+        "packaging_gift_89a65515_03",
+        "exchange_size_216f0802_03"
+      ],
+      "E_top5": [
+        "price_protect_f0bf249d_01",
+        "price_protect_f0bf249d_03",
+        "return_apparel_bef262ac_03",
+        "packaging_gift_89a65515_03",
+        "exchange_size_216f0802_03"
+      ],
+      "added": [
+        "live_presale_2eba858e_01",
+        "shipping_remote_104aa5d1_03",
+        "points_expiry_52095870_00",
+        "return_custom_d31491b4_00"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "价保有效期为几天，商品降价后价差达到多少可以申请补差价？"
+      ]
+    },
+    {
+      "id": "r062",
+      "rewrite": "到货通知的保留期限是多久？",
+      "failures": [],
+      "tokens": 136,
+      "rewrite_ms": 1722.219,
+      "retrieval_ms": 2054.829,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "restock_notify_8fe4d981_01",
+        "restock_notify_8fe4d981_02",
+        "live_presale_2eba858e_02",
+        "shipping_6c5f3232_00",
+        "cross_border_60f6605a_01"
+      ],
+      "E_top5": [
+        "restock_notify_8fe4d981_01",
+        "restock_notify_8fe4d981_02",
+        "live_presale_2eba858e_02",
+        "shipping_6c5f3232_00",
+        "cross_border_60f6605a_01"
+      ],
+      "added": [
+        "warranty_1f88fd5f_00",
+        "price_protect_f0bf249d_01",
+        "warranty_jewelry_579c96b6_01"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "到货通知的保留期限是多久？"
+      ]
+    },
+    {
+      "id": "r063",
+      "rewrite": "礼品包装的收费标准是什么？发票会提供给谁？",
+      "failures": [],
+      "tokens": 143,
+      "rewrite_ms": 1882.548,
+      "retrieval_ms": 2452.449,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "packaging_gift_89a65515_01",
+        "packaging_gift_89a65515_02",
+        "gift_card_25ceb666_01",
+        "shipping_cod_9a3c8717_02",
+        "shipping_6c5f3232_01"
+      ],
+      "E_top5": [
+        "packaging_gift_89a65515_01",
+        "packaging_gift_89a65515_02",
+        "gift_card_25ceb666_01",
+        "shipping_cod_9a3c8717_02",
+        "shipping_6c5f3232_01"
+      ],
+      "added": [
+        "warranty_jewelry_579c96b6_03",
+        "install_appliance_ff51ceed_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "礼品包装的收费标准是什么？发票会提供给谁？"
+      ]
+    },
+    {
+      "id": "r064",
+      "rewrite": "客服是否有权限查看用户的完整手机号码？",
+      "failures": [],
+      "tokens": 138,
+      "rewrite_ms": 1969.705,
+      "retrieval_ms": 2316.234,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "privacy_cs_0c4fad81_01",
+        "account_security_afb16737_01",
+        "complaint_sla_f6fe97f8_02",
+        "privacy_cs_0c4fad81_02",
+        "account_security_afb16737_02"
+      ],
+      "E_top5": [
+        "privacy_cs_0c4fad81_01",
+        "account_security_afb16737_01",
+        "complaint_sla_f6fe97f8_02",
+        "privacy_cs_0c4fad81_02",
+        "account_security_afb16737_02"
+      ],
+      "added": [
+        "account_security_afb16737_00",
+        "cross_border_60f6605a_03",
+        "installment_huabei_55f3f6f1_03"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "客服是否有权限查看用户的完整手机号码？"
+      ]
+    },
+    {
+      "id": "r065",
+      "rewrite": "秒杀活动是否支持使用优惠券码NEW10，且能否与PLUS运费券叠加使用？",
+      "failures": [],
+      "tokens": 161,
+      "rewrite_ms": 2080.414,
+      "retrieval_ms": 2393.116,
+      "D_rank": 1,
+      "E_rank": 1,
+      "D_top5": [
+        "membership_plus_ab644d62_03",
+        "coupons_2d68704d_02",
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "return_custom_d31491b4_03"
+      ],
+      "E_top5": [
+        "membership_plus_ab644d62_03",
+        "coupons_2d68704d_02",
+        "coupons_2d68704d_00",
+        "promo_stacking_a3820716_02",
+        "return_custom_d31491b4_03"
+      ],
+      "added": [
+        "membership_plus_ab644d62_02"
+      ],
+      "added_top5": [],
+      "suggestions": [
+        "秒杀活动是否支持使用优惠券码NEW10，且能否与PLUS运费券叠加使用？"
+      ]
+    }
+  ],
+  "r058_offline_probe": {
+    "D_ranking": [
+      [
+        "cross_border_60f6605a_02",
+        0.9981743
+      ],
+      [
+        "return_policy_2f2e66b9_01",
+        0.9688823
+      ],
+      [
+        "return_policy_2f2e66b9_04",
+        0.8748897
+      ],
+      [
+        "cross_border_60f6605a_01",
+        0.7544685
+      ],
+      [
+        "return_apparel_bef262ac_01",
+        0.577756
+      ],
+      [
+        "return_policy_2f2e66b9_05",
+        0.5607172
+      ],
+      [
+        "shipping_cod_9a3c8717_03",
+        0.1277447
+      ],
+      [
+        "warranty_jewelry_579c96b6_03",
+        0.0251976
+      ]
+    ],
+    "original_plus_first": {
+      "queries": [
+        "跨境购能七天无理由吗清关多久",
+        "跨境购商品是否适用七天无理由退货？"
+      ],
+      "ranking": [
+        [
+          "cross_border_60f6605a_02",
+          0.9981743
+        ],
+        [
+          "return_custom_d31491b4_00",
+          0.975404
+        ],
+        [
+          "return_policy_2f2e66b9_01",
+          0.9688823
+        ],
+        [
+          "return_policy_2f2e66b9_02",
+          0.9612349
+        ],
+        [
+          "return_policy_2f2e66b9_04",
+          0.8748897
+        ],
+        [
+          "cross_border_60f6605a_01",
+          0.7544685
+        ],
+        [
+          "return_apparel_bef262ac_01",
+          0.577756
+        ],
+        [
+          "return_policy_2f2e66b9_05",
+          0.5607172
+        ],
+        [
+          "repair_onsite_ede3d888_03",
+          0.1327451
+        ],
+        [
+          "shipping_cod_9a3c8717_03",
+          0.1277447
+        ],
+        [
+          "warranty_jewelry_579c96b6_03",
+          0.0251976
+        ]
+      ],
+      "chunk_ids": [
+        "cross_border_60f6605a_02",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04"
+      ],
+      "parent_ids": [
+        "cross_border_60f6605a_02",
+        "return_custom_d31491b4_00",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04",
+        "cross_border_60f6605a_01",
+        "cross_border_60f6605a_03",
+        "return_custom_d31491b4_01",
+        "return_custom_d31491b4_02",
+        "return_custom_d31491b4_03",
+        "return_policy_2f2e66b9_03",
+        "return_policy_2f2e66b9_05"
+      ],
+      "chunk_chars": 755,
+      "parent_chars": 1789
+    },
+    "original_plus_second": {
+      "queries": [
+        "跨境购能七天无理由吗清关多久",
+        "跨境购清关需要多长时间？"
+      ],
+      "ranking": [
+        [
+          "cross_border_60f6605a_02",
+          0.9981743
+        ],
+        [
+          "return_policy_2f2e66b9_01",
+          0.9688823
+        ],
+        [
+          "return_policy_2f2e66b9_04",
+          0.8748897
+        ],
+        [
+          "cross_border_60f6605a_01",
+          0.7544685
+        ],
+        [
+          "return_apparel_bef262ac_01",
+          0.577756
+        ],
+        [
+          "return_policy_2f2e66b9_05",
+          0.5607172
+        ],
+        [
+          "return_electronics_ecb5e89c_03",
+          0.1490382
+        ],
+        [
+          "repair_onsite_ede3d888_03",
+          0.1327451
+        ],
+        [
+          "shipping_cod_9a3c8717_03",
+          0.1277447
+        ],
+        [
+          "price_protect_f0bf249d_02",
+          0.0590839
+        ],
+        [
+          "shipping_cod_9a3c8717_01",
+          0.0366706
+        ],
+        [
+          "shipping_6c5f3232_02",
+          0.0253015
+        ],
+        [
+          "warranty_jewelry_579c96b6_03",
+          0.0251976
+        ],
+        [
+          "invoice_vat_d600f1a3_01",
+          0.0025121
+        ]
+      ],
+      "chunk_ids": [
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_04",
+        "cross_border_60f6605a_01",
+        "return_apparel_bef262ac_01"
+      ],
+      "parent_ids": [
+        "cross_border_60f6605a_02",
+        "return_policy_2f2e66b9_01",
+        "return_policy_2f2e66b9_04",
+        "cross_border_60f6605a_01",
+        "return_apparel_bef262ac_01",
+        "cross_border_60f6605a_03",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_03",
+        "return_policy_2f2e66b9_05",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_03"
+      ],
+      "chunk_chars": 739,
+      "parent_chars": 1652
+    }
+  }
+}

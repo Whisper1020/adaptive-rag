@@ -5,6 +5,7 @@ import asyncio
 import json
 import os
 import sys
+from dataclasses import fields
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -24,12 +25,17 @@ def _args() -> argparse.Namespace:
         "question", nargs="?", help="省略时进入交互模式，输入 /quit 退出"
     )
     parser.add_argument("--knowledge", type=Path, default=Path("knowledge"))
-    parser.add_argument("--top-k", type=int, default=5)
+    defaults = Settings()
+    parser.add_argument("--top-k", type=int, default=defaults.top_k)
     parser.add_argument(
-        "--text-mode", choices=["body", "section", "full"], default="section"
+        "--text-mode", choices=["body", "section", "full"], default=defaults.text_mode
     )
-    parser.add_argument("--context", choices=["chunk", "parent"], default="chunk")
-    parser.add_argument("--max-context-chars", type=int, default=4000)
+    parser.add_argument(
+        "--context", choices=["chunk", "parent"], default=defaults.context
+    )
+    parser.add_argument(
+        "--max-context-chars", type=int, default=defaults.max_context_chars
+    )
     parser.add_argument(
         "--retrieve-only", action="store_true", help="仅执行本地检索，显示证据"
     )
@@ -45,6 +51,31 @@ def _args() -> argparse.Namespace:
     parser.add_argument(
         "--json", action="store_true", help="输出检索、证据及回答的 JSON"
     )
+    parser.add_argument(
+        "--retriever", choices=["dense", "bm25", "hybrid"], default=defaults.retriever
+    )
+    parser.add_argument("--recall-k", type=int, default=defaults.recall_k)
+    parser.add_argument("--rrf-k", type=int, default=defaults.rrf_k)
+    parser.add_argument("--bm25-k1", type=float, default=defaults.bm25_k1)
+    parser.add_argument("--bm25-b", type=float, default=defaults.bm25_b)
+    parser.add_argument(
+        "--rewrite",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="在线问答时额外调用模型改写。离线和仅检索模式不请求云端",
+    )
+    parser.add_argument("--max-queries", type=int, default=defaults.max_queries)
+    parser.add_argument(
+        "--rerank", action=argparse.BooleanOptionalAction, default=False
+    )
+    parser.add_argument("--reranker-model", default=defaults.reranker_model)
+    parser.add_argument("--reranker-device", default=defaults.reranker_device)
+    parser.add_argument(
+        "--reranker-batch-size", type=int, default=defaults.reranker_batch_size
+    )
+    parser.add_argument(
+        "--reranker-max-length", type=int, default=defaults.reranker_max_length
+    )
     return parser.parse_args()
 
 
@@ -54,9 +85,15 @@ def _display(result: Result, args: argparse.Namespace) -> None:
             json.dumps(
                 {
                     "hits": [
-                        dict(id=h.chunk.chunk_id, rank=h.rank, score=h.score)
+                        dict(
+                            id=h.chunk.chunk_id,
+                            rank=h.rank,
+                            score=h.score,
+                            source=h.source,
+                        )
                         for h in result.hits
                     ],
+                    "trace": result.trace,
                     "evidence": [
                         json.loads(line)
                         for line in result.context.text.split("\n")
@@ -77,10 +114,14 @@ def _display(result: Result, args: argparse.Namespace) -> None:
             )
         )
         return
+    if args.trace:
+        print(json.dumps(result.trace, ensure_ascii=False, indent=2))
+    elif result.trace["failures"]:
+        print("降级", *result.trace["failures"], file=sys.stderr)
     if args.trace or result.answer is None:
         for hit in result.hits:
             print(
-                f"{hit.rank}. {hit.score:.4f} [{hit.chunk.chunk_id}] {hit.chunk.section}"
+                f"{hit.rank}. {hit.source} {hit.score:.4f} [{hit.chunk.chunk_id}] {hit.chunk.section}"
             )
         print("实际证据")
         print(result.context.text or "（无）")
@@ -92,9 +133,7 @@ def _display(result: Result, args: argparse.Namespace) -> None:
 
 
 async def _run(args: argparse.Namespace):
-    settings = Settings(
-        args.top_k, args.text_mode, args.context, args.max_context_chars
-    )
+    settings = Settings(**{f.name: getattr(args, f.name) for f in fields(Settings)})
     model = None
     if args.offline:
         os.environ["HF_HUB_OFFLINE"] = "1"
@@ -105,7 +144,8 @@ async def _run(args: argparse.Namespace):
             key = dotenv_values(args.env_file, interpolate=False).get("OPENAI_API_KEY")
         model = OpenAIResponses(key or "")
     corpus = load_corpus(args.knowledge)
-    pipeline = RAGPipeline(corpus, BGE(offline=args.offline), model, settings)
+    encoder = BGE(offline=args.offline) if settings.retriever == "dense" else None
+    pipeline = RAGPipeline(corpus, encoder, model, settings)
     if args.question is not None:
         _display(await pipeline.ask(args.question), args)
         return
