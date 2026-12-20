@@ -1,0 +1,207 @@
+{
+  "run_id": "rc1",
+  "start": "2026-12-20T19:51:05.771629+08:00",
+  "code": "e23fcbda81d5785cf89cc752f7064fbf14c9569e",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "threads": 3,
+  "dependencies": {
+    "torch": "2.9.1",
+    "transformers": "4.56.2",
+    "sentence-transformers": "3.4.1",
+    "numpy": "2.5.5",
+    "rank-bm25": "0.2.2",
+    "jieba": "0.42.1",
+    "pydantic": "2.14.4",
+    "langgraph": "1.0.10",
+    "qdrant-client": "1.20.1"
+  },
+  "dataset_version": "v2-rc1",
+  "lock": "2f9a59fd738d140266044a7dd4ad6e4796d11d6aa9ea9826a00e12c993c82c7f",
+  "baseline": "afd3fb3e329013a92efe02cea1721c420b1c113884327a8b82a0e67504f2be58",
+  "capture": "7b68a723b39b47d398c762d844a9a152e52ec0d37c485fc4956dd314893eb448",
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "ranker": "bge-reranker-base",
+  "cache": "off",
+  "requests": 0,
+  "corpora": {
+    "v1": {
+      "parse_ms": 13.144699999884324,
+      "fingerprint": "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a",
+      "documents": 39,
+      "chunks": 127,
+      "groups": {
+        "D": {
+          "index_ms": 1271.6111999998247,
+          "retriever": "hybrid",
+          "rerank": true,
+          "datasets": {
+            "probes": {
+              "n": 16,
+              "dataset_hash": "c357c2e3d50ce434d7a789acb1d5ef19123ecdb5c53140d73eb1e1820f1f7a86",
+              "file": "v1-probes-D.jsonl",
+              "hash": "b07c2634cfd666b26ab4d5359148a72ca9f6fcfe715321f75c3983cb7bec5da8"
+            }
+          },
+          "dimension": 512,
+          "first_excluded_ms": {
+            "rewrite": 0.0,
+            "dense": 19.405900000037946,
+            "bm25": 0.25379999988217605,
+            "rrf": 0.030199999855540227,
+            "merge": 0.022599999738304177,
+            "rerank": 1287.442999999712,
+            "context": 0.05360000022847089,
+            "generation": 0.0,
+            "retrieval": 1307.9001000000972,
+            "total": 1307.9832999997052
+          }
+        }
+      }
+    },
+    "v2": {
+      "parse_ms": 38.62470000012763,
+      "fingerprint": "13569413d36016cd2ad1bc41147d55d30a9c9b0b90975dce4aa34f2a23aa5667",
+      "documents": 152,
+      "chunks": 805,
+      "groups": {
+        "A": {
+          "index_ms": 2317.1010999999453,
+          "retriever": "dense",
+          "rerank": false,
+          "datasets": {
+            "development": {
+              "n": 100,
+              "dataset_hash": "2ee8ec31ba8a7ba765167e61e4fada35a34e85862cecd30ebdf53edf85f2820c",
+              "file": "v2-development-A.jsonl",
+              "hash": "3f6d4afda4667b44c8aa67a2e57cf668595371bd2fc6cc0b5825290538214ad1"
+            },
+            "test": {
+              "n": 200,
+              "dataset_hash": "ed71e4130cabb7a1c827c4ec4774e37fb89b6fb372e92400c3558a8ab59aa1b1",
+              "file": "v2-test-A.jsonl",
+              "hash": "d00f16d9d477179d9cafd67d5e3c8f496986c6b1cfc0e409beeb5d8f56832476"
+            }
+          },
+          "dimension": 512,
+          "first_excluded_ms": {
+            "rewrite": 0.0,
+            "dense": 4.284300000108487,
+            "bm25": 0.0,
+            "rrf": 0.0,
+            "merge": 0.020899999981338624,
+            "rerank": 0.0,
+            "context": 0.038499999845953425,
+            "generation": 0.0,
+            "retrieval": 4.748500000005151,
+            "total": 4.797799999778363
+          }
+        },
+        "B": {
+          "index_ms": 73.53080000029877,
+          "retriever": "bm25",
+          "rerank": false,
+          "datasets": {
+            "development": {
+              "n": 100,
+              "dataset_hash": "2ee8ec31ba8a7ba765167e61e4fada35a34e85862cecd30ebdf53edf85f2820c",
+              "file": "v2-development-B.jsonl",
+              "hash": "20eaded7a008a5577e65682fbe89fc5991c951c1cdc59352adea5ea4d7ec6e76"
+            },
+            "test": {
+              "n": 200,
+              "dataset_hash": "ed71e4130cabb7a1c827c4ec4774e37fb89b6fb372e92400c3558a8ab59aa1b1",
+              "file": "v2-test-B.jsonl",
+              "hash": "8c5248d8596480faefb2aede9dd3ec6b3c592739500e167c87d1f9d0ed962f3b"
+            }
+          },
+          "first_excluded_ms": {
+            "rewrite": 0.0,
+            "dense": 0.0,
+            "bm25": 1.3404999999693246,
+            "rrf": 0.0,
+            "merge": 0.04489999992074445,
+            "rerank": 0.0,
+            "context": 0.07760000016787671,
+            "generation": 0.0,
+            "retrieval": 1.7642999996496656,
+            "total": 1.8597999996927683
+          }
+        },
+        "C": {
+          "index_ms": 2608.380600000146,
+          "retriever": "hybrid",
+          "rerank": false,
+          "datasets": {
+            "development": {
+              "n": 100,
+              "dataset_hash": "2ee8ec31ba8a7ba765167e61e4fada35a34e85862cecd30ebdf53edf85f2820c",
+              "file": "v2-development-C.jsonl",
+              "hash": "f78fc164ab968e24aaac8a8ca0a17af65dfa2f75ef3debb91e0b180154dfc9e6"
+            },
+            "test": {
+              "n": 200,
+              "dataset_hash": "ed71e4130cabb7a1c827c4ec4774e37fb89b6fb372e92400c3558a8ab59aa1b1",
+              "file": "v2-test-C.jsonl",
+              "hash": "1dde9eedc80d9fcf979058daaca9ef5847e590e84d06f5e3b33a98277aa23e23"
+            }
+          },
+          "dimension": 512,
+          "first_excluded_ms": {
+            "rewrite": 0.0,
+            "dense": 4.802899999958754,
+            "bm25": 0.6978999999773805,
+            "rrf": 0.027600000066740904,
+            "merge": 0.021099999685247894,
+            "rerank": 0.0,
+            "context": 0.03749999996216502,
+            "generation": 0.0,
+            "retrieval": 5.828500000006898,
+            "total": 5.8767999998963205
+          }
+        },
+        "D": {
+          "index_ms": 2291.787199999817,
+          "retriever": "hybrid",
+          "rerank": true,
+          "datasets": {
+            "probes": {
+              "n": 16,
+              "dataset_hash": "c357c2e3d50ce434d7a789acb1d5ef19123ecdb5c53140d73eb1e1820f1f7a86",
+              "file": "v2-probes-D.jsonl",
+              "hash": "8cd06a9f1c13e1b69d901af39e79080f8e35917a1b2393a5ef2dc02e11b19eb9"
+            },
+            "development": {
+              "n": 100,
+              "dataset_hash": "2ee8ec31ba8a7ba765167e61e4fada35a34e85862cecd30ebdf53edf85f2820c",
+              "file": "v2-development-D.jsonl",
+              "hash": "e10b81e037f3e93b1fc27cec07a687d7409ab36b25fce390d268b633a7216efb"
+            },
+            "test": {
+              "n": 200,
+              "dataset_hash": "ed71e4130cabb7a1c827c4ec4774e37fb89b6fb372e92400c3558a8ab59aa1b1",
+              "file": "v2-test-D.jsonl",
+              "hash": "c5be3587353545a673c7d0d8490156ab30bab77627c4ed860ee7f0816a1f0c86"
+            }
+          },
+          "dimension": 512,
+          "first_excluded_ms": {
+            "rewrite": 0.0,
+            "dense": 6.567899999936344,
+            "bm25": 0.7230999999592314,
+            "rrf": 0.027099999897473026,
+            "merge": 0.02009999980145949,
+            "rerank": 372.5564999999733,
+            "context": 0.04489999992074445,
+            "generation": 0.0,
+            "retrieval": 380.250199999864,
+            "total": 380.3224999996928
+          }
+        }
+      }
+    }
+  },
+  "embedding_load_ms": 4464.283400000113,
+  "reranker_load_ms": 691.4449999999306,
+  "end": "2026-12-20T19:53:30.491401+08:00"
+}

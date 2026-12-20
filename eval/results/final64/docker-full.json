@@ -1,0 +1,131 @@
+{
+  "mode": "full",
+  "port": 18642,
+  "capabilities": {
+    "ready": true,
+    "knowledge": {
+      "version": "v2-rc1",
+      "fingerprint": "13569413d36016cd2ad1bc41147d55d30a9c9b0b90975dce4aa34f2a23aa5667",
+      "documents": 152,
+      "chunks": 805,
+      "collection": "policies_3ef7c2573ea4e7144a881120ca85fa7d",
+      "bm25": true,
+      "indexed": 805
+    },
+    "degraded": [],
+    "database": "postgresql",
+    "vector": "qdrant",
+    "redis": "ready",
+    "cache": "redis",
+    "rate_limit": "redis",
+    "embedding": "bge-small-zh-v1.5",
+    "reranker": "bge-reranker-base",
+    "llm": "disabled",
+    "llm_model": null,
+    "mcp": "ready"
+  },
+  "paid_requests": 0,
+  "web": {
+    "sse": [
+      "started",
+      "node",
+      "node",
+      "node",
+      "node",
+      "node",
+      "token",
+      "token",
+      "token",
+      "token",
+      "answer",
+      "done"
+    ],
+    "policy": "**政策原文摘录**（离线首条结果，未进行模型核验）\n\n**退换货政策 · 定制商品**\n\n印字、刻字、定做尺寸等定制商品不适用 7 天无理由。质量问题(破损、错发、与描述严重不符)仍可退货。",
+    "citation": "return_policy_2f2e66b9_02",
+    "history": true,
+    "anonymous": 401,
+    "invalid": 422
+  },
+  "agent": {
+    "joint": "订单 ORD10002 已签收，金额 39.00 元，不可直接取消。 ORD10002 商品为定制马克杯 × 1（定制）。  该定制商品不适用七天无理由退货。印字、刻字、定做尺寸等定制商品不适用 7 天无理由。质量问题(破损、错发、与描述严重不符)仍可退货。",
+    "sources": [
+      "return_policy_2f2e66b9_02"
+    ],
+    "tools": [
+      {
+        "name": "get_order",
+        "status": "read"
+      },
+      {
+        "name": "get_order_items",
+        "status": "read"
+      },
+      {
+        "name": "search_knowledge",
+        "status": "read"
+      }
+    ],
+    "mcp": [
+      {
+        "name": "mcp_warehouse_cutoff",
+        "status": "simulated"
+      }
+    ],
+    "followup": "订单 ORD10003 已支付未发货，金额 79.00 元，可申请取消。",
+    "unauthorized_hidden": true,
+    "topic_switch": true
+  },
+  "retrieval": {
+    "event": "retrieval",
+    "trace_id": "4fb3eb0eb383491a99d19d9aa18b90b5",
+    "request_id": "c31cb8ce456e49b5b01a9366179c8a79",
+    "backend": "qdrant",
+    "cache": "miss",
+    "candidates": 8,
+    "ms": {
+      "rewrite": 0.0,
+      "dense": 8.392267999965952,
+      "bm25": 0.7229919999645062,
+      "rrf": 0.0292949999902703,
+      "merge": 0.020952999989276577,
+      "rerank": 304.3808810000428,
+      "context": 0.0,
+      "generation": 0.0,
+      "retrieval": 314.4228229999726
+    }
+  },
+  "cache": [
+    "miss",
+    "hit",
+    "bypass",
+    "bypass",
+    "miss"
+  ],
+  "metrics": [
+    "rag_routes_total{strategy=\"multi\"} 3.0",
+    "rag_routes_total{strategy=\"agent\"} 5.0",
+    "rag_routes_total{strategy=\"single\"} 1.0",
+    "rag_cache_total{state=\"miss\"} 2.0",
+    "rag_cache_total{state=\"hit\"} 1.0",
+    "rag_cache_total{state=\"bypass\"} 2.0",
+    "rag_tools_total{status=\"read\",tool=\"get_order\"} 3.0",
+    "rag_tools_total{status=\"read\",tool=\"get_order_items\"} 1.0",
+    "rag_tools_total{status=\"read\",tool=\"search_knowledge\"} 1.0",
+    "rag_tools_total{status=\"simulated\",tool=\"mcp_warehouse_cutoff\"} 1.0",
+    "rag_tools_total{status=\"failed\",tool=\"get_order\"} 1.0"
+  ],
+  "redis_keys": 2,
+  "qdrant_count": 805,
+  "columns": "order_status|pending|idempotency|executed_audits|receipt_messages|replayed_audits",
+  "snapshots": {
+    "before": "paid|0|0|0|0|0",
+    "pending": "paid|1|0|0|0|0",
+    "after_first_restart": "paid|1|0|0|0|0",
+    "executed": "cancelled|0|1|1|1|0",
+    "after_second_restart": "cancelled|0|1|1|1|0",
+    "replayed": "cancelled|0|1|1|1|1"
+  },
+  "wrong_user_confirm": 404,
+  "receipt_equal": true,
+  "history_restored": true
+}

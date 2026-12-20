@@ -22,7 +22,7 @@ from ..infra.cache import (
     RedisRateLimiter,
     RedisRetrievalCache,
 )
-from ..infra.vector import NumpyVectorStore, QdrantVectorStore, fingerprint
+from ..infra.vector import NumpyVectorStore, QdrantVectorStore, corpus_info
 from ..mcp.client import local_tools
 from ..providers.embeddings import BGE, MODEL
 from ..providers.openai import OpenAIResponses
@@ -88,6 +88,7 @@ class ServiceConfig:
 
 class AppContainer:
     def __init__(self, cfg, metrics, *, embedder=None, scorer=None, model=None):
+        self.knowledge = {}
         self.cfg, self.metrics = cfg, metrics
         self.encoder, self.scorer, self.provider = embedder, scorer, model
         self.db = Database(cfg.database_url)
@@ -115,7 +116,8 @@ class AppContainer:
             if c.ttl:
                 self.cache = RedisRetrievalCache(self.redis, c.ttl)
         corpus = load_corpus(c.knowledge)
-        version = fingerprint(corpus) + ":" + c.embedding
+        self.knowledge = corpus_info(corpus)
+        version = self.knowledge["fingerprint"] + ":" + c.embedding
         s = Settings.adaptive(
             offline=not c.llm,
             mcp_enabled=c.mcp,
@@ -251,6 +253,12 @@ class AppContainer:
         )
         return dict(
             ready=ready,
+            knowledge=dict(
+                **self.knowledge,
+                collection=getattr(self.dense, "collection", None),
+                bm25=self.lexical is not None,
+                indexed=self.knowledge.get("chunks", 0) if dense != "none" else 0,
+            ),
             degraded=faults,
             database=("sqlite" if self.db.sqlite else "postgresql")
             if db

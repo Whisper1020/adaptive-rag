@@ -1,0 +1,16 @@
+shipping r1region&2b+2a!shipping_remote.1 如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗
+cross_border r2a+1time!return_policy.1 跨境购能七天无理由吗清关多久
+return_apparel r2a+2size!size_guide.3 衣服洗了还能退吗尺码差多少算质量问题
+return_policy r2b+?3a!return_electronics.3 定制马克杯质量问题退货咨询，那如果有裂纹呢
+coupons u!membership_plus.1 SHIP0每个账号每月最多领几张~SHIP0月领取上限
+return_policy r2b+3a!return_electronics.3 定制马克杯到货有裂纹能退吗，需多久内提交凭证
+warranty r2b!warranty_battery.2 自行拆开耳机维修后还能保吗
+shipping r3a!shipping_split.3 普通订单已经付过钱，要等多久才能催发货
+gift_card r1b!invoice_vat.3 电子礼品卡能直接提钱到银行卡吗
+coupons r1b/return_custom.3a!membership_plus.3 新人优惠码NEW10能用来买刻字商品吗
+shipping r4a!logistics_exception.3 快递轨迹卡着不动多长时间能找客服介入
+complaint_sla r1b!complaint_sla.1a 涉嫌欺诈的升级投诉多久经理接入
+size_guide r2a/exchange_size.2limit!size_guide.3 服装与尺码表误差多少以内算合格
+pickup_return r3a!pickup_return.3b 普通质量问题上门收退件收费吗
+shipping_cod r1a+2a!shipping_remote.1 普通非预售非定制国内件货到付款区域金额限制和手续费
+return_custom r1a!return_policy.1 定制文案下单后修改窗口是多久

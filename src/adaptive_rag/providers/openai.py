@@ -22,9 +22,11 @@ class OpenAIResponses:
         self._key = api_key.strip()
         self._transport = transport
         self.total_tokens = 0
+        self.last_usage = {}
 
     async def generate(self, system: str, user: str) -> str:
         request_tokens.set(None)
+        self.last_usage = {}
         body = {
             "model": MODEL,
             "store": False,
@@ -68,7 +70,11 @@ class OpenAIResponses:
             )
             if not text.strip():
                 raise ValueError()
-            usage = (payload.get("usage") or {}).get("total_tokens")
+            stats = payload.get("usage") or {}
+            self.last_usage = {
+                k: stats.get(k) for k in ("input_tokens", "output_tokens")
+            }
+            usage = stats.get("total_tokens")
             if isinstance(usage, int) and usage >= 0:
                 request_tokens.set(usage)
                 self.total_tokens += usage

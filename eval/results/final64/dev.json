@@ -1,0 +1,418 @@
+{
+  "corpus": {
+    "version": "v2-rc1",
+    "fingerprint": "13569413d36016cd2ad1bc41147d55d30a9c9b0b90975dce4aa34f2a23aa5667",
+    "documents": 152,
+    "chunks": 805
+  },
+  "paid_requests": 0,
+  "mode": "local BGE and ranker, replay or scripted LLM",
+  "cases": {
+    "d018": {
+      "query": "漏的香水先怎么放，你们提供几毫升的备用瓶？",
+      "note": "historical intent, router, gap and rewrite; scripted independent ID, answer and check",
+      "previous": "insufficient",
+      "strategy": "multi",
+      "stop": "no_new_evidence",
+      "status": "partial",
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "generate",
+        "verify"
+      ],
+      "failures": [],
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0,
+          "gap_acknowledged": true
+        }
+      ],
+      "ids": [
+        "return_scent_92f4a718_00",
+        "return_scent_92f4a718_04",
+        "return_scent_92f4a718_03",
+        "return_scent_92f4a718_02",
+        "cross_border_liquid_82cc1d09_04",
+        "return_scent_92f4a718_01",
+        "return_scent_92f4a718_05",
+        "cross_border_liquid_82cc1d09_00",
+        "cross_border_liquid_82cc1d09_01",
+        "cross_border_liquid_82cc1d09_02",
+        "cross_border_liquid_82cc1d09_03",
+        "cross_border_liquid_82cc1d09_05"
+      ],
+      "rounds": [
+        {
+          "query": "漏的香水先怎么放，你们提供几毫升的备用瓶？",
+          "grade": "insufficient",
+          "new": [
+            "return_scent_92f4a718_00",
+            "return_scent_92f4a718_04",
+            "return_scent_92f4a718_03",
+            "return_scent_92f4a718_02",
+            "cross_border_liquid_82cc1d09_04",
+            "return_scent_92f4a718_01",
+            "return_scent_92f4a718_05",
+            "cross_border_liquid_82cc1d09_00",
+            "cross_border_liquid_82cc1d09_01",
+            "cross_border_liquid_82cc1d09_02",
+            "cross_border_liquid_82cc1d09_03",
+            "cross_border_liquid_82cc1d09_05"
+          ]
+        },
+        {
+          "query": "香水漏液售后：漏液香水应如何临时存放，提供的备用瓶容量为多少毫升？",
+          "grade": "not_run",
+          "new": []
+        }
+      ],
+      "answer": {
+        "answer": "单独装入防漏袋并直立存放。根据本轮证据无法确认备用瓶容量。",
+        "citation_chunk_ids": [
+          "return_scent_92f4a718_03"
+        ],
+        "refused": false
+      }
+    },
+    "d098": {
+      "query": "客服的辅助功能要怎么调？",
+      "note": "historical intent only; inspect corrected route and local retrieval, no generation",
+      "previous": "out_of_scope",
+      "strategy": "single",
+      "stop": "single_pass",
+      "status": "ungraded",
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "single"
+      ],
+      "failures": [],
+      "checks": [],
+      "ids": [
+        "aftersale_lang_c6b88624_00",
+        "handoff_video_c8385feb_04",
+        "aftersale_lang_c6b88624_05",
+        "handoff_video_c8385feb_00",
+        "aftersale_queue_fb6ef08b_00"
+      ],
+      "rounds": [
+        {
+          "query": "客服的辅助功能要怎么调？",
+          "grade": "not_run",
+          "new": [
+            "aftersale_lang_c6b88624_00",
+            "handoff_video_c8385feb_04",
+            "aftersale_lang_c6b88624_05",
+            "handoff_video_c8385feb_00",
+            "aftersale_queue_fb6ef08b_00"
+          ]
+        }
+      ],
+      "answer": null
+    },
+    "d100": {
+      "query": "排队时去看订单会退出吗，今天前面还有多少位？",
+      "note": "historical intent only; inspect corrected route and local retrieval, no generation",
+      "previous": "clarify",
+      "strategy": "multi",
+      "stop": "no_new_query",
+      "status": "insufficient",
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "refuse"
+      ],
+      "failures": [
+        "rewrite: no valid alternative"
+      ],
+      "checks": [],
+      "ids": [
+        "aftersale_queue_fb6ef08b_01",
+        "promo_team_782c341b_05",
+        "handoff_voice_eb35e269_03",
+        "promo_stamp_3be1d96f_03",
+        "membership_family_e9f2c770_01",
+        "aftersale_queue_fb6ef08b_00",
+        "aftersale_queue_fb6ef08b_02",
+        "aftersale_queue_fb6ef08b_03",
+        "aftersale_queue_fb6ef08b_04",
+        "aftersale_queue_fb6ef08b_05",
+        "promo_team_782c341b_00",
+        "promo_team_782c341b_01",
+        "promo_team_782c341b_02",
+        "promo_team_782c341b_03",
+        "promo_team_782c341b_04",
+        "handoff_voice_eb35e269_00",
+        "handoff_voice_eb35e269_01",
+        "handoff_voice_eb35e269_02",
+        "handoff_voice_eb35e269_04",
+        "handoff_voice_eb35e269_05",
+        "promo_stamp_3be1d96f_00",
+        "promo_stamp_3be1d96f_01",
+        "promo_stamp_3be1d96f_02",
+        "promo_stamp_3be1d96f_04",
+        "promo_stamp_3be1d96f_05",
+        "membership_family_e9f2c770_00",
+        "membership_family_e9f2c770_02",
+        "membership_family_e9f2c770_03",
+        "membership_family_e9f2c770_04",
+        "membership_family_e9f2c770_05"
+      ],
+      "rounds": [
+        {
+          "query": "排队时去看订单会退出吗，今天前面还有多少位？",
+          "grade": "insufficient",
+          "new": [
+            "aftersale_queue_fb6ef08b_01",
+            "promo_team_782c341b_05",
+            "handoff_voice_eb35e269_03",
+            "promo_stamp_3be1d96f_03",
+            "membership_family_e9f2c770_01",
+            "aftersale_queue_fb6ef08b_00",
+            "aftersale_queue_fb6ef08b_02",
+            "aftersale_queue_fb6ef08b_03",
+            "aftersale_queue_fb6ef08b_04",
+            "aftersale_queue_fb6ef08b_05",
+            "promo_team_782c341b_00",
+            "promo_team_782c341b_01",
+            "promo_team_782c341b_02",
+            "promo_team_782c341b_03",
+            "promo_team_782c341b_04",
+            "handoff_voice_eb35e269_00",
+            "handoff_voice_eb35e269_01",
+            "handoff_voice_eb35e269_02",
+            "handoff_voice_eb35e269_04",
+            "handoff_voice_eb35e269_05",
+            "promo_stamp_3be1d96f_00",
+            "promo_stamp_3be1d96f_01",
+            "promo_stamp_3be1d96f_02",
+            "promo_stamp_3be1d96f_04",
+            "promo_stamp_3be1d96f_05",
+            "membership_family_e9f2c770_00",
+            "membership_family_e9f2c770_02",
+            "membership_family_e9f2c770_03",
+            "membership_family_e9f2c770_04",
+            "membership_family_e9f2c770_05"
+          ]
+        }
+      ],
+      "answer": null
+    },
+    "d058": {
+      "query": "屏幕坏点保修光有截图够吗，通用报修还要交什么？",
+      "note": "historical responses",
+      "previous": null,
+      "strategy": "multi",
+      "stop": "sufficient",
+      "status": "sufficient",
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "generate",
+        "verify"
+      ],
+      "failures": [],
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "ids": [
+        "warranty_screen_c073de73_01",
+        "aftersale_rent_damage_a91f4c60_01",
+        "aftersale_rental_e173c756_05",
+        "return_custom_d31491b4_02",
+        "product_mouse_da625421_05",
+        "aftersale_rental_e173c756_02",
+        "warranty_dock_e44ebda8_00",
+        "aftersale_rent_damage_a91f4c60_03",
+        "complaint_access_3e8c48fd_02",
+        "warranty_1f88fd5f_02",
+        "cross_border_label_d6531b3d_03",
+        "aftersale_test_dda309a7_01",
+        "warranty_screen_c073de73_00",
+        "warranty_screen_c073de73_02",
+        "warranty_screen_c073de73_03",
+        "warranty_screen_c073de73_04",
+        "warranty_screen_c073de73_05",
+        "aftersale_rent_damage_a91f4c60_00",
+        "aftersale_rent_damage_a91f4c60_02",
+        "aftersale_rent_damage_a91f4c60_04",
+        "aftersale_rent_damage_a91f4c60_05",
+        "aftersale_rental_e173c756_00",
+        "aftersale_rental_e173c756_01",
+        "aftersale_rental_e173c756_03",
+        "aftersale_rental_e173c756_04",
+        "return_custom_d31491b4_00",
+        "return_custom_d31491b4_01",
+        "return_custom_d31491b4_03",
+        "product_mouse_da625421_00",
+        "product_mouse_da625421_01",
+        "product_mouse_da625421_02"
+      ],
+      "rounds": [
+        {
+          "query": "屏幕坏点保修光有截图够吗，通用报修还要交什么？",
+          "grade": "insufficient",
+          "new": [
+            "warranty_screen_c073de73_01",
+            "aftersale_rent_damage_a91f4c60_01",
+            "aftersale_rental_e173c756_05",
+            "return_custom_d31491b4_02",
+            "product_mouse_da625421_05",
+            "warranty_screen_c073de73_00",
+            "warranty_screen_c073de73_02",
+            "warranty_screen_c073de73_03",
+            "warranty_screen_c073de73_04",
+            "warranty_screen_c073de73_05",
+            "aftersale_rent_damage_a91f4c60_00",
+            "aftersale_rent_damage_a91f4c60_02",
+            "aftersale_rent_damage_a91f4c60_03",
+            "aftersale_rent_damage_a91f4c60_04",
+            "aftersale_rent_damage_a91f4c60_05",
+            "aftersale_rental_e173c756_00",
+            "aftersale_rental_e173c756_01",
+            "aftersale_rental_e173c756_02",
+            "aftersale_rental_e173c756_03",
+            "aftersale_rental_e173c756_04",
+            "return_custom_d31491b4_00",
+            "return_custom_d31491b4_01",
+            "return_custom_d31491b4_03",
+            "product_mouse_da625421_00",
+            "product_mouse_da625421_01",
+            "product_mouse_da625421_02",
+            "product_mouse_da625421_03",
+            "product_mouse_da625421_04"
+          ]
+        },
+        {
+          "query": "屏幕坏点保修仅提供截图是否足够？通用报修须提交哪些材料？",
+          "grade": "insufficient",
+          "new": [
+            "warranty_dock_e44ebda8_00",
+            "complaint_access_3e8c48fd_02",
+            "warranty_dock_e44ebda8_01"
+          ]
+        },
+        {
+          "query": "屏幕坏点保修能否仅凭截图申请？通用报修申请还需提交哪些必交材料？",
+          "grade": "sufficient",
+          "new": [
+            "warranty_1f88fd5f_02",
+            "cross_border_label_d6531b3d_03",
+            "aftersale_test_dda309a7_01"
+          ]
+        }
+      ],
+      "answer": {
+        "answer": "光有截图不够，截图不能证明面板故障。请先关闭护眼调色，再用手机等外部相机拍摄屏幕显示的纯色画面：亮点用黑底，暗点用白底；有多处坏点时，在照片副本上标出位置。通用保修需提交订单号和故障照片，报修坏点时可提交上述实拍照片。",
+        "citation_chunk_ids": [
+          "warranty_screen_c073de73_01",
+          "warranty_screen_c073de73_00",
+          "warranty_screen_c073de73_02",
+          "warranty_screen_c073de73_03",
+          "warranty_1f88fd5f_02"
+        ],
+        "refused": false
+      }
+    },
+    "r034": {
+      "query": "衣服洗了还能退吗尺码差多少算质量问题",
+      "note": "retrieval only",
+      "chunk": [
+        "size_guide_d5cd5f47_02",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_03",
+        "shipping_cod_9a3c8717_03"
+      ],
+      "parent": [
+        "size_guide_d5cd5f47_02",
+        "exchange_size_216f0802_02",
+        "return_apparel_bef262ac_02",
+        "return_apparel_bef262ac_03",
+        "shipping_cod_9a3c8717_03",
+        "size_guide_d5cd5f47_01",
+        "size_guide_d5cd5f47_03",
+        "exchange_size_216f0802_01",
+        "exchange_size_216f0802_03",
+        "return_apparel_bef262ac_01",
+        "shipping_cod_9a3c8717_01",
+        "shipping_cod_9a3c8717_02"
+      ]
+    },
+    "crack": {
+      "query": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+      "note": "retrieval only",
+      "chunk": [
+        "return_ceramic_1e4bea00_00",
+        "return_ceramic_1e4bea00_04",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_01"
+      ],
+      "parent": [
+        "return_ceramic_1e4bea00_00",
+        "return_ceramic_1e4bea00_04",
+        "return_policy_2f2e66b9_02",
+        "return_policy_2f2e66b9_04",
+        "return_policy_2f2e66b9_01",
+        "return_ceramic_1e4bea00_01",
+        "return_ceramic_1e4bea00_02",
+        "return_ceramic_1e4bea00_03",
+        "return_ceramic_1e4bea00_05",
+        "return_policy_2f2e66b9_03",
+        "return_policy_2f2e66b9_05"
+      ]
+    },
+    "SHIP0": {
+      "query": "SHIP0 每月最多可以领取几次？",
+      "note": "retrieval only",
+      "chunk": [
+        "exchange_size_216f0802_01",
+        "promo_birthday_5ada5091_01",
+        "coupons_2d68704d_01",
+        "account_address_c14d97e5_01",
+        "complaint_media_e4f04b59_02"
+      ],
+      "parent": [
+        "exchange_size_216f0802_01",
+        "promo_birthday_5ada5091_01",
+        "coupons_2d68704d_01",
+        "account_address_c14d97e5_01",
+        "complaint_media_e4f04b59_02",
+        "exchange_size_216f0802_02",
+        "exchange_size_216f0802_03",
+        "promo_birthday_5ada5091_00",
+        "promo_birthday_5ada5091_02",
+        "promo_birthday_5ada5091_03",
+        "promo_birthday_5ada5091_04",
+        "promo_birthday_5ada5091_05",
+        "coupons_2d68704d_00",
+        "coupons_2d68704d_02",
+        "account_address_c14d97e5_00",
+        "account_address_c14d97e5_02",
+        "account_address_c14d97e5_03",
+        "account_address_c14d97e5_04",
+        "account_address_c14d97e5_05",
+        "complaint_media_e4f04b59_00",
+        "complaint_media_e4f04b59_01",
+        "complaint_media_e4f04b59_03",
+        "complaint_media_e4f04b59_04",
+        "complaint_media_e4f04b59_05"
+      ]
+    }
+  }
+}

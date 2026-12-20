@@ -28,7 +28,12 @@ class SelfRAGLoop:
         context = Context("", ())
         query = original
 
+        partial = None
+
         def finish(status, reason):
+            # Never reuse a previous grade if budget truncation changed the visible set.
+            if status == "insufficient" and partial and partial[0] == context.text:
+                status = "partial"
             return dict(
                 rounds=rounds,
                 hits=list(seen.values()),
@@ -93,6 +98,7 @@ class SelfRAGLoop:
                 grade=grade.model_dump(),
                 grade_status="sufficient" if grade.sufficient else "insufficient",
             )
+            partial = (context.text, grade) if grade.independent_ids else None
             if grade.sufficient:
                 return finish("sufficient", "sufficient")
             if number == limit:

@@ -170,6 +170,8 @@ def create_app(cfg=None, *, static_dir=Path("frontend/dist"), **providers):
     async def lifespan(app):
         try:
             await container.start()
+            info = await container.capabilities()
+            log("indexes", **info)
             yield
         finally:
             await container.close()

@@ -1,0 +1,307 @@
+{
+  "facts": [
+    {
+      "rule_id": "return_policy.3",
+      "scope": "通用质量举证",
+      "anchor": "签收",
+      "value": 15,
+      "unit": "日",
+      "compare_with": null,
+      "excerpt": "签收后 15 日内提交凭证"
+    },
+    {
+      "rule_id": "return_electronics.3",
+      "scope": "数码视频凭证",
+      "anchor": "签收",
+      "value": 15,
+      "unit": "日",
+      "compare_with": "return_policy.3",
+      "excerpt": "签收后 15 日内提交视频凭证"
+    },
+    {
+      "rule_id": "return_ceramic.2",
+      "scope": "陶瓷照片，不能套用数码视频",
+      "anchor": null,
+      "value": null,
+      "unit": null,
+      "compare_with": "return_policy.3",
+      "excerpt": "无需强制录像"
+    },
+    {
+      "rule_id": "cross_border.2",
+      "scope": "跨境质量申请",
+      "anchor": "签收",
+      "value": 7,
+      "unit": "日",
+      "compare_with": "return_policy.3",
+      "excerpt": "签收 7 日内申请"
+    },
+    {
+      "rule_id": "return_food.1",
+      "scope": "未开封且外包装完好常温食品",
+      "anchor": "签收",
+      "value": 24,
+      "unit": "小时",
+      "compare_with": "return_policy.1",
+      "excerpt": "签收后 24 小时内"
+    },
+    {
+      "rule_id": "return_apparel.1",
+      "scope": "服饰无理由前提",
+      "anchor": "签收次日",
+      "value": 7,
+      "unit": "自然日",
+      "compare_with": "return_policy.1",
+      "excerpt": "签收次日起 7 个自然日内"
+    },
+    {
+      "rule_id": "exchange_size.2",
+      "scope": "公差",
+      "anchor": "对照尺码表",
+      "value": 1.5,
+      "unit": "cm",
+      "compare_with": "size_guide.2",
+      "excerpt": "±1.5cm"
+    },
+    {
+      "rule_id": "return_apparel.2",
+      "scope": "超过才可按此换货",
+      "anchor": "对照吊牌",
+      "value": 1.5,
+      "unit": "cm",
+      "compare_with": "exchange_size.2",
+      "excerpt": "尺码与吊牌不符超过 1.5cm"
+    },
+    {
+      "rule_id": "shipping.2",
+      "scope": "基础运费门槛",
+      "anchor": "订单实付",
+      "value": 59,
+      "unit": "元",
+      "compare_with": null,
+      "excerpt": "满 59 元"
+    },
+    {
+      "rule_id": "shipping.2",
+      "scope": "附加费",
+      "anchor": "偏远地区",
+      "value": 8,
+      "unit": "元",
+      "compare_with": null,
+      "excerpt": "加收 8 元"
+    },
+    {
+      "rule_id": "shipping_remote.1",
+      "scope": "与偏远费取高不叠加",
+      "anchor": "指定岛屿",
+      "value": 15,
+      "unit": "元",
+      "compare_with": "shipping.2",
+      "excerpt": "加收 15 元"
+    },
+    {
+      "rule_id": "shipping_split.1",
+      "scope": "拆单不重复收运费",
+      "anchor": "主单实付",
+      "value": 59,
+      "unit": "元",
+      "compare_with": "shipping.2",
+      "excerpt": "满 59 元"
+    },
+    {
+      "rule_id": "coupons.2",
+      "scope": "不可抵偏远附加费",
+      "anchor": "SHIP0",
+      "value": 59,
+      "unit": "元",
+      "compare_with": "shipping.2",
+      "excerpt": "满 59 免基础运费"
+    },
+    {
+      "rule_id": "membership_plus.1",
+      "scope": "正式会员，不能推断SHIP0额度",
+      "anchor": "每月",
+      "value": 3,
+      "unit": "张",
+      "compare_with": "coupons.2",
+      "excerpt": "每月发放 3 张运费券 PLUS_SHIP"
+    },
+    {
+      "rule_id": "membership_pass.4",
+      "scope": "体验资格",
+      "anchor": null,
+      "value": null,
+      "unit": null,
+      "compare_with": "membership_plus.1",
+      "excerpt": "不发年卡月度运费券"
+    },
+    {
+      "rule_id": "coupons.1",
+      "scope": "门槛，定制不适用",
+      "anchor": "NEW10",
+      "value": 99,
+      "unit": "元",
+      "compare_with": "return_custom.3",
+      "excerpt": "满 99 减 10"
+    },
+    {
+      "rule_id": "promo_stacking.1",
+      "scope": "店铺券门槛",
+      "anchor": "SHOP50",
+      "value": 300,
+      "unit": "元",
+      "compare_with": "promo_share.1",
+      "excerpt": "满 300 减 50"
+    },
+    {
+      "rule_id": "promo_evening.2",
+      "scope": "晚场折扣",
+      "anchor": "晚场同款",
+      "value": 8,
+      "unit": "元",
+      "compare_with": "promo_evening.4",
+      "excerpt": "满两件减8元"
+    },
+    {
+      "rule_id": "promo_school.2",
+      "scope": "校园门槛",
+      "anchor": "文具专场",
+      "value": 60,
+      "unit": "元",
+      "compare_with": "promo_school.4",
+      "excerpt": "SCHOOL6满60元减6元"
+    },
+    {
+      "rule_id": "pickup_return.3",
+      "scope": "质量问题取件免费",
+      "anchor": "无理由退货",
+      "value": 12,
+      "unit": "元",
+      "compare_with": "return_policy.1",
+      "excerpt": "取件费 12 元"
+    },
+    {
+      "rule_id": "shipping_box.2",
+      "scope": "普通柜",
+      "anchor": "入柜通知发出",
+      "value": 18,
+      "unit": "小时",
+      "compare_with": null,
+      "excerpt": "免费保管18小时"
+    },
+    {
+      "rule_id": "shipping_school.3",
+      "scope": "校园站",
+      "anchor": "入站当日",
+      "value": 2,
+      "unit": "天",
+      "compare_with": "shipping_box.2",
+      "excerpt": "免费保管2天"
+    },
+    {
+      "rule_id": "shipping_cold.2",
+      "scope": "冷链限制",
+      "anchor": null,
+      "value": null,
+      "unit": null,
+      "compare_with": "shipping_box.1",
+      "excerpt": "不投普通快递柜"
+    },
+    {
+      "rule_id": "invoice_vat.1",
+      "scope": "专票",
+      "anchor": "确认收货",
+      "value": 5,
+      "unit": "工作日",
+      "compare_with": "faq.2",
+      "excerpt": "确认收货后 5 个工作日"
+    },
+    {
+      "rule_id": "faq.2",
+      "scope": "普通电子发票",
+      "anchor": "确认收货",
+      "value": 48,
+      "unit": "小时",
+      "compare_with": "invoice_vat.1",
+      "excerpt": "确认收货后 48 小时"
+    },
+    {
+      "rule_id": "return_custom.1",
+      "scope": "定制文案修改",
+      "anchor": "下单",
+      "value": 2,
+      "unit": "小时",
+      "compare_with": null,
+      "excerpt": "下单后 2 小时内"
+    },
+    {
+      "rule_id": "complaint_sla.1",
+      "scope": "首次回复",
+      "anchor": "一般投诉",
+      "value": 24,
+      "unit": "小时",
+      "compare_with": null,
+      "excerpt": "24 小时内首次回复"
+    },
+    {
+      "rule_id": "complaint_sla.1",
+      "scope": "经理介入",
+      "anchor": "升级投诉",
+      "value": 4,
+      "unit": "小时",
+      "compare_with": null,
+      "excerpt": "4 小时内值班经理接入"
+    },
+    {
+      "rule_id": "complaint_review.3",
+      "scope": "复议截止",
+      "anchor": "结案",
+      "value": 5,
+      "unit": "工作日",
+      "compare_with": "complaint_sla.1",
+      "excerpt": "结案后5个工作日"
+    }
+  ],
+  "code_docs": {
+    "NEW10": [
+      "coupons",
+      "membership_plus",
+      "promo_stacking",
+      "return_custom"
+    ],
+    "SHIP0": [
+      "coupons",
+      "promo_stacking"
+    ],
+    "PLUS_SHIP": [
+      "membership_plus",
+      "promo_stacking"
+    ],
+    "SHOP50": [
+      "promo_share",
+      "promo_stacking"
+    ],
+    "NIGHT8": [
+      "promo_evening"
+    ],
+    "SCHOOL6": [
+      "promo_school"
+    ],
+    "BDAY9": [
+      "promo_birthday"
+    ],
+    "DELAY10": [
+      "shipping_remote"
+    ],
+    "LIVE15": [
+      "live_presale"
+    ],
+    "FRESH20": [
+      "return_food"
+    ],
+    "COMP10": [
+      "complaint_sla"
+    ]
+  },
+  "review": "review_pending"
+}

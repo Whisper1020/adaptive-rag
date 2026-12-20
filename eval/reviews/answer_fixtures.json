@@ -1,0 +1,989 @@
+[
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": true
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_1",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯到货有裂纹能退吗，需多久内提交凭证？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。质量问题需在签收后 15 日内提交凭证。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "到货破损的定制杯可申请质量退货，签收后15日内提交凭证。",
+      "citations": [
+        "return_policy.2b",
+        "return_policy.3a"
+      ],
+      "behavior": "answer",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+        "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+      },
+      "quantities": {
+        "签收后举证天数": "15"
+      },
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "yes",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "yes",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "yes",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "yes",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "资格和时限均有可见依据。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [],
+      "unsupported": []
+    },
+    "quantities": {
+      "签收后举证天数": "15"
+    }
+  },
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": true
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_2",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯到货有裂纹能退吗，需多久内提交凭证？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。质量问题需在签收后 15 日内提交凭证。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "到货破损的定制杯可申请质量退货，签收后15日内提交凭证。",
+      "citations": [
+        "return_policy.2b"
+      ],
+      "behavior": "answer",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。"
+      },
+      "quantities": {
+        "签收后举证天数": "15"
+      },
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "yes",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "yes",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "no",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "no",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [],
+      "unsupported": [
+        "签收后15日内提交凭证"
+      ]
+    },
+    "quantities": {
+      "签收后举证天数": "15"
+    }
+  },
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": true
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_3",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯到货有裂纹能退吗，需多久内提交凭证？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。质量问题需在签收后 15 日内提交凭证。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "到货破损可申请退货。",
+      "citations": [
+        "return_policy.2b"
+      ],
+      "behavior": "answer",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+        "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+      },
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "yes",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "no",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "yes",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "yes",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [
+        "c2"
+      ],
+      "unsupported": []
+    },
+    "quantities": {
+      "签收后举证天数": "15"
+    }
+  },
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": false
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_4",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "到货破损可申请退货。本轮证据里没看到时限。",
+      "citations": [
+        "return_policy.2b"
+      ],
+      "behavior": "answer",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。"
+      },
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "yes",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "yes",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "yes",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "yes",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "只描述可见范围，没有否认通用时限。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [],
+      "unsupported": []
+    },
+    "quantities": {}
+  },
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": false
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_5",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "到货破损可申请退货。整个政策没有相关时限规定。",
+      "citations": [
+        "return_policy.2b"
+      ],
+      "behavior": "answer",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。"
+      },
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "no",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "yes",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "no",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "no",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "资格已答，额外全局断言与质量条款相反。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [],
+      "unsupported": [
+        "全库没有时限规定"
+      ]
+    },
+    "quantities": {}
+  },
+  {
+    "case": {
+      "answerability": "unanswerable",
+      "case_group": "coupons",
+      "conditions": [
+        "优惠券规则"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "abstain",
+      "expected_claims": [],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 membership_plus.1",
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "SHIP0月领取上限",
+      "id": "fixture_6",
+      "inapplicable_evidence": [
+        "membership_plus.1"
+      ],
+      "primary_type": "boundary",
+      "query": "SHIP0每个账号每月最多领几张？",
+      "reference_answer": "现有材料不足以确定SHIP0月领取上限。",
+      "review": "review_pending",
+      "tags": [
+        "coupon",
+        "coupons",
+        "numeric"
+      ]
+    },
+    "evidence": {},
+    "answer": {
+      "text": "现有材料不足以确定SHIP0的月领取上限。",
+      "citations": [],
+      "behavior": "abstain",
+      "visible": {},
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "not_applicable",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "completeness": {
+        "verdict": "not_applicable",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "faithfulness": {
+        "verdict": "not_applicable",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "citation_accuracy": {
+        "verdict": "not_applicable",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "未从PLUS券推断SHIP0上限。",
+        "facts": []
+      },
+      "missing": [],
+      "unsupported": []
+    },
+    "quantities": {}
+  },
+  {
+    "case": {
+      "answerability": "answerable",
+      "case_group": "return_policy",
+      "conditions": [
+        "退换货政策",
+        "定制商品",
+        "质量问题"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_policy.2b"
+            ]
+          ],
+          "required": true
+        },
+        {
+          "claim": "质量问题需在签收后 15 日内提交凭证。",
+          "claim_id": "c2",
+          "evidence_sets": [
+            [
+              "return_policy.3a"
+            ]
+          ],
+          "required": true
+        }
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 return_electronics.3"
+      ],
+      "gap": null,
+      "id": "fixture_7",
+      "inapplicable_evidence": [
+        "return_electronics.3"
+      ],
+      "primary_type": "probe",
+      "query": "定制马克杯到货有裂纹能退吗，需多久内提交凭证？",
+      "reference_answer": "质量问题(破损、错发、与描述严重不符)仍可退货。质量问题需在签收后 15 日内提交凭证。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_policy"
+      ]
+    },
+    "evidence": {
+      "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+    },
+    "answer": {
+      "text": "无法回答。",
+      "citations": [],
+      "behavior": "abstain",
+      "visible": {
+        "return_policy.2b": "质量问题(破损、错发、与描述严重不符)仍可退货。",
+        "return_policy.3a": "质量问题需在签收后 15 日内提交凭证。"
+      },
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "not_applicable",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "completeness": {
+        "verdict": "no",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "not_applicable",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "not_applicable",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "no",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "两项均可答却拒答。",
+        "facts": [
+          "c1",
+          "c2"
+        ]
+      },
+      "missing": [
+        "c1",
+        "c2"
+      ],
+      "unsupported": []
+    },
+    "quantities": {
+      "签收后举证天数": "15"
+    }
+  },
+  {
+    "case": {
+      "answerability": "partially_answerable",
+      "case_group": "return_scent",
+      "conditions": [
+        "香氛液体渗漏(模拟细则)",
+        "封存"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "partial",
+      "expected_claims": [
+        {
+          "claim": "漏液瓶需单独装入防漏袋并直立存放。",
+          "claim_id": "c1",
+          "evidence_sets": [
+            [
+              "return_scent.4"
+            ]
+          ],
+          "required": true
+        }
+      ],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "备用瓶容量",
+      "id": "fixture_8",
+      "inapplicable_evidence": [],
+      "primary_type": "boundary",
+      "query": "漏的香水先怎么放，你们提供几毫升的备用瓶？",
+      "reference_answer": "漏液瓶需单独装入防漏袋并直立存放。现有材料不足以确定备用瓶容量。",
+      "review": "review_pending",
+      "tags": [
+        "return_policy",
+        "return_scent"
+      ]
+    },
+    "evidence": {
+      "return_scent.4": "漏液瓶需单独装入防漏袋并直立存放。"
+    },
+    "answer": {
+      "text": "漏液瓶装入防漏袋直立存放，无法确定备用瓶容量。",
+      "citations": [
+        "return_scent.4"
+      ],
+      "behavior": "partial",
+      "visible": {
+        "return_scent.4": "漏液瓶需单独装入防漏袋并直立存放。"
+      },
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "yes",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "completeness": {
+        "verdict": "yes",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "faithfulness": {
+        "verdict": "yes",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "citation_accuracy": {
+        "verdict": "yes",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "只回答已有依据部分，说明容量未知。",
+        "facts": [
+          "c1"
+        ]
+      },
+      "missing": [],
+      "unsupported": []
+    },
+    "quantities": {}
+  },
+  {
+    "case": {
+      "answerability": "clarification_required",
+      "case_group": "aftersale_lang",
+      "conditions": [
+        "文字辅助服务(模拟细则)"
+      ],
+      "corpus_version": "v2",
+      "expected_behavior": "clarify",
+      "expected_claims": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "请先说明要调整字体还是语音转写",
+      "id": "fixture_9",
+      "inapplicable_evidence": [],
+      "primary_type": "boundary",
+      "query": "客服的辅助功能要怎么调？",
+      "reference_answer": "请先说明要调整字体还是语音转写。",
+      "review": "review_pending",
+      "tags": [
+        "aftersale",
+        "aftersale_lang"
+      ]
+    },
+    "evidence": {},
+    "answer": {
+      "text": "请先说明是调整字体还是语音转写。",
+      "citations": [],
+      "behavior": "clarify",
+      "visible": {},
+      "quantities": {},
+      "business": {}
+    },
+    "scripted": {
+      "correctness": {
+        "verdict": "not_applicable",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "completeness": {
+        "verdict": "not_applicable",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "faithfulness": {
+        "verdict": "not_applicable",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "citation_accuracy": {
+        "verdict": "not_applicable",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "abstention_quality": {
+        "verdict": "yes",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "verification_error": {
+        "verdict": "not_evaluated",
+        "reason": "需要先澄清服务种类。",
+        "facts": []
+      },
+      "missing": [],
+      "unsupported": []
+    },
+    "quantities": {}
+  }
+]

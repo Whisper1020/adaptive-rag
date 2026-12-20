@@ -1,0 +1,63 @@
+{
+  "v1": {
+    "info": {
+      "ready": true,
+      "knowledge": {
+        "version": "v1",
+        "fingerprint": "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a",
+        "documents": 39,
+        "chunks": 127,
+        "collection": "policies_54c201ed1cf4ed5b9bbc56e81cf50926",
+        "bm25": true,
+        "indexed": 127
+      },
+      "degraded": [],
+      "database": "postgresql",
+      "vector": "qdrant",
+      "redis": "ready",
+      "cache": "redis",
+      "rate_limit": "redis",
+      "embedding": "bge-small-zh-v1.5",
+      "reranker": "bge-reranker-base",
+      "llm": "disabled",
+      "llm_model": null,
+      "mcp": "ready"
+    },
+    "cache": [
+      "miss",
+      "hit"
+    ],
+    "first_id": "coupons_2d68704d_00"
+  },
+  "v2-rc1": {
+    "info": {
+      "ready": true,
+      "knowledge": {
+        "version": "v2-rc1",
+        "fingerprint": "13569413d36016cd2ad1bc41147d55d30a9c9b0b90975dce4aa34f2a23aa5667",
+        "documents": 152,
+        "chunks": 805,
+        "collection": "policies_3ef7c2573ea4e7144a881120ca85fa7d",
+        "bm25": true,
+        "indexed": 805
+      },
+      "degraded": [],
+      "database": "postgresql",
+      "vector": "qdrant",
+      "redis": "ready",
+      "cache": "redis",
+      "rate_limit": "redis",
+      "embedding": "bge-small-zh-v1.5",
+      "reranker": "bge-reranker-base",
+      "llm": "disabled",
+      "llm_model": null,
+      "mcp": "ready"
+    },
+    "cache": [
+      "miss",
+      "hit"
+    ],
+    "first_id": "coupons_2d68704d_00"
+  },
+  "counts": "[127, 805]"
+}

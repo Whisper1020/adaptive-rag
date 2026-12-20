@@ -1,0 +1,1307 @@
+{
+  "settings": {
+    "documents": 39,
+    "chunks": 127,
+    "mode": "section",
+    "recall_k": 8,
+    "top_k": 5,
+    "rrf_k": 60,
+    "llm": null,
+    "embedding": "BAAI/bge-small-zh-v1.5",
+    "embedding_device": "cpu",
+    "embedding_load_ms": 6160.75,
+    "reranker": "bge-reranker-base",
+    "reranker_device": "cpu",
+    "batch_size": 8,
+    "reranker_max_length": 512,
+    "reranker_load_ms": 730.09
+  },
+  "groups": {
+    "A": {
+      "n": 65,
+      "counts": {
+        "top1": 53,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.815385,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.888974,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "mean_ms": {
+        "rewrite": 0.0,
+        "dense": 6.4389,
+        "bm25": 0.0,
+        "rrf": 0.0,
+        "merge": 0.0245,
+        "rerank": 0.0,
+        "context": 0.0483,
+        "generation": 0.0,
+        "retrieval": 6.7561,
+        "total": 6.8151
+      },
+      "degraded": [],
+      "index_build_ms": 796.73
+    },
+    "B": {
+      "n": 65,
+      "counts": {
+        "top1": 51,
+        "any5": 64,
+        "all5": 63,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.784615,
+        "any5": 0.984615,
+        "all5": 0.969231,
+        "rr5": 0.877436,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 7.215385,
+        "final": 4.769231
+      },
+      "mean_ms": {
+        "rewrite": 0.0,
+        "dense": 0.0,
+        "bm25": 0.2256,
+        "rrf": 0.0,
+        "merge": 0.0233,
+        "rerank": 0.0,
+        "context": 0.0338,
+        "generation": 0.0,
+        "retrieval": 0.401,
+        "total": 0.4443
+      },
+      "degraded": [],
+      "index_build_ms": 479.12,
+      "rr5_up": [
+        "r009",
+        "r014",
+        "r021",
+        "r022",
+        "r029",
+        "r031",
+        "r060"
+      ],
+      "rr5_down": [
+        "r003",
+        "r004",
+        "r012",
+        "r019",
+        "r023",
+        "r026",
+        "r030",
+        "r037",
+        "r045"
+      ]
+    },
+    "C": {
+      "n": 65,
+      "counts": {
+        "top1": 56,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.861538,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.92359,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "mean_ms": {
+        "rewrite": 0.0,
+        "dense": 9.3507,
+        "bm25": 0.4569,
+        "rrf": 0.0431,
+        "merge": 0.0397,
+        "rerank": 0.0,
+        "context": 0.0746,
+        "generation": 0.0,
+        "retrieval": 10.2681,
+        "total": 10.3591
+      },
+      "degraded": [],
+      "index_build_ms": 908.18,
+      "rr5_up": [
+        "r009",
+        "r014",
+        "r022",
+        "r029",
+        "r031",
+        "r034",
+        "r060"
+      ],
+      "rr5_down": [
+        "r021",
+        "r026"
+      ]
+    },
+    "D": {
+      "n": 65,
+      "counts": {
+        "top1": 58,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.892308,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.946154,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "mean_ms": {
+        "rewrite": 0.0,
+        "dense": 7.2052,
+        "bm25": 0.3306,
+        "rrf": 0.0314,
+        "merge": 0.0267,
+        "rerank": 406.0896,
+        "context": 0.06,
+        "generation": 0.0,
+        "retrieval": 414.0055,
+        "total": 414.0951
+      },
+      "degraded": [],
+      "index_build_ms": 1056.39,
+      "rr5_up": [
+        "r006",
+        "r009",
+        "r014",
+        "r021",
+        "r022",
+        "r027",
+        "r029",
+        "r031",
+        "r060"
+      ],
+      "rr5_down": [
+        "r008",
+        "r019"
+      ]
+    }
+  },
+  "cases": {
+    "A": {
+      "r009": {
+        "query": "客服工作时间到几点",
+        "final": [
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.6779214
+          ],
+          [
+            "faq_1021b2da_03",
+            0.6301715
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.6261938
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.5812134
+          ],
+          [
+            "shipping_6c5f3232_03",
+            0.5797772
+          ]
+        ],
+        "before": [
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.6779214
+          ],
+          [
+            "faq_1021b2da_03",
+            0.6301715
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.6261938
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.5812134
+          ],
+          [
+            "shipping_6c5f3232_03",
+            0.5797772
+          ],
+          [
+            "repair_onsite_ede3d888_01",
+            0.575268
+          ],
+          [
+            "shipping_6c5f3232_00",
+            0.5722708
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.5719787
+          ]
+        ],
+        "after": []
+      },
+      "r023": {
+        "query": "NEW10满多少能用",
+        "final": [
+          [
+            "coupons_2d68704d_00",
+            0.7053831
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.6870134
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.6800761
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.610918
+          ],
+          [
+            "promo_stacking_a3820716_01",
+            0.5823581
+          ]
+        ],
+        "before": [
+          [
+            "coupons_2d68704d_00",
+            0.7053831
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.6870134
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.6800761
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.610918
+          ],
+          [
+            "promo_stacking_a3820716_01",
+            0.5823581
+          ],
+          [
+            "live_presale_2eba858e_03",
+            0.5629931
+          ],
+          [
+            "exchange_size_216f0802_01",
+            0.5382495
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.5347784
+          ]
+        ],
+        "after": []
+      },
+      "r034": {
+        "query": "衣服洗了还能退吗尺码差多少算质量问题",
+        "final": [
+          [
+            "size_guide_d5cd5f47_02",
+            0.7886816
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.7256556
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.6869458
+          ],
+          [
+            "exchange_size_216f0802_02",
+            0.6849372
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.6802386
+          ]
+        ],
+        "before": [
+          [
+            "size_guide_d5cd5f47_02",
+            0.7886816
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.7256556
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.6869458
+          ],
+          [
+            "exchange_size_216f0802_02",
+            0.6849372
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.6802386
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            0.6732075
+          ],
+          [
+            "return_policy_2f2e66b9_02",
+            0.6693124
+          ],
+          [
+            "return_custom_d31491b4_02",
+            0.6630316
+          ]
+        ],
+        "after": []
+      },
+      "xinjiang": {
+        "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+        "final": [
+          [
+            "shipping_6c5f3232_01",
+            0.7269083
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.6778401
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.6362597
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.5934238
+          ],
+          [
+            "faq_1021b2da_02",
+            0.5891677
+          ]
+        ],
+        "before": [
+          [
+            "shipping_6c5f3232_01",
+            0.7269083
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.6778401
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.6362597
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.5934238
+          ],
+          [
+            "faq_1021b2da_02",
+            0.5891677
+          ],
+          [
+            "shipping_remote_104aa5d1_03",
+            0.585762
+          ],
+          [
+            "shipping_cod_9a3c8717_01",
+            0.5834732
+          ],
+          [
+            "gift_card_25ceb666_02",
+            0.5789289
+          ]
+        ],
+        "after": []
+      }
+    },
+    "B": {
+      "r009": {
+        "query": "客服工作时间到几点",
+        "final": [
+          [
+            "faq_1021b2da_03",
+            6.9965257
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            5.4007397
+          ],
+          [
+            "shipping_6c5f3232_02",
+            3.4471545
+          ],
+          [
+            "account_security_afb16737_00",
+            3.3404044
+          ],
+          [
+            "price_protect_f0bf249d_03",
+            3.1910771
+          ]
+        ],
+        "before": [
+          [
+            "faq_1021b2da_03",
+            6.9965257
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            5.4007397
+          ],
+          [
+            "shipping_6c5f3232_02",
+            3.4471545
+          ],
+          [
+            "account_security_afb16737_00",
+            3.3404044
+          ],
+          [
+            "price_protect_f0bf249d_03",
+            3.1910771
+          ],
+          [
+            "shipping_address_7242689a_02",
+            2.8547189
+          ],
+          [
+            "refund_timeline_dbf0b0cb_02",
+            2.7631422
+          ],
+          [
+            "shipping_address_7242689a_01",
+            2.7392267
+          ]
+        ],
+        "after": []
+      },
+      "r023": {
+        "query": "NEW10满多少能用",
+        "final": [
+          [
+            "promo_stacking_a3820716_02",
+            11.8003986
+          ],
+          [
+            "coupons_2d68704d_00",
+            5.6048053
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            5.0275952
+          ],
+          [
+            "return_custom_d31491b4_03",
+            3.6096193
+          ],
+          [
+            "coupons_2d68704d_01",
+            2.9390498
+          ]
+        ],
+        "before": [
+          [
+            "promo_stacking_a3820716_02",
+            11.8003986
+          ],
+          [
+            "coupons_2d68704d_00",
+            5.6048053
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            5.0275952
+          ],
+          [
+            "return_custom_d31491b4_03",
+            3.6096193
+          ],
+          [
+            "coupons_2d68704d_01",
+            2.9390498
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            2.4653991
+          ],
+          [
+            "shipping_6c5f3232_01",
+            2.4653991
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            2.4653991
+          ]
+        ],
+        "after": []
+      },
+      "r034": {
+        "query": "衣服洗了还能退吗尺码差多少算质量问题",
+        "final": [
+          [
+            "return_custom_d31491b4_02",
+            7.9006425
+          ],
+          [
+            "exchange_size_216f0802_02",
+            7.4182417
+          ],
+          [
+            "shipping_cod_9a3c8717_03",
+            6.6110939
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            5.6268374
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            5.2824925
+          ]
+        ],
+        "before": [
+          [
+            "return_custom_d31491b4_02",
+            7.9006425
+          ],
+          [
+            "exchange_size_216f0802_02",
+            7.4182417
+          ],
+          [
+            "shipping_cod_9a3c8717_03",
+            6.6110939
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            5.6268374
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            5.2824925
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            4.7389928
+          ],
+          [
+            "shipping_remote_104aa5d1_03",
+            4.5139376
+          ],
+          [
+            "size_guide_d5cd5f47_03",
+            4.215292
+          ]
+        ],
+        "after": []
+      },
+      "xinjiang": {
+        "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+        "final": [
+          [
+            "shipping_6c5f3232_01",
+            21.3998284
+          ],
+          [
+            "coupons_2d68704d_01",
+            15.2861112
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            13.8783843
+          ],
+          [
+            "shipping_address_7242689a_01",
+            8.9466991
+          ],
+          [
+            "shipping_remote_104aa5d1_00",
+            8.9032037
+          ]
+        ],
+        "before": [
+          [
+            "shipping_6c5f3232_01",
+            21.3998284
+          ],
+          [
+            "coupons_2d68704d_01",
+            15.2861112
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            13.8783843
+          ],
+          [
+            "shipping_address_7242689a_01",
+            8.9466991
+          ],
+          [
+            "shipping_remote_104aa5d1_00",
+            8.9032037
+          ],
+          [
+            "faq_1021b2da_02",
+            8.6023755
+          ],
+          [
+            "shipping_split_5cae1477_01",
+            8.2754951
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            7.414798
+          ]
+        ],
+        "after": []
+      }
+    },
+    "C": {
+      "r009": {
+        "query": "客服工作时间到几点",
+        "final": [
+          [
+            "faq_1021b2da_03",
+            0.0325225
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.0305789
+          ],
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.0163934
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            0.016129
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.015873
+          ]
+        ],
+        "before": [
+          [
+            "faq_1021b2da_03",
+            0.0325225
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.0305789
+          ],
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.0163934
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            0.016129
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.015873
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.015625
+          ],
+          [
+            "account_security_afb16737_00",
+            0.015625
+          ],
+          [
+            "shipping_6c5f3232_03",
+            0.0153846
+          ]
+        ],
+        "after": []
+      },
+      "r023": {
+        "query": "NEW10满多少能用",
+        "final": [
+          [
+            "coupons_2d68704d_00",
+            0.0325225
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.0325225
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.031746
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.03125
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.0298574
+          ]
+        ],
+        "before": [
+          [
+            "coupons_2d68704d_00",
+            0.0325225
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.0325225
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.031746
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.03125
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.0298574
+          ],
+          [
+            "promo_stacking_a3820716_01",
+            0.0153846
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.0153846
+          ],
+          [
+            "live_presale_2eba858e_03",
+            0.0151515
+          ]
+        ],
+        "after": []
+      },
+      "r034": {
+        "query": "衣服洗了还能退吗尺码差多少算质量问题",
+        "final": [
+          [
+            "exchange_size_216f0802_02",
+            0.031754
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.0315136
+          ],
+          [
+            "return_custom_d31491b4_02",
+            0.0310993
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            0.0307765
+          ],
+          [
+            "size_guide_d5cd5f47_02",
+            0.0163934
+          ]
+        ],
+        "before": [
+          [
+            "exchange_size_216f0802_02",
+            0.031754
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.0315136
+          ],
+          [
+            "return_custom_d31491b4_02",
+            0.0310993
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            0.0307765
+          ],
+          [
+            "size_guide_d5cd5f47_02",
+            0.0163934
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.015873
+          ],
+          [
+            "shipping_cod_9a3c8717_03",
+            0.015873
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.0153846
+          ]
+        ],
+        "after": []
+      },
+      "xinjiang": {
+        "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+        "final": [
+          [
+            "shipping_6c5f3232_01",
+            0.0327869
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.032002
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.03125
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.0308349
+          ],
+          [
+            "faq_1021b2da_02",
+            0.0305361
+          ]
+        ],
+        "before": [
+          [
+            "shipping_6c5f3232_01",
+            0.0327869
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.032002
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.03125
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.0308349
+          ],
+          [
+            "faq_1021b2da_02",
+            0.0305361
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.015873
+          ],
+          [
+            "shipping_remote_104aa5d1_00",
+            0.0153846
+          ],
+          [
+            "shipping_remote_104aa5d1_03",
+            0.0151515
+          ]
+        ],
+        "after": []
+      }
+    },
+    "D": {
+      "r009": {
+        "query": "客服工作时间到几点",
+        "final": [
+          [
+            "faq_1021b2da_03",
+            0.9710116
+          ],
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.9504557
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.5956283
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.1406058
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.1150146
+          ]
+        ],
+        "before": [
+          [
+            "faq_1021b2da_03",
+            0.0325225
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.0305789
+          ],
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.0163934
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            0.016129
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.015873
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.015625
+          ],
+          [
+            "account_security_afb16737_00",
+            0.015625
+          ],
+          [
+            "shipping_6c5f3232_03",
+            0.0153846
+          ]
+        ],
+        "after": [
+          [
+            "faq_1021b2da_03",
+            0.9710116
+          ],
+          [
+            "handoff_hours_2d7a34e9_01",
+            0.9504557
+          ],
+          [
+            "complaint_sla_f6fe97f8_01",
+            0.5956283
+          ],
+          [
+            "shipping_6c5f3232_02",
+            0.1406058
+          ],
+          [
+            "install_appliance_ff51ceed_01",
+            0.1150146
+          ],
+          [
+            "return_policy_2f2e66b9_03",
+            0.0591647
+          ],
+          [
+            "shipping_6c5f3232_03",
+            0.0466119
+          ],
+          [
+            "account_security_afb16737_00",
+            0.0040389
+          ]
+        ]
+      },
+      "r023": {
+        "query": "NEW10满多少能用",
+        "final": [
+          [
+            "coupons_2d68704d_00",
+            0.9965084
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.9816936
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.3294177
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.3199494
+          ],
+          [
+            "live_presale_2eba858e_03",
+            0.1168918
+          ]
+        ],
+        "before": [
+          [
+            "coupons_2d68704d_00",
+            0.0325225
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.0325225
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.031746
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.03125
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.0298574
+          ],
+          [
+            "promo_stacking_a3820716_01",
+            0.0153846
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.0153846
+          ],
+          [
+            "live_presale_2eba858e_03",
+            0.0151515
+          ]
+        ],
+        "after": [
+          [
+            "coupons_2d68704d_00",
+            0.9965084
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.9816936
+          ],
+          [
+            "complaint_sla_f6fe97f8_03",
+            0.3294177
+          ],
+          [
+            "return_custom_d31491b4_03",
+            0.3199494
+          ],
+          [
+            "live_presale_2eba858e_03",
+            0.1168918
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.060468
+          ],
+          [
+            "membership_plus_ab644d62_03",
+            0.0388515
+          ],
+          [
+            "promo_stacking_a3820716_01",
+            0.0370381
+          ]
+        ]
+      },
+      "r034": {
+        "query": "衣服洗了还能退吗尺码差多少算质量问题",
+        "final": [
+          [
+            "size_guide_d5cd5f47_02",
+            0.9845288
+          ],
+          [
+            "exchange_size_216f0802_02",
+            0.9758039
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.9547886
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.846558
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.7337113
+          ]
+        ],
+        "before": [
+          [
+            "exchange_size_216f0802_02",
+            0.031754
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.0315136
+          ],
+          [
+            "return_custom_d31491b4_02",
+            0.0310993
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            0.0307765
+          ],
+          [
+            "size_guide_d5cd5f47_02",
+            0.0163934
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.015873
+          ],
+          [
+            "shipping_cod_9a3c8717_03",
+            0.015873
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.0153846
+          ]
+        ],
+        "after": [
+          [
+            "size_guide_d5cd5f47_02",
+            0.9845288
+          ],
+          [
+            "exchange_size_216f0802_02",
+            0.9758039
+          ],
+          [
+            "return_apparel_bef262ac_02",
+            0.9547886
+          ],
+          [
+            "return_apparel_bef262ac_03",
+            0.846558
+          ],
+          [
+            "return_policy_2f2e66b9_04",
+            0.7337113
+          ],
+          [
+            "shipping_cod_9a3c8717_03",
+            0.6106841
+          ],
+          [
+            "packaging_gift_89a65515_03",
+            0.4853662
+          ],
+          [
+            "return_custom_d31491b4_02",
+            0.3137605
+          ]
+        ]
+      },
+      "xinjiang": {
+        "query": "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？",
+        "final": [
+          [
+            "coupons_2d68704d_01",
+            0.9990405
+          ],
+          [
+            "shipping_6c5f3232_01",
+            0.9987663
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.9405372
+          ],
+          [
+            "faq_1021b2da_02",
+            0.8805482
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.8651554
+          ]
+        ],
+        "before": [
+          [
+            "shipping_6c5f3232_01",
+            0.0327869
+          ],
+          [
+            "coupons_2d68704d_01",
+            0.032002
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.03125
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.0308349
+          ],
+          [
+            "faq_1021b2da_02",
+            0.0305361
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.015873
+          ],
+          [
+            "shipping_remote_104aa5d1_00",
+            0.0153846
+          ],
+          [
+            "shipping_remote_104aa5d1_03",
+            0.0151515
+          ]
+        ],
+        "after": [
+          [
+            "coupons_2d68704d_01",
+            0.9990405
+          ],
+          [
+            "shipping_6c5f3232_01",
+            0.9987663
+          ],
+          [
+            "shipping_cod_9a3c8717_02",
+            0.9405372
+          ],
+          [
+            "faq_1021b2da_02",
+            0.8805482
+          ],
+          [
+            "promo_stacking_a3820716_02",
+            0.8651554
+          ],
+          [
+            "shipping_remote_104aa5d1_00",
+            0.7539152
+          ],
+          [
+            "shipping_address_7242689a_01",
+            0.5852574
+          ],
+          [
+            "shipping_remote_104aa5d1_03",
+            0.0021136
+          ]
+        ]
+      }
+    }
+  }
+}

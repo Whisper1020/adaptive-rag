@@ -1,131 +1,194 @@
-# adaptive-rag
+# Adaptive RAG 电商智能客服系统
 
-一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md)、[Phase 3 自适应工作流](docs/phase3.md)、[Phase 4 电商 Agent](docs/phase4.md) 和 [Phase 5 客服工作台](docs/phase5.md)。
+**Adaptive RAG for E-commerce Customer Service**
 
-## 从浏览器体验
+一个用模拟商城数据复现和评测检索增强生成（RAG）的电商客服项目。系统能检索政策并给出引用，结合订单回答追问，也能在用户确认后执行模拟业务操作。提供 React 工作台、FastAPI 接口和两种 Docker 部署模式。
 
-先按下文安装 Python 环境，准备 Node.js 24 和本地模型。以下 PowerShell 命令在仓库根目录执行，临时凭证只保存在当前终端环境中。用 `$demo` 在自己的终端查看凭证，填入网页的登录框。请勿分享凭证或录入真实订单。
+[快速启动](#快速启动) · [Docker 部署](#docker-部署) · [六组演示](docs/demo.md) · [逐题对照](docs/phase6.4-cases.md) · [技术交接](PROJECT_HANDOFF.md)
 
-```powershell
-conda activate adaptive-rag-dev
-npm.cmd --prefix frontend ci
-npm.cmd --prefix frontend run build
-$demo = [guid]::NewGuid().ToString("N")
-$env:DEMO_TOKENS = (@{ $demo = "u_demo" } | ConvertTo-Json -Compress)
-$env:ENABLE_LLM = "0"
-$env:ENABLE_MCP = "1"
-# 若精排权重未放入 Hugging Face 缓存，请设置 RERANKER_MODEL 指向本地模型目录
-$demo
-python -m uvicorn adaptive_rag.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+## 项目演示
+
+> **用户**　ORD10002 还能七天无理由退货吗？
+
+工作台先查询订单及商品明细，再用“定制商品”检索政策。这个订单中的马克杯不适用七天无理由退货，破损等质量问题仍可申请退货。展开执行详情可以核对三个只读工具的调用顺序。
+
+![离线工作台查询模拟订单 ORD10002，展示定制品退货政策及工具执行详情](docs/assets/order.png)
+
+截图来自本地 V2 离线服务，使用真实检索和模拟业务工具。离线答复使用原文摘录或工具模板。另见[政策引用](docs/assets/policy.png)、[待确认卡片](docs/assets/confirm.png)和[在线模型回答记录](docs/phase6.4-cases.md)。
+
+## 核心功能
+
+| 用户场景 | 系统行为 |
+|---|---|
+| “NEW10 新客券满多少才能用？” | 返回适用条款，可展开原文及片段编号 |
+| “跨境商品支持七天无理由吗？清关一般多久？” | 处理多个条件，按证据缺口决定是否继续检索 |
+| “那如果有裂纹呢？” | 利用会话历史补全商品指代，无法确定时先澄清 |
+| “帮我取消订单 ORD10003” | 生成待确认提案。用户可拒绝，确认时服务端再次验证身份、订单状态和有效期 |
+
+## 系统架构
+
+```mermaid
+flowchart TD
+  KB["政策文档"] --> P["解析、分块、去重"]
+  P --> V["BGE 向量索引"]
+  P --> BM["BM25 词项索引"]
+  U["React 工作台"] --> API["FastAPI · 会话与 SSE"]
+  API --> G{"LangGraph 路由"}
+  G -->|单轮或多轮| H["双路召回 → RRF → 精排"]
+  V --> H
+  BM --> H
+  H --> E["单轮子块 / 多轮父文与证据评价"]
+  E -->|多轮仍有缺口且可补检| H
+  E -->|有可用证据| A["生成、引用核对与答案核验"]
+  E -->|依据不足| X["澄清或拒答"]
+  G -->|业务| T["规划与校验 → 工具执行"]
+  T -->|只读| J["订单、MCP 或政策查询 → 联合回答"]
+  T -->|写提案| C["等待用户确认"]
+  C -->|独立确认接口| DB["事务写入、审计与幂等回执"]
 ```
 
-打开 [客服中心](http://127.0.0.1:8000/) 或 [接口文档](http://127.0.0.1:8000/docs)。先问「定制马克杯支持七天无理由退货吗」，再追问「那如果有裂纹呢」。另开会话查询 ORD10003，发送「帮我取消订单 ORD10003」后可在卡片上拒绝或确认。确认会改变本地模拟数据。
+图中突出政策和业务两条路径。直接答复、缓存、纠错及存储细节见[架构与源码导读](docs/architecture.md)。
 
-默认使用 SQLite、NumPy 和进程内缓存。离线政策回答展示原文摘录，业务回答来自模拟工具。查看 [实际后端](http://127.0.0.1:8000/api/v1/capabilities) 中的模型及降级情况。完整模式、部署说明、实测数据和待验项见 [Phase 5 报告](docs/phase5.md)。
+## 核心技术设计
 
-## 从一个问题开始
+- **多阶段检索**　沿用文档章节切分和父文关系，Dense 与 BM25 各取候选，通过 RRF 融合名次，再由 Cross-Encoder 精排。Parent Context 在字符预算内补入同篇条款。
+- **自适应问答**　LangGraph 按需进入单轮或多轮路径。多轮最多检索三轮，缺证时改写补检。独立子问题可部分回答，明确缺口并核对引用。模型核验发现不受支持的陈述时，最多纠错一次。Self-RAG 在这里指工程化反馈流程，未重新训练论文模型。
+- **独立评测**　按原文证据区间判断必要事实是否可见，追踪召回、融合、精排和上下文的遗漏。最终回答另评正确性、完整性与忠实度。[评测数据和复算入口](eval/README.md)
+- **业务执行**　模型或规则提出计划，代码校验工具与参数。只读工具可直接查询，写操作采用单独确认、事务和幂等回执。候选缓存不存订单、操作结果或完整回答。
 
-> 如果订单实付满 59 元，同时使用包邮券，寄到新疆还收附加费吗？
+## 实验与评测
 
-[配送说明](knowledge/shipping.md)把地区归类和收费规则写在不同章节。默认检索的前五个片段找到了收费规则，仍会漏掉地区归类。加上 `--context parent` 可以比较补充同篇证据后，答案和引用发生了什么变化。详见[实测记录](docs/phase1.md)。
+默认 [V1](knowledge/) 有 **39 篇、127 块**。[V2 RC1](knowledge_expanded/) 需显式选择，含 **152 篇模拟政策、805 个去重块**。评测集包括 65 道历史回归题、100 道开发题和 200 道留出题。
 
-## 安装
+### 检索到的证据够不够
 
-在仓库根目录用 PowerShell 执行。已安装的电脑日常只需激活环境。首次运行会下载 BGE 模型，后续可用本地缓存。
+V2 留出集中有 185 道题需要回答至少一个事实。[固定排名对照](eval/results/rc1/tables.md)的结果如下。
+
+| 指标 | 结果 |
+|---|---:|
+| 混合检索与精排首位文档命中率 | 94.59% |
+| Top-5 子块覆盖全部必要证据 | 90.27%（167/185） |
+| 同一排名展开 Parent Context 后覆盖全部必要证据 | 97.84%（181/185） |
+
+展开父文后，证据覆盖率提高 **7.57 个百分点**，平均上下文由约 616 增至 2,254 字符。该指标仅衡量证据可见性，最终回答需另行评价。
+
+### 三组系统如何回答同一批问题
+
+从合成留出集分层抽取 12 道题，使用同一款 `gpt-6.2-sol` 完成 36 轮问答。9 道完全可答，另 3 道分别考察部分回答、拒答和澄清。Codex 隐藏组名后评分，结果尚未经独立人工复核。
+
+| 指标 | Naive RAG | Advanced RAG | Adaptive RAG |
+|---|---:|---:|---:|
+| 完全可答题正确且完整 | 7/9 | 8/9 | 9/9 |
+| 整体行为符合预期 | 10/12 | 11/12 | 12/12 |
+| 平均响应耗时 | 2.28 s | 2.39 s | 10.71 s |
+| API 请求次数 | 12 | 12 | 57 |
+
+相较固定混合精排，Adaptive 在企业转账题上通过首轮父文展开补齐了付款主体。跨境液体题三组均答对，Adaptive 用了 9 次请求。该小样本可用于分析成本和失败原因，尚不能证明多轮补检普遍有效。[实验方案](docs/phase6.4.md) · [逐题回答与引用](docs/phase6.4-cases.md)
+
+**工程验收**　357 项 Python 测试、12 项前端测试和 13 项离线业务场景通过。业务场景使用规则 Planner，真实模型规划能力需单独评估。两种 Docker 模式均实际启动并验证核心链路。
+
+## 技术栈
+
+| 层次 | 主要组件 |
+|---|---|
+| 检索与推理 | Python 3.12、PyTorch、BGE、jieba、BM25、LangGraph |
+| 服务与工具 | FastAPI、SSE、MCP stdio、SQLAlchemy、Prometheus |
+| 工作台 | React、TypeScript、Vite、Vitest |
+| 存储与部署 | SQLite / PostgreSQL、NumPy / Qdrant、内存 / Redis、Docker Compose |
+
+## 快速启动
+
+以下命令在仓库根目录用 PowerShell 运行。首次安装需要网络，演示关闭云端模型。
 
 ```powershell
 conda env create -f environment.yml
 conda activate adaptive-rag-dev
 python -m pip install -e ".[dev,bge]"
-python -m adaptive_rag --retrieve-only "包邮券能抵偏远附加费吗？"
+python -m adaptive_rag --offline --retriever bm25 --retrieve-only "NEW10 满多少能用？"
 ```
 
-- 基础包 `pip install -e .` 支持 Markdown 解析、BM25、上下文和生成接口。Dense、混合与精排需要 `bge`。开发测试用 `dev`。
-- 默认读取当前目录下 `knowledge/` 的第一层文件。可传 `--knowledge <目录>`，不会递归扫描子目录。内置 39 篇政策均为公开演示数据，见[来源与许可](NOTICE.md)。
-- `--retrieve-only` 不调用 OpenAI。`--offline` 进一步限制为缓存模型并关闭 NLTK 自动下载。首次离线运行前请备齐模型与所需资源。
+这条命令可直接查看 V1 候选，无需权重。网页和混合精排使用 [BGE-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) 与 [bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base)。将完整模型目录分别放在 `models/bge-small-zh-v1.5` 和 `models/bge-reranker-base`。仓库不分发权重。
 
-## 问答与证据
+### 本地工作台
 
-在线模式读取进程环境变量 `OPENAI_API_KEY`，也可通过 `--env-file <路径>` 指定密钥文件。向 OpenAI 官方 Responses 端点发送各阶段提示、问题和所需的预算内证据，自适应模式还可能发送分类、缺口、先前查询、草稿和核验反馈，使用 `gpt-6.2-sol`。每次问答可能产生费用，请勿输入真实订单或敏感数据。
+安装 Node.js 24，在上面的环境里执行。默认使用 SQLite、NumPy 和进程内缓存。首次启动在本机建立模拟数据库。
 
 ```powershell
-python -m adaptive_rag --trace "包邮券能抵偏远附加费吗？"
-python -m adaptive_rag --context parent --trace "如果订单实付满59元，同时使用包邮券，寄到新疆还收附加费吗？"
-python -m adaptive_rag --offline --json "NEW10 满多少能用？"
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+$env:EMBEDDING_MODEL = "./models/bge-small-zh-v1.5"
+$env:RERANKER_MODEL = "./models/bge-reranker-base"
+$env:KNOWLEDGE_DIR = "knowledge_expanded"
+$env:ENABLE_LLM = "0"
+$env:ENABLE_MCP = "1"
+$demo = [guid]::NewGuid().ToString("N")
+$env:DEMO_TOKENS = (@{ $demo = "u_demo" } | ConvertTo-Json -Compress)
+$demo
+python -m uvicorn adaptive_rag.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
-省略问题可连续提问，输入 `/quit` 退出。同一进程复用内存索引，每次提问独立，重启后重新索引。也可使用安装后的 `adaptive-rag` 命令。
+用终端显示的临时凭证登录[本地工作台](http://127.0.0.1:8000/)，在[服务状态](http://127.0.0.1:8000/api/v1/capabilities)核对 V2、805 个向量点及降级信息。切回 V1 时设置 `KNOWLEDGE_DIR=knowledge` 并重启。CLI 另用 `--knowledge knowledge_expanded` 选择 V2。更多参数、在线模式的费用边界和测试命令见[使用指南](docs/usage.md)。
 
-| 参数 | 默认值 | 作用 |
-|---|---|---|
-| `--text-mode` | `section` | `body` 纯正文、`section` 章节与正文、`full` 加上文档标题 |
-| `--top-k` | 5 | 按向量相似度取前 K 个子块 |
-| `--context` | `chunk` | `parent` 可补充同篇政策的其他片段 |
-| `--max-context-chars` | 4000 | 限制序列化后的证据字符数，完整保留可容纳的片段 |
-| `--trace` | 关闭 | 同时显示排名和实际证据 |
-| `--json` | 关闭 | 输出命中、预算内证据、回答和来源，便于程序检查 |
+## Docker 部署
 
-## Phase 2 混合检索
-
-保留纯向量默认配置。`--retriever bm25` 只用关键词，`--retriever hybrid` 组合两路。`--recall-k 8` 控制混合模式下的各路与融合深度，`--rrf-k 60` 控制名次平滑，`--top-k 5` 限制最终条数。`--rerank` 对合并候选使用本地精排。`--rewrite` 在在线问答中额外请求一次模型，默认最多执行原问题和一条改写，`--offline` 与 `--retrieve-only` 都跳过远程改写。
+先准备上述两个模型目录，启动 Docker Engine（Linux 容器）。在新的 PowerShell 窗口初始化演示配置，无需本地安装前后端依赖。
 
 ```powershell
-python -m adaptive_rag --offline --retriever bm25 "NEW10满多少能用"
-python -m adaptive_rag --offline --retriever hybrid --trace "私拆耳机还保修吗"
-python -m adaptive_rag --offline --retriever hybrid --rerank --json "积分怎么抵钱"
+$env:MODEL_DIR = (Resolve-Path ./models).Path
+$env:KNOWLEDGE_DIR = "knowledge_expanded"
+$env:ENABLE_LLM = "0"
+$env:OPENAI_API_KEY = ""
+$env:ENABLE_MCP = "1"
+$env:NUMPY_FALLBACK = "0"
+$env:COMPOSE_DISABLE_ENV_FILE = "1"
+$demo = [guid]::NewGuid().ToString("N")
+$env:DEMO_TOKENS = (@{ $demo = "u_demo" } | ConvertTo-Json -Compress)
+$demo
 ```
 
-最后一条需要已缓存的 `BAAI/bge-reranker-base` 或用 `--reranker-model` 指定本地目录。缺失时保留融合顺序，检查 `trace.failures`。65 题 CPU 实测中，Dense、混合、混合加精排的首位命中分别为 53、56、58。增加真实 LLM 改写后，64 题采用改写、1 题回退，首位命中仍为 58。平均检索耗时由 0.50 秒升至 2.58 秒，改写默认关闭。详见[实验报告与付费边界](docs/phase2.md)、[A～D 摘要](docs/phase2-results.json)及[D/E 逐题对照](docs/phase2-e-results.json)。
-
-## 可选的多格式解析
+同一窗口任选一种模式。轻量模式使用 [8000 端口](http://127.0.0.1:8000/)，先停止占用该端口的本地工作台。
 
 ```powershell
-python -m pip install -e ".[bge,docs]"
-python -m nltk.downloader punkt_tab averaged_perceptron_tagger_eng
-python examples/inspect_documents.py .\samples\policy.pdf .\samples\policy.docx
+$env:APP_PORT = "8000"
+docker compose -p rag-lite -f compose.yaml up --build -d --wait
 ```
 
-最后一行的文件路径请替换为本机样本。DOCX 用原生解析，PDF 和常用图片的高分辨率解析依赖 Poppler、Tesseract 及 `chi_sim`、`eng` 语言包。将命令行工具加入 PATH，运行 `pdftoppm -v` 和 `tesseract --list-langs` 核对。首次版面解析还需要本地 YOLOX 权重或可下载权重的网络。解析失败会报告出错文件。输入应为可信的公开政策，简单掩码无法保证去除所有个人信息。
-
-## Phase 3 自适应问答
-
-加 `--adaptive` 后由 LangGraph 在直接答复、单轮检索、多轮检索、模拟业务工具和拒答间选择。下列命令均离线。第二条需要本地 BGE 和重排权重，权重存放在独立目录时可指定 `--reranker-model`。
+完整模式使用 [8001 端口](http://127.0.0.1:8001/)。首次创建新卷时生成并妥善保存数据库口令。已有卷需提前设置原口令。
 
 ```powershell
-python -m adaptive_rag --adaptive --offline --trace "你好"
-python -m adaptive_rag --adaptive --offline --retrieve-only --json "跨境购能七天无理由吗？清关多久？"
+$env:APP_PORT = "8001"
+if (-not $env:POSTGRES_PASSWORD) { $env:POSTGRES_PASSWORD = [guid]::NewGuid().ToString("N") }
+docker compose -p rag-full -f compose.yaml -f compose.full.yaml up --build -d --wait
 ```
 
-在线生成请配置密钥并移除 `--offline` 与 `--retrieve-only`。一次提问可能触发多次付费请求。MULTI 默认最多查 3 轮，先展开同篇证据再判断缺口。所有自适应知识库答复都要检查引用和事实，最多纠错一次。Phase 4 另为 AGENT 分支接入本地模拟订单与物流。见[设计、逐题实验与复现方式](docs/phase3.md)。
+完整模式中 PostgreSQL 保存会话、订单与回执，Qdrant 保存向量，Redis 用于候选缓存和限流。如何核对实际后端、重启与保留数据见[部署说明](docs/usage.md#docker-部署)。
 
-## Phase 4 本地模拟业务
+## 项目目录
 
-使用独立的 SQLite 演示库。以下示例只访问本机，前两条查询不需要下载向量模型。跨进程确认需沿用同一库、用户与会话。只有明确确认才修改订单或创建售后记录。
-
-```powershell
-python -m adaptive_rag --init-db
-python -m adaptive_rag --adaptive --offline --trace "查询 ORD10001 物流"
-python -m adaptive_rag --adaptive --offline --enable-mcp "仓库几点截单"
-$p = python -m adaptive_rag --adaptive --offline --json "帮我取消 ORD10003" | ConvertFrom-Json
-$p.trace.business.pending_action
-# 核对提案后仅选一条运行
-# python -m adaptive_rag --confirm-action-id $p.trace.business.pending_action.action_id
-# python -m adaptive_rag --reject-action-id $p.trace.business.pending_action.action_id
+```text
+src/adaptive_rag/     解析、检索、工作流、业务工具、服务及评测代码
+frontend/             React 工作台与前端测试
+knowledge/            默认 V1 政策
+knowledge_expanded/   V2 RC1 政策
+eval/                 数据集、标注、版本清单与实验记录
+examples/             检索对照与业务验收脚本
+tests/                Python 回归测试
+docs/                 架构、演示、阶段报告及截图
 ```
 
-默认库位于用户主目录下的 `.adaptive-rag/demo.sqlite3`。初始化只补齐缺失记录。模拟身份参数不提供真实认证，禁止录入真实订单和个人信息。在线模式可能向 OpenAI 发送工具定义、必要的模拟业务结果和政策证据。详见[工具清单、事务、MCP 与验收](docs/phase4.md)。
+## 文档索引
 
-## 测试与源码
+| 阅读目标 | 入口 |
+|---|---|
+| 体验与复现 | [六组演示](docs/demo.md) · [使用指南](docs/usage.md) · [评测说明](eval/README.md) |
+| 理解实现 | [系统架构](docs/architecture.md) · [分块导读](docs/chunking.md) · [技术交接](PROJECT_HANDOFF.md) |
+| 查看开发历程 | [路线图](docs/roadmap.md) · [基础 RAG](docs/phase1.md) · [混合检索](docs/phase2.md) · [自适应工作流](docs/phase3.md) · [业务工具](docs/phase4.md) · [工程化](docs/phase5.md) |
+| 复核实验 | [检索基线](docs/phase6.1.md) · [Dev 真实模型](docs/phase6.1-live.md) · [最终验收](docs/phase6.4.md) · [逐题分析](docs/phase6.4-cases.md) |
 
-```powershell
-python -m pip check
-python -m pytest -q
-python -m ruff check .
-python -m ruff format --check .
-python examples/inspect_chunks.py
-python examples/check_phase1.py
-```
+## 局限与后续方向
 
-pytest 使用本地测试替身。最后一个脚本需要已缓存的 BGE，默认不调用云端。显式增加 `--live` 才会向 OpenAI 发送 3 次演示请求。
+模拟政策和 AI 辅助标注仍待人工复核。演示身份、单 Worker 和内部 Redis 配置限本地使用，未验证生产负载或生产安全性。最终分层 Dockerfile 已复用依赖镜像运行，完全无缓存冷构建尚未验证。可选研究方向包括轻量路由、补检的独立收益和部分回答边界。
 
-参见[数据流与代码入口](docs/architecture.md)、[切分导读](docs/chunking.md)、[开发约定](AGENTS.md)。
+## 许可、参考与致谢
+
+感谢 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 提供技术路线和示例。本项目参考并改写了部分解析与检索逻辑，复用 39 篇政策和历史回归题，独立组织应用、工作流、业务确认和证据评测。详见 [NOTICE](NOTICE.md) 与[上游 MIT 许可](knowledge/LICENSE)。本仓库自建部分尚未单独声明开源许可。

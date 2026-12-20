@@ -12,6 +12,7 @@ from dotenv import dotenv_values
 from sqlalchemy.exc import SQLAlchemyError
 
 from .config import Settings
+from .infra.vector import corpus_info
 from .pipeline import RAGPipeline, Result
 from .providers.embeddings import BGE
 from .providers.openai import OpenAIResponses
@@ -230,6 +231,17 @@ async def _run(args: argparse.Namespace):
         if key or not args.adaptive:
             model = OpenAIResponses(key or "")
     corpus = load_corpus(args.knowledge)
+    print(
+        json.dumps(
+            dict(
+                knowledge=corpus_info(corpus),
+                retriever=settings.retriever,
+                index="lazy" if args.adaptive else "local",
+                rerank=settings.rerank,
+            )
+        ),
+        file=sys.stderr,
+    )
     if args.adaptive:
         from .agents.graph import AdaptiveRAG
 

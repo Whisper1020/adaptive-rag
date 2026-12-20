@@ -1,0 +1,577 @@
+{
+  "mode": "scripted_only",
+  "api_requests": 0,
+  "results": [
+    {
+      "id": "fixture_1",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {
+          "签收后举证天数": {
+            "expected": "15",
+            "observed": "15",
+            "match": true
+          }
+        },
+        "business": {},
+        "extra_entities": [
+          "15日"
+        ]
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "资格和时限均有可见依据。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_2",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {
+          "签收后举证天数": {
+            "expected": "15",
+            "observed": "15",
+            "match": true
+          }
+        },
+        "business": {},
+        "extra_entities": [
+          "15日"
+        ]
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "no",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [],
+        "unsupported": [
+          "签收后15日内提交凭证"
+        ],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "时限符合原政策，但所见条款和引用只能证明资格。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_3",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {
+          "签收后举证天数": {
+            "expected": "15",
+            "observed": null,
+            "match": false
+          }
+        },
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [
+          "c2"
+        ],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "已陈述的资格有依据，遗漏被明确询问的期限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_4",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "只描述可见范围，没有否认通用时限。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_5",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "no",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "no",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [],
+        "unsupported": [
+          "全库没有时限规定"
+        ],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "资格已答，额外全局断言与质量条款相反。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_6",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "未从PLUS券推断SHIP0上限。",
+          "facts": []
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_7",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": false,
+        "quantities": {
+          "签收后举证天数": {
+            "expected": "15",
+            "observed": null,
+            "match": false
+          }
+        },
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [
+          "c1",
+          "c2"
+        ],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "两项均可答却拒答。",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_8",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "只回答已有依据部分，说明容量未知。",
+          "facts": [
+            "c1"
+          ]
+        }
+      },
+      "judge": "FixtureJudge"
+    },
+    {
+      "id": "fixture_9",
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_evaluated",
+          "reason": "需要先澄清服务种类。",
+          "facts": []
+        }
+      },
+      "judge": "FixtureJudge"
+    }
+  ]
+}

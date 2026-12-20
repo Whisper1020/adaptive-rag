@@ -44,3 +44,24 @@ frontend/dist/
 *.tsbuildinfo
 output/playwright/
 .playwright-cli/
+
+# Local diagnostics, temporary tests and model / index artifacts
+.envrc
+*.p12
+*.pfx
+*.db-wal
+*.db-shm
+*.db-journal
+*.log.*
+*.gguf
+*.ckpt
+*.faiss
+*.tmp
+*.swp
+.pytest-tmp/
+pytest-cache-files-*/
+playwright-report/
+test-results/
+frontend/coverage/
+.DS_Store
+Thumbs.db

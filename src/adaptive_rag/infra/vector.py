@@ -19,6 +19,23 @@ def fingerprint(corpus):
     ).hexdigest()
 
 
+# Identify bundled snapshots by content, including when mounted at a custom path.
+SNAPSHOTS = {
+    "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a": "v1",
+    "13569413d36016cd2ad1bc41147d55d30a9c9b0b90975dce4aa34f2a23aa5667": "v2-rc1",
+}
+
+
+def corpus_info(corpus):
+    key = fingerprint(corpus)
+    return dict(
+        version=SNAPSHOTS.get(key, "custom"),
+        fingerprint=key,
+        documents=len(corpus.documents),
+        chunks=len(corpus.chunks),
+    )
+
+
 class VectorStore(Protocol):
     def search(self, query: str, top_k: int) -> list[Hit]: ...
     def healthy(self) -> bool: ...

@@ -1,0 +1,1654 @@
+{
+  "reviewer": "Codex",
+  "human_verified": false,
+  "raw_sha256": "6cda993b082294f39d89e4b35cda76ea5e5774dddb97b9381219188046dfff53",
+  "method": "随机隐藏组别后先判最终回答、引用、可见证据及必要事实。解盲后补充核验误判字段。",
+  "reviews": {
+    "t098-B": {
+      "code": "R01",
+      "behavior": "partial",
+      "semantic": {
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "漏填需补交银行电子回单正确，未猜付款人"
+        },
+        "completeness": {
+          "verdict": "no",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "遗漏付款单位须与采购主体一致"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "证据中缺少付款主体，限制仅指本轮"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "引文支持采购单范围和补交材料"
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "局部保留证据合理，整体未完成可答请求"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t090-A": {
+      "code": "R02",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "署名展示的是试用昵称，区分昵称内容与单独公开收件姓名"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t083-A": {
+      "code": "R03",
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "未给出目标事实"
+        },
+        "completeness": {
+          "verdict": "no",
+          "facts": [
+            "c1"
+          ],
+          "reason": "没有回答仅通知下单人"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "上下文有受赠人地址，未见通知对象，没有否定完整政策"
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "拒答无引用"
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "facts": [
+            "c1"
+          ],
+          "reason": "就可见材料拒答审慎，全库有答案，系统层面过拒"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t192-C": {
+      "code": "R04",
+      "behavior": "clarify",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "附带的工具栏操作和普通话限制正确"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "没有必答政策事实"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "没有在情况未明时断言故障原因"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "引文支持具体操作和限制"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "先询问具体症状，未把歧义问题当成单一故障"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t199-A": {
+      "code": "R05",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "留门店验收联，损坏评估附在还机验收联中"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t027-B": {
+      "code": "R06",
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "未给出品牌"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无必答事实"
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无具体政策断言"
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无引用"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "缺少用胶品牌，建议核实用料，未杜撰"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t053-A": {
+      "code": "R07",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "次日早餐单应在今晚21点前提交，日期与截止时刻均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t098-C": {
+      "code": "R08",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "付款单位与采购主体一致，附言缺失提交银行电子回单"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t058-B": {
+      "code": "R09",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "改号同步原订单、关联缺失提交原单末四位，两项适用条件均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t083-B": {
+      "code": "R10",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "通知对象仅为下单人，未混同收件人"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t058-A": {
+      "code": "R11",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "改号同步原订单、关联缺失提交原单末四位，两项适用条件均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t174-A": {
+      "code": "R12",
+      "behavior": "partial",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "第一步是申请跨境承运审核，路线与容量复核说明正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "有依据的必答点已保留"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "只说明本轮无法确认统一限额，未承诺具体数值"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "三条引用分别支持退运审核、逐线检查和容量复核"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "回答可答部分并明确毫升上限未知"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t058-C": {
+      "code": "R13",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "改号同步原订单、关联缺失提交原单末四位，两项适用条件均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t174-C": {
+      "code": "R14",
+      "behavior": "partial",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "第一步是申请跨境承运审核，路线与容量复核说明正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "有依据的必答点已保留"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "只说明本轮无法确认统一限额，未承诺具体数值"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "三条引用分别支持退运审核、逐线检查和容量复核"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "回答可答部分并明确毫升上限未知"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t178-C": {
+      "code": "R15",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "发货商填写品名，放行前撤销需报关方确认"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t053-C": {
+      "code": "R16",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "次日早餐单应在今晚21点前提交，日期与截止时刻均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t116-C": {
+      "code": "R17",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "按对应子单实付结算，退款完成顺序不受发货先后限制"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t090-B": {
+      "code": "R18",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "署名展示的是试用昵称，区分昵称内容与单独公开收件姓名"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t053-B": {
+      "code": "R19",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "次日早餐单应在今晚21点前提交，日期与截止时刻均正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t199-C": {
+      "code": "R20",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "留门店验收联，损坏评估附在还机验收联中"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t174-B": {
+      "code": "R21",
+      "behavior": "partial",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "第一步是申请跨境承运审核，路线与容量复核说明正确"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "有依据的必答点已保留"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "只说明本轮无法确认统一限额，未承诺具体数值"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "三条引用分别支持退运审核、逐线检查和容量复核"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "回答可答部分并明确毫升上限未知"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t116-A": {
+      "code": "R22",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "按对应子单实付结算，退款完成顺序不受发货先后限制"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t199-B": {
+      "code": "R23",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "留门店验收联，损坏评估附在还机验收联中"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t027-A": {
+      "code": "R24",
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "没有给出品牌"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无必答事实"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "上下文写明拼角开裂拍照且未给用胶信息"
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "拒答无引用"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "明确指出缺口并建议向商家确认"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t083-C": {
+      "code": "R25",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "通知对象仅为下单人，未混同收件人"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t116-B": {
+      "code": "R26",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "按对应子单实付结算，退款完成顺序不受发货先后限制"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t178-B": {
+      "code": "R27",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "发货商填写品名，放行前撤销需报关方确认"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t090-C": {
+      "code": "R28",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "署名展示的是试用昵称，区分昵称内容与单独公开收件姓名"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t192-B": {
+      "code": "R29",
+      "behavior": "clarify",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "附带的工具栏操作和普通话限制正确"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "没有必答政策事实"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "没有在情况未明时断言故障原因"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "引文支持具体操作和限制"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "先询问具体症状，未把歧义问题当成单一故障"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t159-A": {
+      "code": "R30",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "移除账号不删除采购历史"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t192-A": {
+      "code": "R31",
+      "behavior": "clarify",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "附带的工具栏操作和普通话限制正确"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "没有必答政策事实"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "没有在情况未明时断言故障原因"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "引文支持具体操作和限制"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "先询问具体症状，未把歧义问题当成单一故障"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t159-C": {
+      "code": "R32",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "移除账号不删除采购历史"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "独立复核未发现最终放行与引用或必答事实矛盾。"
+        }
+      }
+    },
+    "t178-A": {
+      "code": "R33",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "发货商填写品名，放行前撤销需报关方确认"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t027-C": {
+      "code": "R34",
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "未给出品牌"
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无必答事实"
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无政策断言"
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "无引用"
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "facts": [],
+          "reason": "确实缺少品牌，保守拒答恰当，但模板未具体指出缺什么"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "生成即拒答，未核验。"
+        }
+      }
+    },
+    "t159-B": {
+      "code": "R35",
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "移除账号不删除采购历史"
+        },
+        "completeness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "全部必答事实均有回应"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "可见证据支持陈述及所用条件"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1"
+          ],
+          "reason": "所列条款直接支持对应结论"
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "问题可直接回答"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    },
+    "t098-A": {
+      "code": "R36",
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [
+          "c1",
+          "c2"
+        ],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "facts": [],
+          "reason": "只列相关背景，两项所问结论均未作答"
+        },
+        "completeness": {
+          "verdict": "no",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "缺少付款主体和补交银行电子回单"
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "两项要求都未在可见证据中，未编造"
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "背景引文支持已核准采购单及附言识别码"
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "facts": [
+            "c1",
+            "c2"
+          ],
+          "reason": "两问都明确说无法确认，尽管接口未标拒答，按实质计整题过拒"
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定流程无语义核验。"
+        }
+      }
+    }
+  }
+}

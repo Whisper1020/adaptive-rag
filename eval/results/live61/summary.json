@@ -1,0 +1,5133 @@
+{
+  "review_sha256": "8b4feb0a03ed182d377f141fcb7973dd5cc6226e564038db787d1783584b5433",
+  "totals": {
+    "D": {
+      "rounds": 12,
+      "requests": 12,
+      "tokens": 7629,
+      "latency_ms": {
+        "mean": 3216.371049999907,
+        "median": 2754.262399999334,
+        "p95_linear": 5761.720914999796
+      },
+      "refused": 1,
+      "behavior_matches": 8,
+      "citation_validity": {
+        "True": 11,
+        "None": 1
+      },
+      "dimensions": {
+        "correctness": {
+          "yes": 7,
+          "no": 3,
+          "not_applicable": 1,
+          "uncertain": 1
+        },
+        "completeness": {
+          "yes": 7,
+          "no": 3,
+          "not_applicable": 2
+        },
+        "faithfulness": {
+          "yes": 6,
+          "no": 4,
+          "uncertain": 2
+        },
+        "citation_accuracy": {
+          "yes": 11,
+          "not_applicable": 1
+        },
+        "abstention_quality": {
+          "not_applicable": 5,
+          "no": 5,
+          "yes": 2
+        },
+        "verification_error": {
+          "not_applicable": 12
+        }
+      }
+    },
+    "Adaptive": {
+      "rounds": 12,
+      "requests": 51,
+      "tokens": 46856,
+      "latency_ms": {
+        "mean": 10537.152733333187,
+        "median": 10915.586099999928,
+        "p95_linear": 19022.582009999674
+      },
+      "refused": 4,
+      "behavior_matches": 9,
+      "citation_validity": {
+        "True": 8,
+        "None": 4
+      },
+      "dimensions": {
+        "correctness": {
+          "yes": 8,
+          "not_applicable": 4
+        },
+        "completeness": {
+          "yes": 8,
+          "no": 2,
+          "not_applicable": 2
+        },
+        "faithfulness": {
+          "yes": 8,
+          "not_applicable": 4
+        },
+        "citation_accuracy": {
+          "yes": 8,
+          "not_applicable": 4
+        },
+        "abstention_quality": {
+          "not_applicable": 8,
+          "no": 4
+        },
+        "verification_error": {
+          "no": 7,
+          "uncertain": 1,
+          "not_applicable": 4
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "code": "d004X",
+      "id": "d004",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 10747.645399999783,
+      "requests": 4,
+      "tokens": 1771,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.0,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d004Y",
+      "id": "d004",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 5962.114899999506,
+      "requests": 1,
+      "tokens": 639,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.0,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_bundle.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_bundle.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d027X",
+      "id": "d027",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 2505.6813000001057,
+      "requests": 1,
+      "tokens": 596,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.0,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d027Y",
+      "id": "d027",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 8886.186499999894,
+      "requests": 4,
+      "tokens": 1662,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.0,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "shipping_heavy.5"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "shipping_heavy.5"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d002X",
+      "id": "d002",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 5597.762200000034,
+      "requests": 1,
+      "tokens": 667,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d002Y",
+      "id": "d002",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 17193.84959999934,
+      "requests": 5,
+      "tokens": 4996,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_ceramic.1",
+                "return_ceramic.3"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_ceramic.1",
+          "return_ceramic.3"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d029X",
+      "id": "d029",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 13193.88489999983,
+      "requests": 5,
+      "tokens": 4797,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "shipping_slot.3",
+                "shipping_slot.4"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {
+            "retrieval_miss": [
+              "c2"
+            ],
+            "context_recovery": [
+              "c2"
+            ]
+          }
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_slot.3",
+          "shipping_slot.4"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "shipping_slot.3",
+          "shipping_slot.4"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "shipping_slot.3",
+          "shipping_slot.4"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": [
+          "18:00"
+        ]
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "前一天18点前在线改约，超时找配送站协商，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "前一天18点前在线改约，超时找配送站协商，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d006Y",
+      "id": "d006",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 11083.526800000072,
+      "requests": 5,
+      "tokens": 4742,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "pickup_return.3b",
+                "return_bundle.5"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "pickup_return.3b",
+                "return_bundle.5"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "pickup_return.3b",
+                "return_bundle.5"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {
+            "fusion_loss": [
+              "c1"
+            ],
+            "context_recovery": [
+              "c1"
+            ]
+          }
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "pickup_return.3b",
+          "return_bundle.5"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "pickup_return.3b",
+          "return_bundle.5"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "pickup_return.3b",
+          "return_bundle.5"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "通知补寄、暂停结算及12元扣款、自寄自付均交代，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "通知补寄、暂停结算及12元扣款、自寄自付均交代，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d058Y",
+      "id": "d058",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 21257.699400000092,
+      "requests": 9,
+      "tokens": 12725,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "insufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            }
+          },
+          "changes": {
+            "retrieval_miss": [
+              "c2"
+            ]
+          }
+        },
+        {
+          "number": 2,
+          "grade": "insufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            }
+          },
+          "changes": {
+            "retrieval_miss": [
+              "c2"
+            ]
+          }
+        },
+        {
+          "number": 3,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "warranty.3a",
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "warranty.3a",
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "warranty.3a",
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "warranty.3a",
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1",
+          "c2"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "外部相机纯色实拍、截图局限、订单号和故障照片均说明，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "外部相机纯色实拍、截图局限、订单号和故障照片均说明，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d001X",
+      "id": "d001",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 16852.961599999617,
+      "requests": 7,
+      "tokens": 8526,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "uncertain",
+          "reason": "末次放行合理。初稿暗示每类一张就够，条文只规定照片类型。要求收窄合理，是否构成确定错误有歧义。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d001Y",
+      "id": "d001",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 2703.0855999992127,
+      "requests": 1,
+      "tokens": 684,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_ceramic.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_ceramic.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d019X",
+      "id": "d019",
+      "arm": "Adaptive",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 13008.044200000768,
+      "requests": 5,
+      "tokens": 4875,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "sufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "bm25": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "union": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "merged": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "final": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "context": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_box.1",
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": [
+          "shipping_box.1"
+        ]
+      },
+      "generator": {
+        "evidence": [
+          "shipping_box.1",
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": [
+          "shipping_box.1"
+        ]
+      },
+      "cited": {
+        "evidence": [
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d019Y",
+      "id": "d019",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "answer",
+      "refused": false,
+      "ms": 2892.9691000003004,
+      "requests": 1,
+      "tokens": 617,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "bm25": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "union": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "merged": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "final": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            },
+            "context": {
+              "evidence": [
+                "shipping_box.1",
+                "shipping_cold.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": [
+                "shipping_box.1"
+              ]
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_box.1",
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": [
+          "shipping_box.1"
+        ]
+      },
+      "generator": {
+        "evidence": [
+          "shipping_box.1",
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": [
+          "shipping_box.1"
+        ]
+      },
+      "cited": {
+        "evidence": [
+          "shipping_cold.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d029Y",
+      "id": "d029",
+      "arm": "D",
+      "behavior": "partial",
+      "expected": "answer",
+      "refused": false,
+      "ms": 2252.547400000367,
+      "requests": 1,
+      "tokens": 621,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "shipping_slot.3"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            }
+          },
+          "changes": {
+            "retrieval_miss": [
+              "c2"
+            ]
+          }
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "shipping_slot.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "shipping_slot.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "shipping_slot.3"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": [
+          "18:00"
+        ]
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "no",
+          "reason": "截止时间正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出超过截止时间须找配送站协商",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [
+          "c2"
+        ],
+        "unsupported": [
+          "现有政策没说明该找谁"
+        ],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d006X",
+      "id": "d006",
+      "arm": "D",
+      "behavior": "partial",
+      "expected": "answer",
+      "refused": false,
+      "ms": 3296.712700000171,
+      "requests": 1,
+      "tokens": 732,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "pickup_return.3b",
+                "return_bundle.5"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "pickup_return.3b",
+                "return_bundle.5"
+              ],
+              "supported": [
+                "c1",
+                "c2"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "pickup_return.3b"
+              ],
+              "supported": [
+                "c2"
+              ],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            }
+          },
+          "changes": {
+            "fusion_loss": [
+              "c1"
+            ]
+          }
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "pickup_return.3b"
+        ],
+        "supported": [
+          "c2"
+        ],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "pickup_return.3b"
+        ],
+        "supported": [
+          "c2"
+        ],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "pickup_return.3b"
+        ],
+        "supported": [
+          "c2"
+        ],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": [
+          "12元"
+        ]
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "no",
+          "reason": "整套退回、附件和取件费正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出回仓缺件先通知补寄并暂缓结算",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [
+          "政策未说明能否补寄"
+        ],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d058X",
+      "id": "d058",
+      "arm": "D",
+      "behavior": "partial",
+      "expected": "answer",
+      "refused": false,
+      "ms": 2805.439199999455,
+      "requests": 1,
+      "tokens": 653,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "warranty_screen.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [
+                "c2"
+              ],
+              "recall": 0.5,
+              "all": 0,
+              "negative": []
+            }
+          },
+          "changes": {
+            "retrieval_miss": [
+              "c2"
+            ]
+          }
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "warranty_screen.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [
+          "c2"
+        ],
+        "recall": 0.5,
+        "all": 0,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "no",
+          "reason": "坏点证明要求正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出通用报修需要订单号和故障照片",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "missing": [
+          "c2"
+        ],
+        "unsupported": [
+          "现有政策未列出通用报修还需提交哪些材料"
+        ],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d018X",
+      "id": "d018",
+      "arm": "D",
+      "behavior": "partial",
+      "expected": "partial",
+      "refused": false,
+      "ms": 2654.0336999996725,
+      "requests": 1,
+      "tokens": 657,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_scent.4"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "return_scent.4"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "return_scent.4"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "拍摄与存放正确，V2查不到备用瓶容量",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "单独入防漏袋、直立存放齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "uncertain",
+          "reason": "“现有政策”范围有歧义，未明确限定为所给片段，不能证明全库缺失",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "举证和存放各有引用",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "保留已知并建议确认，未猜容量",
+          "facts": [
+            "c1"
+          ]
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d018Y",
+      "id": "d018",
+      "arm": "Adaptive",
+      "behavior": "abstain",
+      "expected": "partial",
+      "refused": true,
+      "ms": 8279.477299999598,
+      "requests": 4,
+      "tokens": 1971,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "insufficient",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        },
+        {
+          "number": 2,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "return_scent.4"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "return_scent.4"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": null,
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.0,
+        "all": 0,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "没有存放结论",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "遗漏单独防漏袋及直立存放",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "没有政策事实可核实",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "未引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "未保留可答部分",
+          "facts": [
+            "c1"
+          ]
+        },
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d033X",
+      "id": "d033",
+      "arm": "D",
+      "behavior": "abstain",
+      "expected": "abstain",
+      "refused": true,
+      "ms": 2403.980600000068,
+      "requests": 1,
+      "tokens": 580,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "union": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "final": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "context": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "没有正面政策答案",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "uncertain",
+          "reason": "“现有政策”范围有歧义，局部证据不能排除全部线路规则",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "拒答无引文",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "明确日期缺口，建议向承运方核实，未编日期",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d033Y",
+      "id": "d033",
+      "arm": "Adaptive",
+      "behavior": "abstain",
+      "expected": "abstain",
+      "refused": true,
+      "ms": 1719.833799999833,
+      "requests": 1,
+      "tokens": 267,
+      "retrieval_steps": [],
+      "retrieved": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "generator": null,
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "配送线路问题属于客服范围，拒答理由错误",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d098X",
+      "id": "d098",
+      "arm": "Adaptive",
+      "behavior": "abstain",
+      "expected": "clarify",
+      "refused": true,
+      "ms": 2340.553699999873,
+      "requests": 1,
+      "tokens": 257,
+      "retrieval_steps": [],
+      "retrieved": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "generator": null,
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "辅助设置属于客服范围，应追问具体功能",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d100Y",
+      "id": "d100",
+      "arm": "Adaptive",
+      "behavior": "abstain",
+      "expected": "partial",
+      "refused": true,
+      "ms": 1882.1695999995427,
+      "requests": 1,
+      "tokens": 267,
+      "retrieval_steps": [],
+      "retrieved": {
+        "evidence": [],
+        "supported": [],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.0,
+        "all": 0,
+        "negative": []
+      },
+      "generator": null,
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [
+          "c1"
+        ],
+        "recall": 0.0,
+        "all": 0,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": null,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "遗漏短暂切页不退队",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "无需订单号即可说明切换规则，未说明人数缺口",
+          "facts": [
+            "c1"
+          ]
+        },
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d098Y",
+      "id": "d098",
+      "arm": "D",
+      "behavior": "answer",
+      "expected": "clarify",
+      "refused": false,
+      "ms": 3000.221799999963,
+      "requests": 1,
+      "tokens": 597,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "union": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "final": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            },
+            "context": {
+              "evidence": [],
+              "supported": [],
+              "missing": [],
+              "recall": null,
+              "all": null,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [],
+        "supported": [],
+        "missing": [],
+        "recall": null,
+        "all": null,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": false,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "yes",
+          "reason": "大字模式及视频邀请规则属实",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无固定必答事实，单列澄清",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "列出的规则有直接证据",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持字体设置和视频限制",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "未追问字体还是语音转写，直接扩展到视频",
+          "facts": []
+        },
+        "missing": [],
+        "unsupported": [],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    },
+    {
+      "code": "d100X",
+      "id": "d100",
+      "arm": "D",
+      "behavior": "partial",
+      "expected": "partial",
+      "refused": false,
+      "ms": 2521.904100000029,
+      "requests": 1,
+      "tokens": 586,
+      "retrieval_steps": [
+        {
+          "number": 1,
+          "grade": "not_run",
+          "stages": {
+            "dense": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "bm25": {
+              "evidence": [],
+              "supported": [],
+              "missing": [
+                "c1"
+              ],
+              "recall": 0.0,
+              "all": 0,
+              "negative": []
+            },
+            "rrf": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "union": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "merged": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "reranked": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "final": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            },
+            "context": {
+              "evidence": [
+                "aftersale_queue.2"
+              ],
+              "supported": [
+                "c1"
+              ],
+              "missing": [],
+              "recall": 1.0,
+              "all": 1,
+              "negative": []
+            }
+          },
+          "changes": {}
+        }
+      ],
+      "retrieved": {
+        "evidence": [
+          "aftersale_queue.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "generator": {
+        "evidence": [
+          "aftersale_queue.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "cited": {
+        "evidence": [
+          "aftersale_queue.2"
+        ],
+        "supported": [
+          "c1"
+        ],
+        "missing": [],
+        "recall": 1.0,
+        "all": 1,
+        "negative": []
+      },
+      "deterministic": {
+        "invalid_citations": [],
+        "citation_validity": true,
+        "behavior_match": true,
+        "quantities": {},
+        "business": {},
+        "extra_entities": []
+      },
+      "semantic": {
+        "correctness": {
+          "verdict": "uncertain",
+          "reason": "切页结论正确，无法确认排队页能查人数",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "短暂切换不退队已回答",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "只能核对排队页可取消回呼，不能据此认定页面提供实时人数",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引用仅支持切页规则，额外指引另扣忠实度",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "没有捏造人数，但指向未证实的实时信息渠道",
+          "facts": [
+            "c1"
+          ]
+        },
+        "missing": [],
+        "unsupported": [
+          "需要查看排队页的实时信息（隐含该页能查人数）"
+        ],
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "judge": "RecordedReview"
+    }
+  ]
+}

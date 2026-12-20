@@ -1,0 +1,77 @@
+{
+  "reviewer": "Codex",
+  "mode": "paired regression, unblinded, excluded from Test",
+  "human_verified": false,
+  "results": [
+    {
+      "id": "d018",
+      "previous": {
+        "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+        "citation_chunk_ids": [],
+        "refused": true
+      },
+      "actual": {
+        "answer": "先拍下瓶口和液面，再把漏液的香水瓶单独装进防漏袋，直立存放。根据当前获取的信息，暂时无法确认漏液售后提供的备用瓶是几毫升，当前材料未注明备用瓶容量。",
+        "citation_chunk_ids": [
+          "return_scent_92f4a718_00",
+          "return_scent_92f4a718_03"
+        ],
+        "refused": false
+      },
+      "old_strategy": "multi",
+      "strategy": "multi",
+      "requests": 6,
+      "tokens": 4698,
+      "ms": 13061.678099998971,
+      "retained_independent_facts": true,
+      "verdict": "存放方式和举证有引用，明确容量不确定，保留可答项。"
+    },
+    {
+      "id": "d098",
+      "previous": {
+        "answer": "我只能协助处理电商客服范围的问题。",
+        "citation_chunk_ids": [],
+        "refused": true
+      },
+      "actual": {
+        "answer": "请问您想调的是大字模式，还是视频辅助？大字模式可在客服设置中开启；视频辅助须由人工坐席发起邀请。",
+        "citation_chunk_ids": [
+          "aftersale_lang_c6b88624_00",
+          "handoff_video_c8385feb_00"
+        ],
+        "refused": false
+      },
+      "old_strategy": "refuse",
+      "strategy": "single",
+      "requests": 3,
+      "tokens": 1656,
+      "ms": 5681.547899999714,
+      "retained_independent_facts": null,
+      "verdict": "从拒答改为澄清，已列规则有引用，但第二选项是视频辅助，未提语音转写，部分改善。"
+    },
+    {
+      "id": "d100",
+      "previous": {
+        "answer": "请提供要查询或办理的订单号，未执行操作。",
+        "citation_chunk_ids": [],
+        "refused": true
+      },
+      "actual": {
+        "answer": "人工排队时，短暂切换到订单页查看订单不算主动退队。若断线，排队位置保留3分钟，超时重连需重新排队。根据当前获取的信息，暂时无法确认您前面还有多少位，因为缺少本次客服会话的实时排队数据。",
+        "citation_chunk_ids": [
+          "aftersale_queue_fb6ef08b_01",
+          "aftersale_queue_fb6ef08b_02",
+          "aftersale_queue_fb6ef08b_03"
+        ],
+        "refused": false
+      },
+      "old_strategy": "agent",
+      "strategy": "multi",
+      "requests": 10,
+      "tokens": 17747,
+      "ms": 23615.72739999974,
+      "retained_independent_facts": true,
+      "verdict": "引用支持切页和断线规则，未猜人数，不再查询订单。首次核验要求区分自动与主动，纠错后忠实。"
+    }
+  ]
+}

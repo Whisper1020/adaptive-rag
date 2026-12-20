@@ -1,0 +1,74 @@
+{
+  "started": "2026-12-20T16:54:15.304919+08:00",
+  "head": "e23fcbda81d5785cf89cc752f7064fbf14c9569e",
+  "initial_status": "?? PROJECT_HANDOFF.md",
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]",
+  "threads": {
+    "OMP_NUM_THREADS": "3",
+    "torch": 3,
+    "interop": 24
+  },
+  "dependencies": {
+    "torch": "2.9.1",
+    "transformers": "4.56.2",
+    "sentence-transformers": "3.4.1",
+    "numpy": "2.5.5",
+    "rank-bm25": "0.2.2",
+    "jieba": "0.42.1",
+    "pydantic": "2.14.4",
+    "langgraph": "1.0.10",
+    "qdrant-client": "1.20.1"
+  },
+  "v1": "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a",
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "dimension": 512,
+  "markdown": [
+    500,
+    60
+  ],
+  "adaptive_settings": {
+    "top_k": 5,
+    "text_mode": "section",
+    "context": "chunk",
+    "max_context_chars": 4000,
+    "retriever": "hybrid",
+    "recall_k": 8,
+    "rrf_k": 60,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rewrite": false,
+    "max_queries": 2,
+    "rerank": true,
+    "reranker_model": "BAAI/bge-reranker-base",
+    "reranker_device": "cpu",
+    "reranker_batch_size": 8,
+    "reranker_max_length": 512,
+    "offline": true,
+    "multi_context": "parent",
+    "max_retrieval_hops": 3,
+    "max_correction_attempts": 1,
+    "max_plan_steps": 6,
+    "max_tool_calls": 6,
+    "pending_action_ttl": 900,
+    "skills_enabled": true,
+    "mcp_enabled": false
+  },
+  "experiment": {
+    "groups": [
+      "dense",
+      "bm25",
+      "hybrid",
+      "hybrid+rerank"
+    ],
+    "contexts": [
+      "chunk",
+      "parent"
+    ],
+    "api": false,
+    "cache": false,
+    "self_rag": false,
+    "rewrite": false
+  }
+}

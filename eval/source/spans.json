@@ -1,0 +1,12 @@
+{
+  "return_policy.3freight": "审核通过后运费由平台承担",
+  "handoff_hours.2wait": "高峰期排队超过 8 分钟可选择「回呼」",
+  "membership_plus.1count": "每月发放 3 张运费券 PLUS_SHIP",
+  "refund_timeline.3status": "仅退运费或仅退配件时，主单状态保持不变",
+  "refund_timeline.3code": "退款单号以 RF 开头",
+  "shipping.1region": "偏远地区（新疆、西藏、内蒙古部分旗县）5-10 天。",
+  "cross_border.1time": "保税仓发货清关通常 3-7 天",
+  "return_apparel.2size": "质量问题（开线、色差严重、尺码与吊牌不符超过 1.5cm）可换货。",
+  "coupons.2ship": "满 59 免基础运费",
+  "exchange_size.2limit": "服装尺寸与尺码表误差在 ±1.5cm 内视为合格，不构成质量问题。"
+}

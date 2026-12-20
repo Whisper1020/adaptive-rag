@@ -23,6 +23,7 @@ class AgentState(AgentInput, total=False):
     hits: list[Hit]
     context: Context
     rounds: list[dict]
+    partial_grade: dict
     retrieval_status: str
     stop_reason: str
     draft: Answer | None

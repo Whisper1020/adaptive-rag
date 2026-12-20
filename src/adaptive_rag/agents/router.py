@@ -4,7 +4,7 @@ from enum import StrEnum
 
 from ..providers.base import LanguageModel
 from ..tools.permissions import SKU, explicit_writes, mcp_target
-from .intent import Decision, IntentLabel, IntentResult
+from .intent import Decision, IntentLabel, IntentResult, support_question
 
 
 class QueryComplexity(StrEnum):
@@ -76,6 +76,10 @@ def certain(q, intent, mcp_enabled=False):
         return C.OUT_OF_SCOPE
     if not mcp_enabled and mcp_target(q) == "mcp_store_hours" and not LIVE.search(q):
         return C.SINGLE_HOP
+    if support_question(q) and not (
+        SKU.search(q) or mcp_target(q) or explicit_writes(q)
+    ):
+        return fallback(q)
     if (
         SKU.search(q)
         or mcp_target(q)

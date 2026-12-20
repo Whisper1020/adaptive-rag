@@ -1,0 +1,892 @@
+{
+  "model": null,
+  "scenarios": {
+    "order": {
+      "query": "查询 ORD10001 的状态",
+      "expected": [
+        "get_order"
+      ],
+      "actual": [
+        "get_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_tracking",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单 ORD10001 已发货，金额 299.00 元，不可直接取消。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 14.811899999585876,
+      "stage_ms": {
+        "planner": 0.6542000000990811,
+        "executor": 4.6285999997053295,
+        "answer": 0.01900000006571645
+      },
+      "passed": true
+    },
+    "mixed": {
+      "query": "ORD10002 还能七天无理由退货吗",
+      "expected": [
+        "get_order",
+        "get_order_items",
+        "search_knowledge"
+      ],
+      "actual": [
+        "get_order",
+        "get_order_items",
+        "search_knowledge"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "查订单商品、数量及定制属性",
+            "tool_name": "get_order_items",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 3,
+            "goal": "只检索政策原文，query 使用用户原问题",
+            "tool_name": "search_knowledge",
+            "arguments": {
+              "query": "ORD10002 还能七天无理由退货吗"
+            },
+            "needs_retrieval": true
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "return_handling",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 3,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单 ORD10002 已签收，金额 39.00 元，不可直接取消。 ORD10002 商品为定制马克杯 × 1（定制）。  该定制商品不适用七天无理由退货。印字、刻字、定做尺寸等定制商品不适用 7 天无理由。质量问题(破损、错发、与描述严重不符)仍可退货。",
+      "answer_source": "template",
+      "citations": [
+        "return_policy_2f2e66b9_02"
+      ],
+      "refused": false,
+      "calls": [],
+      "ms": 747.2920999998678,
+      "stage_ms": {
+        "planner": 0.0777000004745787,
+        "executor": 744.5919000001595,
+        "answer": 0.03170000036334386
+      },
+      "passed": true
+    },
+    "cancel": {
+      "query": "帮我取消 ORD10003",
+      "expected": [
+        "get_order",
+        "cancel_order"
+      ],
+      "actual": [
+        "get_order",
+        "cancel_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10003"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "取消订单，仅生成待确认提案",
+            "tool_name": "cancel_order",
+            "arguments": {
+              "order_id": "ORD10003"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_cancellation",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "pending",
+          null,
+          "confirmation_required",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟取消订单 ORD10003，等待确认，尚未执行。 确认或拒绝时使用操作编号 <action_id>。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 19.72639999985404,
+      "stage_ms": {
+        "planner": 0.06989999928919133,
+        "executor": 16.63650000045891,
+        "answer": 0.010900000233959872
+      },
+      "passed": true
+    },
+    "items": {
+      "query": "查询 ORD10002 商品明细",
+      "expected": [
+        "get_order",
+        "get_order_items"
+      ],
+      "actual": [
+        "get_order",
+        "get_order_items"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "查订单商品、数量及定制属性",
+            "tool_name": "get_order_items",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_tracking",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单 ORD10002 已签收，金额 39.00 元，不可直接取消。 ORD10002 商品为定制马克杯 × 1（定制）。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 10.859800000616815,
+      "stage_ms": {
+        "planner": 0.06300000040937448,
+        "executor": 8.364199999959965,
+        "answer": 0.027100000806967728
+      },
+      "passed": true
+    },
+    "shipment": {
+      "query": "查 ORD10001 的物流",
+      "expected": [
+        "get_order",
+        "track_shipment"
+      ],
+      "actual": [
+        "get_order",
+        "track_shipment"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "按订单时间查询模拟物流",
+            "tool_name": "track_shipment",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_tracking",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单 ORD10001 已发货，金额 299.00 元，不可直接取消。 模拟运单 DEMO00001 2026-06-01T03:00:00+00:00 已发货",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 10.485300000254938,
+      "stage_ms": {
+        "planner": 0.09469999986322364,
+        "executor": 7.397800000035204,
+        "answer": 0.0351999997292296
+      },
+      "passed": true
+    },
+    "inventory": {
+      "query": "查询 SKU-TEE 库存",
+      "expected": [
+        "check_inventory"
+      ],
+      "actual": [
+        "check_inventory"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查商品实际库存",
+            "tool_name": "check_inventory",
+            "arguments": {
+              "sku": "SKU-TEE"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "product_recommend",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "纯棉 T 恤（SKU-TEE）库存 0",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 5.2532999998220475,
+      "stage_ms": {
+        "planner": 0.32640000063111074,
+        "executor": 2.405999999609776,
+        "answer": 0.01340000017080456
+      },
+      "passed": true
+    },
+    "other": {
+      "query": "查询 ORD10007 的状态",
+      "expected": [
+        "get_order"
+      ],
+      "actual": [
+        "get_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10007"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_tracking",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "failed",
+          "order_unavailable",
+          "denied",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单不可用，请核对当前用户与订单号。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": true,
+      "calls": [],
+      "ms": 12.59089999985008,
+      "stage_ms": {
+        "planner": 0.0442000000475673,
+        "executor": 10.645800000020245,
+        "answer": 0.015699999494245276
+      },
+      "passed": true
+    },
+    "consult": {
+      "query": "ORD10003 可以取消吗？",
+      "expected": [
+        "get_order"
+      ],
+      "actual": [
+        "get_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10003"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_cancellation",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单 ORD10003 已支付未发货，金额 79.00 元，可申请取消。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 9.984999999687716,
+      "stage_ms": {
+        "planner": 0.050999999984924216,
+        "executor": 7.881100000304286,
+        "answer": 0.021799999558425043
+      },
+      "passed": true
+    },
+    "shipped": {
+      "query": "帮我取消 ORD10001",
+      "expected": [
+        "get_order",
+        "cancel_order"
+      ],
+      "actual": [
+        "get_order",
+        "cancel_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "取消订单，仅生成待确认提案",
+            "tool_name": "cancel_order",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_cancellation",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "denied",
+          "state_conflict",
+          "denied",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "订单当前状态不允许该操作，未生成确认请求。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": true,
+      "calls": [],
+      "ms": 18.535500000325555,
+      "stage_ms": {
+        "planner": 0.11059999997087289,
+        "executor": 15.397999999549938,
+        "answer": 0.024699999812582973
+      },
+      "passed": true
+    },
+    "return": {
+      "query": "帮我申请退货 ORD10002",
+      "expected": [
+        "get_order",
+        "get_order_items",
+        "create_return_request"
+      ],
+      "actual": [
+        "get_order",
+        "get_order_items",
+        "create_return_request"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "查订单商品、数量及定制属性",
+            "tool_name": "get_order_items",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 3,
+            "goal": "申请退货，仅生成待确认提案",
+            "tool_name": "create_return_request",
+            "arguments": {
+              "order_id": "ORD10002",
+              "reason": "帮我申请退货 ORD10002"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "return_handling",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 3,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "pending",
+          null,
+          "confirmation_required",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟申请退货 ORD10002，等待确认，尚未执行。 确认或拒绝时使用操作编号 <action_id>。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 22.0365999994101,
+      "stage_ms": {
+        "planner": 0.08749999960855348,
+        "executor": 19.75289999973029,
+        "answer": 0.011399999493733048
+      },
+      "passed": true
+    },
+    "hours": {
+      "query": "客服什么时候上班",
+      "expected": [
+        "mcp_store_hours"
+      ],
+      "actual": [
+        "mcp_store_hours"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查询模拟在线客服营业时间。",
+            "tool_name": "mcp_store_hours",
+            "arguments": {},
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": null,
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "simulated",
+          null,
+          "allowed",
+          "mcp"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟在线客服时间为北京时间 09:00-24:00。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 921.7998000003718,
+      "stage_ms": {
+        "planner": 0.03949999972974183,
+        "executor": 2.1091000007800176,
+        "answer": 0.021099999685247894
+      },
+      "passed": true
+    },
+    "cutoff": {
+      "query": "仓库几点截单",
+      "expected": [
+        "mcp_warehouse_cutoff"
+      ],
+      "actual": [
+        "mcp_warehouse_cutoff"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查询模拟仓库当日发货截单时间。",
+            "tool_name": "mcp_warehouse_cutoff",
+            "arguments": {},
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": null,
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "simulated",
+          null,
+          "allowed",
+          "mcp"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟仓库截单时间为北京时间 16:00，此前支付可能当日发货，不保证当日发出。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 906.9625000001906,
+      "stage_ms": {
+        "planner": 0.09349999982077861,
+        "executor": 2.141900000424357,
+        "answer": 0.023699999474047218
+      },
+      "passed": true
+    },
+    "refund": {
+      "query": "帮我申请退款 ORD10002",
+      "expected": [
+        "get_order",
+        "create_refund_request"
+      ],
+      "actual": [
+        "get_order",
+        "create_refund_request"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查当前用户订单状态与取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "申请退款，仅生成待确认提案",
+            "tool_name": "create_refund_request",
+            "arguments": {
+              "order_id": "ORD10002",
+              "reason": "帮我申请退款 ORD10002"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": ""
+      },
+      "plan_source": "rules",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "return_handling",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "pending",
+          null,
+          "confirmation_required",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟申请退款 ORD10002，等待确认，尚未执行。 确认或拒绝时使用操作编号 <action_id>。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [],
+      "ms": 11.957900000197696,
+      "stage_ms": {
+        "planner": 0.06889999986015027,
+        "executor": 9.974900000088383,
+        "answer": 0.0106999996205559
+      },
+      "passed": true
+    }
+  },
+  "warmup_ms": 8109.692199999699,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "bge-reranker-base",
+  "before": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "delivered",
+      "ORD10003": "paid",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 1,
+    "returns": 0,
+    "writes": 0,
+    "pending": 0
+  },
+  "proposed": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "delivered",
+      "ORD10003": "paid",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 1,
+    "returns": 0,
+    "writes": 0,
+    "pending": 2
+  },
+  "other_confirmation": "action_unavailable",
+  "rejected_return": "rejected",
+  "concurrent_refund": [
+    "executed",
+    "replayed"
+  ],
+  "same_receipt": true,
+  "after": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "refunding",
+      "ORD10003": "cancelled",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 2,
+    "returns": 0,
+    "writes": 2,
+    "pending": 0
+  },
+  "cancel": [
+    "executed",
+    "replayed"
+  ],
+  "usage": {
+    "requests": 0,
+    "success": 0,
+    "failed": 0,
+    "known_tokens": null,
+    "unknown_usage": 0
+  },
+  "queries": 13,
+  "completed": 13,
+  "plan_match": 13,
+  "tools_match": 13,
+  "arguments_match": 13,
+  "tools": 22,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0
+}

@@ -1,3 +1,22 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Preserve the final blank line in the hash-locked upstream fixture.
+eval/datasets/regression/rag_eval.jsonl whitespace=-blank-at-eof
+
+# Preserve the original bytes of frozen experiment artifacts across checkouts.
+eval/manifests/phase5.json -text whitespace=cr-at-eol
+eval/results/final64/business-v1.json -text whitespace=cr-at-eol
+eval/results/regression/summary.json -text whitespace=cr-at-eol
+
+# Match the checkout used to hash these nine sources in the frozen evaluation protocol.
+src/adaptive_rag/generation/__init__.py text eol=crlf
+src/adaptive_rag/ingestion/__init__.py text eol=crlf
+src/adaptive_rag/ingestion/chunking.py text eol=crlf
+src/adaptive_rag/ingestion/cleaning.py text eol=crlf
+src/adaptive_rag/ingestion/parsers/markdown.py text eol=crlf
+src/adaptive_rag/providers/__init__.py text eol=crlf
+src/adaptive_rag/retrieval/chunking.py text eol=crlf
+src/adaptive_rag/schemas/__init__.py text eol=crlf
+src/adaptive_rag/schemas/document.py text eol=crlf

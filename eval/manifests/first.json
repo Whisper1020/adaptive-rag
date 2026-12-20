@@ -1,0 +1,839 @@
+{
+  "documents": 80,
+  "chunks": 373,
+  "fingerprint": "2a2453f6b359e5393bad6196457075a983bef4caf28567f70db9f130b2872bff",
+  "registry": 367,
+  "domains": {
+    "account": 9,
+    "aftersale": 9,
+    "coupon": 7,
+    "cross_border": 5,
+    "return_policy": 15,
+    "faq": 1,
+    "product": 7,
+    "payment": 6,
+    "shipping": 13,
+    "warranty": 8
+  },
+  "splits": {
+    "development": {
+      "n": 100,
+      "types": {
+        "scope": 13,
+        "multi_clause": 35,
+        "cross_document": 23,
+        "single": 22,
+        "boundary": 7
+      },
+      "behavior": {
+        "answerable": 93,
+        "partially_answerable": 4,
+        "unanswerable": 2,
+        "clarification_required": 1
+      },
+      "groups": 41
+    }
+  },
+  "files": {
+    "account_device": {
+      "document": "account_device.md",
+      "document_id": "account_device_9c4e844b",
+      "sha256": "be5cbc1d6abb3ef9bbdecf00610f486ef7a6eee599ae9376055e5a622d5884f8",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "account",
+      "scope": "登录设备管理(模拟细则)",
+      "related": "account_security"
+    },
+    "account_mail": {
+      "document": "account_mail.md",
+      "document_id": "account_mail_7ef0dd5b",
+      "sha256": "ca59d924b7dd9ddb5d096eff779ce2d9861ac3d1b8e8b6252697df56a9a95467",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "account",
+      "scope": "通知邮箱变更(模拟细则)",
+      "related": "account_security"
+    },
+    "account_security": {
+      "document": "account_security.md",
+      "document_id": "account_security_afb16737",
+      "sha256": "3e593f4c4146af13a20b92df37f1dfa30bef8add7c4e7a03bee3d90420804cd8",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "account",
+      "scope": "账号与安全(客服口径)",
+      "related": null
+    },
+    "aftersale_lang": {
+      "document": "aftersale_lang.md",
+      "document_id": "aftersale_lang_c6b88624",
+      "sha256": "ea6e744a07b7a035e413e4f9c046d42612c33ea919215b566c552b9ba984c33e",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "文字辅助服务(模拟细则)",
+      "related": "handoff_hours"
+    },
+    "aftersale_queue": {
+      "document": "aftersale_queue.md",
+      "document_id": "aftersale_queue_fb6ef08b",
+      "sha256": "11f4f0398287393b08bcba5c6a3373bfbc560e334c3ed52368e41c6e86dde658",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "人工排队保留(模拟细则)",
+      "related": "handoff_hours"
+    },
+    "aftersale_record": {
+      "document": "aftersale_record.md",
+      "document_id": "aftersale_record_5d7d1d2c",
+      "sha256": "6cb5a3d47b8c8f8f2a43e978f70bbad44bea0235c337c1463ef752b16fa81fde",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "服务记录导出(模拟细则)",
+      "related": "privacy_cs"
+    },
+    "complaint_media": {
+      "document": "complaint_media.md",
+      "document_id": "complaint_media_e4f04b59",
+      "sha256": "6654edc51d62e036e76855a54ec10d84220fb443d7fda822bf64210580ab2115",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "投诉附件提交(模拟细则)",
+      "related": "complaint_sla"
+    },
+    "complaint_review": {
+      "document": "complaint_review.md",
+      "document_id": "complaint_review_89f256c1",
+      "sha256": "f8aa6bca52878f291e0af437a1ff46031447468aa2121ad03cf919ad672c3a73",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "投诉结案复议(模拟细则)",
+      "related": "complaint_sla"
+    },
+    "complaint_sla": {
+      "document": "complaint_sla.md",
+      "document_id": "complaint_sla_f6fe97f8",
+      "sha256": "33130d17bd65716ecee80a722ac8fafdaf04fd8e2e6221c61a318e0f8162e2c0",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "aftersale",
+      "scope": "投诉处理时效 SLA",
+      "related": null
+    },
+    "coupons": {
+      "document": "coupons.md",
+      "document_id": "coupons_2d68704d",
+      "sha256": "fb4abe05f84a531a2005613df4c2ad5ce0252550c0814e81ca1a5d7fb24ee7fd",
+      "version": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+      "source_type": "upstream",
+      "domain": "coupon",
+      "scope": "优惠券规则",
+      "related": null
+    },
+    "cross_border": {
+      "document": "cross_border.md",
+      "document_id": "cross_border_60f6605a",
+      "sha256": "253458525c1b992237ce81e2f2285d5a008057622dc30204debad47090dd7f45",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "cross_border",
+      "scope": "跨境购须知",
+      "related": null
+    },
+    "cross_border_id": {
+      "document": "cross_border_id.md",
+      "document_id": "cross_border_id_f530f9c6",
+      "sha256": "88415eb64e545959aec3b76d7b95bccebf7a48466e759a472acc1b088cd62b09",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "cross_border",
+      "scope": "保税清关资料补正(模拟细则)",
+      "related": "cross_border"
+    },
+    "cross_border_pack": {
+      "document": "cross_border_pack.md",
+      "document_id": "cross_border_pack_85209c9d",
+      "sha256": "19348bec85788eded9723f76bc162056c91ff56dc4417c0193498ce8fdfdd6b2",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "cross_border",
+      "scope": "保税仓退件(模拟细则)",
+      "related": "cross_border"
+    },
+    "cross_border_tax": {
+      "document": "cross_border_tax.md",
+      "document_id": "cross_border_tax_482a1e27",
+      "sha256": "e8e52800b4e394fa7699ca061207d7c1800f9d595ba5d17efb6370fb0a2e89c9",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "cross_border",
+      "scope": "跨境补税查询(模拟细则)",
+      "related": "cross_border"
+    },
+    "cross_border_track": {
+      "document": "cross_border_track.md",
+      "document_id": "cross_border_track_981abda0",
+      "sha256": "ba821791eaf62f9386c7ff5f6d2d6825f82d1b2c36496a9be722d22bdded4cad",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "cross_border",
+      "scope": "进口包裹轨迹(模拟细则)",
+      "related": "cross_border"
+    },
+    "exchange_size": {
+      "document": "exchange_size.md",
+      "document_id": "exchange_size_216f0802",
+      "sha256": "b0da10d4167a3663d790d75bbd74b63bdddb5304cfd9b313ea3aee905f96f0aa",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "换货与尺码",
+      "related": null
+    },
+    "faq": {
+      "document": "faq.md",
+      "document_id": "faq_1021b2da",
+      "sha256": "7441dd4b1d11840b2f4b3b466d9dfdcada9ef5071c9898cdafbe6478ce7256a7",
+      "version": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+      "source_type": "upstream",
+      "domain": "faq",
+      "scope": "常见问题 FAQ",
+      "related": null
+    },
+    "gift_card": {
+      "document": "gift_card.md",
+      "document_id": "gift_card_25ceb666",
+      "sha256": "01c8dab16dee89defc66c2b0358f3bf08beeaaa6246674aef9e4f0247cbcb1c3",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "coupon",
+      "scope": "礼品卡",
+      "related": null
+    },
+    "handoff_hours": {
+      "document": "handoff_hours.md",
+      "document_id": "handoff_hours_2d7a34e9",
+      "sha256": "49afb8fb7e7e0e0ba3d8032ed62c1ddbaf1d87701bf485c40d757deaae4fc670",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "aftersale",
+      "scope": "转人工规则",
+      "related": null
+    },
+    "handoff_voice": {
+      "document": "handoff_voice.md",
+      "document_id": "handoff_voice_eb35e269",
+      "sha256": "bd699957edbe9525334823367246b4f2cde5abb8d0bc45b645ea40e5367ad2ab",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "aftersale",
+      "scope": "回呼接听(模拟细则)",
+      "related": "handoff_hours"
+    },
+    "install_appliance": {
+      "document": "install_appliance.md",
+      "document_id": "install_appliance_ff51ceed",
+      "sha256": "8a145d25b21a265994c10fad9dfa8cdf25e45920132398063f14561d887db7f6",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "product",
+      "scope": "大家电上门安装",
+      "related": null
+    },
+    "install_visit": {
+      "document": "install_visit.md",
+      "document_id": "install_visit_ebfdeabc",
+      "sha256": "76fb114db36c2ef74f7e71bf5311b607c4d9e029df9f721333a28b4251e7c873",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "product",
+      "scope": "安装人员到访核验(模拟细则)",
+      "related": "install_appliance"
+    },
+    "installment_huabei": {
+      "document": "installment_huabei.md",
+      "document_id": "installment_huabei_55f3f6f1",
+      "sha256": "c4a4d040262c7c0fbfe0326ebca08f5f727edf0153a65c71817e37df3a653514",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "payment",
+      "scope": "花呗分期费率",
+      "related": null
+    },
+    "invoice_red": {
+      "document": "invoice_red.md",
+      "document_id": "invoice_red_f6456296",
+      "sha256": "1cfb900522985ad730392940d9548b9bf5f6fb95445b888524323351609494f9",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "payment",
+      "scope": "退货红冲(模拟细则)",
+      "related": "invoice_vat"
+    },
+    "invoice_vat": {
+      "document": "invoice_vat.md",
+      "document_id": "invoice_vat_d600f1a3",
+      "sha256": "f8bdb51504e09dfeae0d1955e7dd6e09830e3e84978a145e1c53311f90c89bb4",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "payment",
+      "scope": "增值税专用发票",
+      "related": null
+    },
+    "live_presale": {
+      "document": "live_presale.md",
+      "document_id": "live_presale_2eba858e",
+      "sha256": "e42f7f1c3f00e20fc7762dac3204e60ff080cbf69083e29b3b51ff527272153b",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "coupon",
+      "scope": "直播与预售定金",
+      "related": null
+    },
+    "logistics_exception": {
+      "document": "logistics_exception.md",
+      "document_id": "logistics_exception_b97f65d5",
+      "sha256": "b0e9cd12801acd58be85e1df8307349dd573bc283ef49ae34fb043563f2402ff",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "物流异常升级",
+      "related": null
+    },
+    "membership_family": {
+      "document": "membership_family.md",
+      "document_id": "membership_family_e9f2c770",
+      "sha256": "45b740c76391072f9ff56a59e4924f8951eb7b7d1f0785cef6f1123622e267a9",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "account",
+      "scope": "家庭共享清单(模拟细则)",
+      "related": "membership_plus"
+    },
+    "membership_pass": {
+      "document": "membership_pass.md",
+      "document_id": "membership_pass_1b96bed9",
+      "sha256": "b6f2786e89dbfa5ff7e1f10c043e5fc459f8af06795cf5d7517e9492a79ea23b",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "account",
+      "scope": "会员体验资格(模拟细则)",
+      "related": "membership_plus"
+    },
+    "membership_plus": {
+      "document": "membership_plus.md",
+      "document_id": "membership_plus_ab644d62",
+      "sha256": "70abc68714d0f41f29838c68cfd6b64cb11f3bd822c6bea9052254daa3dfc15b",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "account",
+      "scope": "PLUS 会员",
+      "related": null
+    },
+    "missing_wrong_item": {
+      "document": "missing_wrong_item.md",
+      "document_id": "missing_wrong_item_3dcbac87",
+      "sha256": "40348394a7dabab638034d6316290918d9bc70945b123ac1fa456289b0a561c6",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "错发漏发处理",
+      "related": null
+    },
+    "packaging_gift": {
+      "document": "packaging_gift.md",
+      "document_id": "packaging_gift_89a65515",
+      "sha256": "05fd2900444a14470d458a6b06caf172e82ce58c56119569276de6ec8fbc11c3",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "product",
+      "scope": "礼品包装",
+      "related": null
+    },
+    "payment_card": {
+      "document": "payment_card.md",
+      "document_id": "payment_card_835c23df",
+      "sha256": "240f8d14ce2204f9a933544e62df7c7349c2a0e28af29c16622bf7cb544a8a3e",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "payment",
+      "scope": "礼品卡混合付款退款(模拟细则)",
+      "related": "gift_card"
+    },
+    "payment_dupe": {
+      "document": "payment_dupe.md",
+      "document_id": "payment_dupe_6ff35417",
+      "sha256": "6b4db5b54cc3824c32a5d8f112fffcbcd4ab898e9c3d9ecffc02c5ef8899e816",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "payment",
+      "scope": "重复扣款核对(模拟细则)",
+      "related": "payment_methods"
+    },
+    "payment_methods": {
+      "document": "payment_methods.md",
+      "document_id": "payment_methods_82a85cb2",
+      "sha256": "9033b858e1c933fb69af971a0f35638cb38b008177f00c6efa8ed3fbe4d52830",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "payment",
+      "scope": "支付方式说明",
+      "related": null
+    },
+    "pickup_return": {
+      "document": "pickup_return.md",
+      "document_id": "pickup_return_d230b6de",
+      "sha256": "475ab12e43adcfbca3754c857a05e82ce2becf7b078d4dce6e679e1d8b9b48e4",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "上门取件",
+      "related": null
+    },
+    "points_back": {
+      "document": "points_back.md",
+      "document_id": "points_back_5f965443",
+      "sha256": "eadf420330a0cc6ea5b1dd2a6e9c1119341464e64f5bb8b21ee971b7025282d0",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "account",
+      "scope": "抵现积分返还(模拟细则)",
+      "related": "points_expiry"
+    },
+    "points_expiry": {
+      "document": "points_expiry.md",
+      "document_id": "points_expiry_52095870",
+      "sha256": "d43a783e5242096c73a3ccc46c188923493b1f59fb719e2888d9b1e02ace912b",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "account",
+      "scope": "积分有效期",
+      "related": null
+    },
+    "price_protect": {
+      "document": "price_protect.md",
+      "document_id": "price_protect_f0bf249d",
+      "sha256": "10d68b640d6084d030a52cef8b47c82a3bf93607119e7d73a02fd95d1d68d8ce",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "aftersale",
+      "scope": "价保",
+      "related": null
+    },
+    "privacy_cs": {
+      "document": "privacy_cs.md",
+      "document_id": "privacy_cs_0c4fad81",
+      "sha256": "48097995896a7e37db43ff6db84564a95dacf6419135f5db89285a78f1ae1637",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "account",
+      "scope": "隐私与客服话术边界",
+      "related": null
+    },
+    "product_filter": {
+      "document": "product_filter.md",
+      "document_id": "product_filter_9a620560",
+      "sha256": "f162c3068a7129907611c8b7c31443088e33fbc2c61e8a0277e129a4ebcfba5b",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "product",
+      "scope": "净水滤芯适配(模拟细则)",
+      "related": "warranty_battery"
+    },
+    "product_sofa": {
+      "document": "product_sofa.md",
+      "document_id": "product_sofa_1b9b68e1",
+      "sha256": "de5f1ad1b142fa2df6c9351eb96b9bd45fc97ca0507fb5c6ef513c3f52321b7d",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "product",
+      "scope": "布艺沙发验货(模拟细则)",
+      "related": "warranty"
+    },
+    "promo_back": {
+      "document": "promo_back.md",
+      "document_id": "promo_back_5c0e31ea",
+      "sha256": "9d89be20da7a3376b770bae130eee02a171ca7e65f2d00d005c1f2089b95ce95",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "coupon",
+      "scope": "平台商品券退回(模拟细则)",
+      "related": "coupons"
+    },
+    "promo_evening": {
+      "document": "promo_evening.md",
+      "document_id": "promo_evening_2a394653",
+      "sha256": "4017be1c3f47e38ec98910f25c2863830b3f6215497c1deaf0b5152c89140985",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "coupon",
+      "scope": "晚场加购折扣(模拟细则)",
+      "related": "promo_stacking"
+    },
+    "promo_share": {
+      "document": "promo_share.md",
+      "document_id": "promo_share_b9bb2bd8",
+      "sha256": "1ac84e929b970b4f48ca67776e6333aff4ddb7b2109fdfd982a3e5266b676477",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "coupon",
+      "scope": "店铺满减按件分摊(模拟细则)",
+      "related": "promo_stacking"
+    },
+    "promo_stacking": {
+      "document": "promo_stacking.md",
+      "document_id": "promo_stacking_a3820716",
+      "sha256": "0af1f5549189af9153698ec037807a4992358713add102f5d85c056247a09b47",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "coupon",
+      "scope": "促销活动叠券",
+      "related": null
+    },
+    "refund_failed": {
+      "document": "refund_failed.md",
+      "document_id": "refund_failed_05030ed0",
+      "sha256": "43f6e403957319133bc4ddfe963dcbeb23e8a8923d1f2a843701acde15d93e34",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "原路退款退汇(模拟细则)",
+      "related": "refund_timeline"
+    },
+    "refund_timeline": {
+      "document": "refund_timeline.md",
+      "document_id": "refund_timeline_dbf0b0cb",
+      "sha256": "50987388dbf1fbd5e4a0dc2d45b17b8865b01ce89db846538219f81cd4075524",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "退款到账时效",
+      "related": null
+    },
+    "repair_mail": {
+      "document": "repair_mail.md",
+      "document_id": "repair_mail_cc17d3c3",
+      "sha256": "f5df25af1781ddfd291e4fa005b5d2cb781c08f2842fdfaf5290fa1f25cf83dd",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "warranty",
+      "scope": "邮寄检修(模拟细则)",
+      "related": "warranty"
+    },
+    "repair_onsite": {
+      "document": "repair_onsite.md",
+      "document_id": "repair_onsite_ede3d888",
+      "sha256": "8db6488829c21cc46755e0d0183258655684ba0452dd4c1b1c4f8d2dda727dc0",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "warranty",
+      "scope": "上门维修",
+      "related": null
+    },
+    "repair_quote": {
+      "document": "repair_quote.md",
+      "document_id": "repair_quote_743410d3",
+      "sha256": "9c14f264c92115779494c718839e776a7cfeff15ecd474898204ca990e6787de",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "warranty",
+      "scope": "过保维修报价(模拟细则)",
+      "related": "repair_onsite"
+    },
+    "restock_notify": {
+      "document": "restock_notify.md",
+      "document_id": "restock_notify_8fe4d981",
+      "sha256": "8cab0c2c2aa9fa95f634987c3708de8bbd26241840a0c1a12eabff02785d5fdf",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "product",
+      "scope": "到货通知",
+      "related": null
+    },
+    "return_apparel": {
+      "document": "return_apparel.md",
+      "document_id": "return_apparel_bef262ac",
+      "sha256": "cadd4ae69405ff3c0cd15fa3307910e0db3a787670461a90888998af157d4c75",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "服饰退换细则",
+      "related": null
+    },
+    "return_bonus": {
+      "document": "return_bonus.md",
+      "document_id": "return_bonus_f3d48429",
+      "sha256": "fcfacd80329428d3283b8568d39d92be9418913ac07aa900328d1c03a651b098",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "满额实物赠品退回(模拟细则)",
+      "related": "promo_stacking"
+    },
+    "return_bundle": {
+      "document": "return_bundle.md",
+      "document_id": "return_bundle_1b8eec4d",
+      "sha256": "864ef1e95c440b84b2fda87145b76624d730dbfc2d40ded4564ed35b757e6b81",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "固定套装退回(模拟细则)",
+      "related": "return_policy"
+    },
+    "return_ceramic": {
+      "document": "return_ceramic.md",
+      "document_id": "return_ceramic_1e4bea00",
+      "sha256": "6e685892ca2c57f129d2c981d652fdd31f4fe7e6b1406e68715ac487a9a09d87",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "陶瓷到货破损举证(模拟细则)",
+      "related": "return_policy"
+    },
+    "return_custom": {
+      "document": "return_custom.md",
+      "document_id": "return_custom_d31491b4",
+      "sha256": "41e300ea107d2a2426e8509f6d8ec3aed95f6980e73adb381146c4ef627cc539",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "定制商品售后补充",
+      "related": null
+    },
+    "return_electronics": {
+      "document": "return_electronics.md",
+      "document_id": "return_electronics_ecb5e89c",
+      "sha256": "35f056a0896efd7bb3c382872c8a9408d2e0c24d676a072f3a5d6dc9e57b9423",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "数码退货细则",
+      "related": null
+    },
+    "return_food": {
+      "document": "return_food.md",
+      "document_id": "return_food_287bf71d",
+      "sha256": "bdd67ccebcec0f81def4dfb7d64409e20f47c71e09ffbf4f29fb95223de6238d",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "食品与生鲜退货",
+      "related": null
+    },
+    "return_lens": {
+      "document": "return_lens.md",
+      "document_id": "return_lens_fd820019",
+      "sha256": "3a2c4e85c85cab8db89a4213b71b614a20f9a67b1794b636fc5524d48a6f518e",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "镜头配件验收(模拟细则)",
+      "related": "return_electronics"
+    },
+    "return_policy": {
+      "document": "return_policy.md",
+      "document_id": "return_policy_2f2e66b9",
+      "sha256": "109f5a3ea25d8f5bcc5d19547b650a5c0c30246467112faaccebf63dedc2042a",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "return_policy",
+      "scope": "退换货政策",
+      "related": null
+    },
+    "return_sample": {
+      "document": "return_sample.md",
+      "document_id": "return_sample_7c15bad7",
+      "sha256": "f8455f2f594e55ce37e73d344554367fda1b9457dd4bf6d9b00f8da8a13b6cd8",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "常温食品试吃装(模拟细则)",
+      "related": "return_food"
+    },
+    "return_scent": {
+      "document": "return_scent.md",
+      "document_id": "return_scent_92f4a718",
+      "sha256": "f113c09baf8a835c7a8be5709917650bc2c01baecb4678c804ec3831851d511c",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "return_policy",
+      "scope": "香氛液体渗漏(模拟细则)",
+      "related": "pickup_return"
+    },
+    "shipping": {
+      "document": "shipping.md",
+      "document_id": "shipping_6c5f3232",
+      "sha256": "ac5218dd81d47dff8cedec9bf38e85412b75e531de68bcbefd198ac3a995f316",
+      "version": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "配送说明",
+      "related": null
+    },
+    "shipping_address": {
+      "document": "shipping_address.md",
+      "document_id": "shipping_address_7242689a",
+      "sha256": "1aa1053644ce8a1c1a81f9c926e38618ef085628e063fd53d85d1606a005def9",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "修改地址与改派",
+      "related": null
+    },
+    "shipping_box": {
+      "document": "shipping_box.md",
+      "document_id": "shipping_box_ff92d594",
+      "sha256": "3a4a7491889ec029f962489e73b46d69b0e435fed55db1399cc5a9ac3232d667",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "普通快递柜存取(模拟细则)",
+      "related": "shipping"
+    },
+    "shipping_cod": {
+      "document": "shipping_cod.md",
+      "document_id": "shipping_cod_9a3c8717",
+      "sha256": "6616e2a1f3c42de3c7ef4325a49eb136000ede060c5161b1324928163632f2d4",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "货到付款",
+      "related": null
+    },
+    "shipping_cold": {
+      "document": "shipping_cold.md",
+      "document_id": "shipping_cold_266072ef",
+      "sha256": "5511d0b0c1f0bbf89226db7993f69042be0470bfb01e7664c4065b953025a910",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "冷链交接与代收(模拟细则)",
+      "related": "return_food"
+    },
+    "shipping_heavy": {
+      "document": "shipping_heavy.md",
+      "document_id": "shipping_heavy_1cb63e83",
+      "sha256": "7bb64702d26d187b0c64d14c473759b39df46dae80420486ecce30f2847a5888",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "大件送货入户(模拟细则)",
+      "related": "install_appliance"
+    },
+    "shipping_remote": {
+      "document": "shipping_remote.md",
+      "document_id": "shipping_remote_104aa5d1",
+      "sha256": "332d40cc717c225361b4c03ede60d9a681cc35a023407ec7f39752f4267ffefb",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "偏远与岛屿配送补充",
+      "related": null
+    },
+    "shipping_sign": {
+      "document": "shipping_sign.md",
+      "document_id": "shipping_sign_dcd111ac",
+      "sha256": "81d0b71b5fef71df01afd188b6a3d2f5fec7c36b828e8bed5d0dab2b1b53b9d0",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "门卫代签争议(模拟细则)",
+      "related": "logistics_exception"
+    },
+    "shipping_slot": {
+      "document": "shipping_slot.md",
+      "document_id": "shipping_slot_9fe788fc",
+      "sha256": "55c1c69579b1d6012eec968ffa2d008cebd9fbd1d181a2e7485b1863f533f68f",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "大件送货预约(模拟细则)",
+      "related": "shipping"
+    },
+    "shipping_snow": {
+      "document": "shipping_snow.md",
+      "document_id": "shipping_snow_55e971c1",
+      "sha256": "e775d3fa44a8cdf19ab9d4a2e49c386c93524522140fb2088c431c913963306c",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "shipping",
+      "scope": "偏远线路天气停运(模拟细则)",
+      "related": "shipping_remote"
+    },
+    "shipping_split": {
+      "document": "shipping_split.md",
+      "document_id": "shipping_split_5cae1477",
+      "sha256": "6352d7248f2da017561f48bba8f490c81d4642ae6ec49ee108610af7851631b0",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "shipping",
+      "scope": "拆单发货",
+      "related": null
+    },
+    "size_guide": {
+      "document": "size_guide.md",
+      "document_id": "size_guide_d5cd5f47",
+      "sha256": "cc1b73c753e47ec109e425dc736cc178c3f93ec850ea4bad2a64d937dbba574c",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "product",
+      "scope": "尺码与测量",
+      "related": null
+    },
+    "warranty": {
+      "document": "warranty.md",
+      "document_id": "warranty_1f88fd5f",
+      "sha256": "a45499f57b267263bc8286edad4690cd6d8b7895d55fe6f6e3dc194327d2c924",
+      "version": "2a12a62382a8c3ec033fa9a5b19b9b23b8780ab8",
+      "source_type": "upstream",
+      "domain": "warranty",
+      "scope": "保修政策",
+      "related": null
+    },
+    "warranty_battery": {
+      "document": "warranty_battery.md",
+      "document_id": "warranty_battery_a9dec946",
+      "sha256": "c03d074493e456224a0e8c50235ae9aa8e2f5e901d32001270f580a0ccedf22b",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "warranty",
+      "scope": "电池与耗材保修",
+      "related": null
+    },
+    "warranty_dock": {
+      "document": "warranty_dock.md",
+      "document_id": "warranty_dock_e44ebda8",
+      "sha256": "54fb1c1dbf1439816de8611653b28b8b60d1f2d40aeb436277d55f4fa6b4d787",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "warranty",
+      "scope": "扩展坞接口保修(模拟细则)",
+      "related": "warranty"
+    },
+    "warranty_jewelry": {
+      "document": "warranty_jewelry.md",
+      "document_id": "warranty_jewelry_579c96b6",
+      "sha256": "c46950a819a1677efcea811f7b6c63076d83a50f01fd89a582c5fbc0917f0c26",
+      "version": "2024-12-v3",
+      "source_type": "upstream",
+      "domain": "warranty",
+      "scope": "珠宝配饰保修",
+      "related": null
+    },
+    "warranty_screen": {
+      "document": "warranty_screen.md",
+      "document_id": "warranty_screen_c073de73",
+      "sha256": "55212e9fb8167abf5d850f94b7f2fec74e1e386095d592665856aec4cbf75ff7",
+      "version": "sim-6.1",
+      "source_type": "simulation",
+      "domain": "warranty",
+      "scope": "屏幕坏点检测(模拟细则)",
+      "related": "warranty"
+    }
+  }
+}

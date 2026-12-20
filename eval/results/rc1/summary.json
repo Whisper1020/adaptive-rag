@@ -1,0 +1,7351 @@
+{
+  "v1-probes-D": {
+    "overall": {
+      "n": 16,
+      "status": {
+        "ok": 16
+      },
+      "scored": 16,
+      "applicable": 15,
+      "docs": {
+        "top1": 0.8,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.888889,
+        "recall5": 1.0
+      },
+      "stages": {
+        "bm25": {
+          "n": 16,
+          "recall": 0.866667,
+          "all": 0.8,
+          "negative": 9
+        },
+        "dense": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 10
+        },
+        "final": {
+          "n": 16,
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 11
+        },
+        "merged": {
+          "n": 16,
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 11
+        },
+        "reranked": {
+          "n": 16,
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 11
+        },
+        "rrf": {
+          "n": 16,
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 11
+        },
+        "union": {
+          "n": 16,
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 13
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 16,
+          "mean": 0.416338,
+          "p50": 0.37705,
+          "p95": 0.62495
+        },
+        "context": {
+          "n": 16,
+          "mean": 0.04875,
+          "p50": 0.04685,
+          "p95": 0.0573
+        },
+        "dense": {
+          "n": 16,
+          "mean": 6.488744,
+          "p50": 6.31915,
+          "p95": 8.2612
+        },
+        "merge": {
+          "n": 16,
+          "mean": 0.022637,
+          "p50": 0.02145,
+          "p95": 0.030425
+        },
+        "rerank": {
+          "n": 16,
+          "mean": 401.0714,
+          "p50": 398.1074,
+          "p95": 484.939075
+        },
+        "retrieval": {
+          "n": 16,
+          "mean": 408.322712,
+          "p50": 405.8193,
+          "p95": 492.0063
+        },
+        "rrf": {
+          "n": 16,
+          "mean": 0.028044,
+          "p50": 0.0258,
+          "p95": 0.0357
+        },
+        "total": {
+          "n": 16,
+          "mean": 408.398444,
+          "p50": 405.8992,
+          "p95": 492.0715
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.966667,
+          "all": 0.933333,
+          "negative": 11,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 16,
+            "mean": 724.5,
+            "p50": 721.5,
+            "p95": 783.5
+          },
+          "pieces": {
+            "n": 16,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 16,
+            "mean": 0.04875,
+            "p50": 0.04685,
+            "p95": 0.0573
+          },
+          "loss": {
+            "retrieval_miss": 1
+          },
+          "earliest": {
+            "retrieval_miss": 1
+          }
+        },
+        "parent": {
+          "recall": 1.0,
+          "all": 1,
+          "negative": 13,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 16,
+            "mean": 1901.9375,
+            "p50": 1921.0,
+            "p95": 2382.75
+          },
+          "pieces": {
+            "n": 16,
+            "mean": 13.125,
+            "p50": 13.0,
+            "p95": 17.0
+          },
+          "ms": {
+            "n": 16,
+            "mean": 0.10445,
+            "p50": 0.10345,
+            "p95": 0.130025
+          },
+          "loss": {
+            "retrieval_miss": 1,
+            "context_recovery": 1
+          },
+          "earliest": {
+            "retrieval_miss": 1
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 1,
+        "status": {
+          "ok": 1
+        },
+        "scored": 1,
+        "applicable": 0,
+        "docs": {
+          "top1": null,
+          "any5": null,
+          "all5": null,
+          "rr5": null,
+          "recall5": null
+        },
+        "stages": {
+          "bm25": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "dense": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "final": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "merged": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "reranked": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "rrf": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "union": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 1,
+            "mean": 0.2511,
+            "p50": 0.2511,
+            "p95": 0.2511
+          },
+          "context": {
+            "n": 1,
+            "mean": 0.0519,
+            "p50": 0.0519,
+            "p95": 0.0519
+          },
+          "dense": {
+            "n": 1,
+            "mean": 6.3817,
+            "p50": 6.3817,
+            "p95": 6.3817
+          },
+          "merge": {
+            "n": 1,
+            "mean": 0.0202,
+            "p50": 0.0202,
+            "p95": 0.0202
+          },
+          "rerank": {
+            "n": 1,
+            "mean": 384.2476,
+            "p50": 384.2476,
+            "p95": 384.2476
+          },
+          "retrieval": {
+            "n": 1,
+            "mean": 391.1448,
+            "p50": 391.1448,
+            "p95": 391.1448
+          },
+          "rrf": {
+            "n": 1,
+            "mean": 0.0249,
+            "p50": 0.0249,
+            "p95": 0.0249
+          },
+          "total": {
+            "n": 1,
+            "mean": 391.2225,
+            "p50": 391.2225,
+            "p95": 391.2225
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": null,
+            "all": null,
+            "negative": 1,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 1,
+              "mean": 703,
+              "p50": 703.0,
+              "p95": 703.0
+            },
+            "pieces": {
+              "n": 1,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 1,
+              "mean": 0.0519,
+              "p50": 0.0519,
+              "p95": 0.0519
+            },
+            "loss": {},
+            "earliest": {}
+          },
+          "parent": {
+            "recall": null,
+            "all": null,
+            "negative": 1,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 1,
+              "mean": 1855,
+              "p50": 1855.0,
+              "p95": 1855.0
+            },
+            "pieces": {
+              "n": 1,
+              "mean": 13,
+              "p50": 13.0,
+              "p95": 13.0
+            },
+            "ms": {
+              "n": 1,
+              "mean": 0.1029,
+              "p50": 0.1029,
+              "p95": 0.1029
+            },
+            "loss": {},
+            "earliest": {}
+          }
+        }
+      },
+      "probe": {
+        "n": 15,
+        "status": {
+          "ok": 15
+        },
+        "scored": 15,
+        "applicable": 15,
+        "docs": {
+          "top1": 0.8,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.888889,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 15,
+            "recall": 0.866667,
+            "all": 0.8,
+            "negative": 8
+          },
+          "dense": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 9
+          },
+          "final": {
+            "n": 15,
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 10
+          },
+          "merged": {
+            "n": 15,
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 10
+          },
+          "reranked": {
+            "n": 15,
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 10
+          },
+          "rrf": {
+            "n": 15,
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 10
+          },
+          "union": {
+            "n": 15,
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 12
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 15,
+            "mean": 0.427353,
+            "p50": 0.382,
+            "p95": 0.6557
+          },
+          "context": {
+            "n": 15,
+            "mean": 0.04854,
+            "p50": 0.0468,
+            "p95": 0.05758
+          },
+          "dense": {
+            "n": 15,
+            "mean": 6.49588,
+            "p50": 6.2566,
+            "p95": 8.29484
+          },
+          "merge": {
+            "n": 15,
+            "mean": 0.0228,
+            "p50": 0.0216,
+            "p95": 0.03049
+          },
+          "rerank": {
+            "n": 15,
+            "mean": 402.192987,
+            "p50": 407.7782,
+            "p95": 487.34457
+          },
+          "retrieval": {
+            "n": 15,
+            "mean": 409.467907,
+            "p50": 415.4016,
+            "p95": 494.52632
+          },
+          "rrf": {
+            "n": 15,
+            "mean": 0.028253,
+            "p50": 0.0259,
+            "p95": 0.03584
+          },
+          "total": {
+            "n": 15,
+            "mean": 409.543507,
+            "p50": 415.4699,
+            "p95": 494.59168
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.966667,
+            "all": 0.933333,
+            "negative": 10,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 15,
+              "mean": 725.933333,
+              "p50": 727.0,
+              "p95": 783.6
+            },
+            "pieces": {
+              "n": 15,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 15,
+              "mean": 0.04854,
+              "p50": 0.0468,
+              "p95": 0.05758
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 12,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 15,
+              "mean": 1905.066667,
+              "p50": 1949.0,
+              "p95": 2385.5
+            },
+            "pieces": {
+              "n": 15,
+              "mean": 13.133333,
+              "p50": 13.0,
+              "p95": 17.0
+            },
+            "ms": {
+              "n": 15,
+              "mean": 0.104553,
+              "p50": 0.104,
+              "p95": 0.13163
+            },
+            "loss": {
+              "retrieval_miss": 1,
+              "context_recovery": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-development-A": {
+    "overall": {
+      "n": 100,
+      "status": {
+        "ok": 100
+      },
+      "scored": 100,
+      "applicable": 97,
+      "docs": {
+        "top1": 0.917526,
+        "any5": 1,
+        "all5": 0.958763,
+        "rr5": 0.956186,
+        "recall5": 0.979381
+      },
+      "stages": {
+        "dense": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 9
+        },
+        "final": {
+          "n": 100,
+          "recall": 0.919244,
+          "all": 0.85567,
+          "negative": 6
+        },
+        "merged": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 9
+        },
+        "union": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 9
+        }
+      },
+      "ms": {
+        "context": {
+          "n": 100,
+          "mean": 0.056018,
+          "p50": 0.06085,
+          "p95": 0.07207
+        },
+        "dense": {
+          "n": 100,
+          "mean": 9.398078,
+          "p50": 9.73805,
+          "p95": 11.64355
+        },
+        "merge": {
+          "n": 100,
+          "mean": 0.031484,
+          "p50": 0.0337,
+          "p95": 0.040125
+        },
+        "retrieval": {
+          "n": 100,
+          "mean": 9.741121,
+          "p50": 10.06995,
+          "p95": 12.004335
+        },
+        "total": {
+          "n": 100,
+          "mean": 9.810647,
+          "p50": 10.14855,
+          "p95": 12.083035
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.919244,
+          "all": 0.85567,
+          "negative": 6,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 100,
+            "mean": 632.97,
+            "p50": 628.5,
+            "p95": 676.1
+          },
+          "pieces": {
+            "n": 100,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 100,
+            "mean": 0.056018,
+            "p50": 0.06085,
+            "p95": 0.07207
+          },
+          "loss": {
+            "ranking_loss": 3,
+            "retrieval_miss": 11
+          },
+          "earliest": {
+            "ranking_loss": 3,
+            "retrieval_miss": 11
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 7,
+        "status": {
+          "ok": 7
+        },
+        "scored": 7,
+        "applicable": 4,
+        "docs": {
+          "top1": 0.75,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.875,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "final": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "merged": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "union": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 7,
+            "mean": 0.051157,
+            "p50": 0.0557,
+            "p95": 0.06351
+          },
+          "dense": {
+            "n": 7,
+            "mean": 9.576929,
+            "p50": 9.695,
+            "p95": 10.4612
+          },
+          "merge": {
+            "n": 7,
+            "mean": 0.028643,
+            "p50": 0.0333,
+            "p95": 0.03623
+          },
+          "retrieval": {
+            "n": 7,
+            "mean": 9.898986,
+            "p50": 10.0227,
+            "p95": 10.79108
+          },
+          "total": {
+            "n": 7,
+            "mean": 9.962943,
+            "p50": 10.101,
+            "p95": 10.85057
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 7,
+              "mean": 618.714286,
+              "p50": 615.0,
+              "p95": 644.2
+            },
+            "pieces": {
+              "n": 7,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 7,
+              "mean": 0.051157,
+              "p50": 0.0557,
+              "p95": 0.06351
+            },
+            "loss": {},
+            "earliest": {}
+          }
+        }
+      },
+      "cross_document": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 23,
+        "docs": {
+          "top1": 0.869565,
+          "any5": 1,
+          "all5": 0.826087,
+          "rr5": 0.923913,
+          "recall5": 0.913043
+        },
+        "stages": {
+          "dense": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.876812,
+            "all": 0.73913,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 23,
+            "mean": 0.055487,
+            "p50": 0.061,
+            "p95": 0.07122
+          },
+          "dense": {
+            "n": 23,
+            "mean": 9.793135,
+            "p50": 10.1952,
+            "p95": 12.22177
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.030861,
+            "p50": 0.0341,
+            "p95": 0.03823
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 10.136496,
+            "p50": 10.7001,
+            "p95": 12.62359
+          },
+          "total": {
+            "n": 23,
+            "mean": 10.20543,
+            "p50": 10.7837,
+            "p95": 12.67451
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.876812,
+            "all": 0.73913,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 656.304348,
+              "p50": 659.0,
+              "p95": 687.9
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.055487,
+              "p50": 0.061,
+              "p95": 0.07122
+            },
+            "loss": {
+              "ranking_loss": 2,
+              "retrieval_miss": 4
+            },
+            "earliest": {
+              "ranking_loss": 2,
+              "retrieval_miss": 4
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 35,
+        "status": {
+          "ok": 35
+        },
+        "scored": 35,
+        "applicable": 35,
+        "docs": {
+          "top1": 0.942857,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.971429,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "final": {
+            "n": 35,
+            "recall": 0.914286,
+            "all": 0.828571,
+            "negative": 0
+          },
+          "merged": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "union": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 35,
+            "mean": 0.057523,
+            "p50": 0.0616,
+            "p95": 0.07127
+          },
+          "dense": {
+            "n": 35,
+            "mean": 9.616657,
+            "p50": 9.926,
+            "p95": 11.21239
+          },
+          "merge": {
+            "n": 35,
+            "mean": 0.032897,
+            "p50": 0.0341,
+            "p95": 0.04653
+          },
+          "retrieval": {
+            "n": 35,
+            "mean": 9.971029,
+            "p50": 10.2817,
+            "p95": 11.6213
+          },
+          "total": {
+            "n": 35,
+            "mean": 10.04232,
+            "p50": 10.3641,
+            "p95": 11.69857
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.914286,
+            "all": 0.828571,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 35,
+              "mean": 626.171429,
+              "p50": 626.0,
+              "p95": 655.0
+            },
+            "pieces": {
+              "n": 35,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 35,
+              "mean": 0.057523,
+              "p50": 0.0616,
+              "p95": 0.07127
+            },
+            "loss": {
+              "retrieval_miss": 5,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 5,
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 13,
+        "status": {
+          "ok": 13
+        },
+        "scored": 13,
+        "applicable": 13,
+        "docs": {
+          "top1": 0.923077,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.961538,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 9
+          },
+          "final": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          },
+          "merged": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 9
+          },
+          "union": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 9
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 13,
+            "mean": 0.049323,
+            "p50": 0.0462,
+            "p95": 0.06784
+          },
+          "dense": {
+            "n": 13,
+            "mean": 9.071923,
+            "p50": 9.2382,
+            "p95": 11.5568
+          },
+          "merge": {
+            "n": 13,
+            "mean": 0.028185,
+            "p50": 0.0319,
+            "p95": 0.03674
+          },
+          "retrieval": {
+            "n": 13,
+            "mean": 9.405408,
+            "p50": 9.5776,
+            "p95": 11.96734
+          },
+          "total": {
+            "n": 13,
+            "mean": 9.466938,
+            "p50": 9.6361,
+            "p95": 12.03638
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 13,
+              "mean": 632.769231,
+              "p50": 630.0,
+              "p95": 660.2
+            },
+            "pieces": {
+              "n": 13,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 13,
+              "mean": 0.049323,
+              "p50": 0.0462,
+              "p95": 0.06784
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 22,
+        "status": {
+          "ok": 22
+        },
+        "scored": 22,
+        "applicable": 22,
+        "docs": {
+          "top1": 0.954545,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.977273,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "final": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "merged": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "union": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 22,
+            "mean": 0.059682,
+            "p50": 0.0603,
+            "p95": 0.07333
+          },
+          "dense": {
+            "n": 22,
+            "mean": 8.773145,
+            "p50": 9.04255,
+            "p95": 10.34176
+          },
+          "merge": {
+            "n": 22,
+            "mean": 0.032741,
+            "p50": 0.03345,
+            "p95": 0.039295
+          },
+          "retrieval": {
+            "n": 22,
+            "mean": 9.110159,
+            "p50": 9.3713,
+            "p95": 10.722755
+          },
+          "total": {
+            "n": 22,
+            "mean": 9.183991,
+            "p50": 9.4423,
+            "p95": 10.798605
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 22,
+              "mean": 624.045455,
+              "p50": 621.5,
+              "p95": 645.9
+            },
+            "pieces": {
+              "n": 22,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 22,
+              "mean": 0.059682,
+              "p50": 0.0603,
+              "p95": 0.07333
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-test-A": {
+    "overall": {
+      "n": 200,
+      "status": {
+        "ok": 200
+      },
+      "scored": 200,
+      "applicable": 185,
+      "docs": {
+        "top1": 0.92973,
+        "any5": 0.989189,
+        "all5": 0.962162,
+        "rr5": 0.953784,
+        "recall5": 0.975676
+      },
+      "stages": {
+        "dense": {
+          "n": 200,
+          "recall": 0.954054,
+          "all": 0.940541,
+          "negative": 18
+        },
+        "final": {
+          "n": 200,
+          "recall": 0.924324,
+          "all": 0.897297,
+          "negative": 16
+        },
+        "merged": {
+          "n": 200,
+          "recall": 0.954054,
+          "all": 0.940541,
+          "negative": 18
+        },
+        "union": {
+          "n": 200,
+          "recall": 0.954054,
+          "all": 0.940541,
+          "negative": 18
+        }
+      },
+      "ms": {
+        "context": {
+          "n": 200,
+          "mean": 0.066933,
+          "p50": 0.0658,
+          "p95": 0.08633
+        },
+        "dense": {
+          "n": 200,
+          "mean": 10.261835,
+          "p50": 10.27655,
+          "p95": 12.516145
+        },
+        "merge": {
+          "n": 200,
+          "mean": 0.03726,
+          "p50": 0.03655,
+          "p95": 0.04821
+        },
+        "retrieval": {
+          "n": 200,
+          "mean": 10.654055,
+          "p50": 10.6488,
+          "p95": 13.018975
+        },
+        "total": {
+          "n": 200,
+          "mean": 10.736665,
+          "p50": 10.73305,
+          "p95": 13.09846
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.924324,
+          "all": 0.897297,
+          "negative": 16,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 200,
+            "mean": 617.685,
+            "p50": 614.0,
+            "p95": 654.05
+          },
+          "pieces": {
+            "n": 200,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 200,
+            "mean": 0.066933,
+            "p50": 0.0658,
+            "p95": 0.08633
+          },
+          "loss": {
+            "ranking_loss": 9,
+            "retrieval_miss": 11
+          },
+          "earliest": {
+            "ranking_loss": 8,
+            "retrieval_miss": 11
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 8,
+        "docs": {
+          "top1": 0.875,
+          "any5": 0.875,
+          "all5": 0.875,
+          "rr5": 0.875,
+          "recall5": 0.875
+        },
+        "stages": {
+          "dense": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 23,
+            "mean": 0.0659,
+            "p50": 0.0616,
+            "p95": 0.08374
+          },
+          "dense": {
+            "n": 23,
+            "mean": 10.10553,
+            "p50": 10.3802,
+            "p95": 12.0379
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.035839,
+            "p50": 0.0351,
+            "p95": 0.04519
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 10.481343,
+            "p50": 10.6975,
+            "p95": 12.48798
+          },
+          "total": {
+            "n": 23,
+            "mean": 10.562813,
+            "p50": 10.7724,
+            "p95": 12.58868
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 620.521739,
+              "p50": 616.0,
+              "p95": 659.2
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.0659,
+              "p50": 0.0616,
+              "p95": 0.08374
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      },
+      "cross_document": {
+        "n": 36,
+        "status": {
+          "ok": 36
+        },
+        "scored": 36,
+        "applicable": 36,
+        "docs": {
+          "top1": 1,
+          "any5": 1,
+          "all5": 0.861111,
+          "rr5": 1.0,
+          "recall5": 0.930556
+        },
+        "stages": {
+          "dense": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.861111,
+            "negative": 0
+          },
+          "final": {
+            "n": 36,
+            "recall": 0.902778,
+            "all": 0.833333,
+            "negative": 0
+          },
+          "merged": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.861111,
+            "negative": 0
+          },
+          "union": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.861111,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 36,
+            "mean": 0.067239,
+            "p50": 0.0659,
+            "p95": 0.083675
+          },
+          "dense": {
+            "n": 36,
+            "mean": 10.969964,
+            "p50": 10.9893,
+            "p95": 13.215575
+          },
+          "merge": {
+            "n": 36,
+            "mean": 0.036775,
+            "p50": 0.03575,
+            "p95": 0.043825
+          },
+          "retrieval": {
+            "n": 36,
+            "mean": 11.3688,
+            "p50": 11.36055,
+            "p95": 13.649075
+          },
+          "total": {
+            "n": 36,
+            "mean": 11.451294,
+            "p50": 11.45375,
+            "p95": 13.736575
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.902778,
+            "all": 0.833333,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 36,
+              "mean": 614.583333,
+              "p50": 611.5,
+              "p95": 647.5
+            },
+            "pieces": {
+              "n": 36,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 36,
+              "mean": 0.067239,
+              "p50": 0.0659,
+              "p95": 0.083675
+            },
+            "loss": {
+              "ranking_loss": 2,
+              "retrieval_miss": 5
+            },
+            "earliest": {
+              "ranking_loss": 1,
+              "retrieval_miss": 5
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 39,
+        "status": {
+          "ok": 39
+        },
+        "scored": 39,
+        "applicable": 39,
+        "docs": {
+          "top1": 0.974359,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.987179,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 39,
+            "recall": 0.974359,
+            "all": 0.974359,
+            "negative": 0
+          },
+          "final": {
+            "n": 39,
+            "recall": 0.910256,
+            "all": 0.846154,
+            "negative": 0
+          },
+          "merged": {
+            "n": 39,
+            "recall": 0.974359,
+            "all": 0.974359,
+            "negative": 0
+          },
+          "union": {
+            "n": 39,
+            "recall": 0.974359,
+            "all": 0.974359,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 39,
+            "mean": 0.066105,
+            "p50": 0.064,
+            "p95": 0.08648
+          },
+          "dense": {
+            "n": 39,
+            "mean": 10.404179,
+            "p50": 10.2808,
+            "p95": 12.37403
+          },
+          "merge": {
+            "n": 39,
+            "mean": 0.038444,
+            "p50": 0.0369,
+            "p95": 0.05094
+          },
+          "retrieval": {
+            "n": 39,
+            "mean": 10.812379,
+            "p50": 10.6892,
+            "p95": 12.80632
+          },
+          "total": {
+            "n": 39,
+            "mean": 10.894564,
+            "p50": 10.7657,
+            "p95": 12.89706
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.910256,
+            "all": 0.846154,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 39,
+              "mean": 613.512821,
+              "p50": 612.0,
+              "p95": 640.5
+            },
+            "pieces": {
+              "n": 39,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 39,
+              "mean": 0.066105,
+              "p50": 0.064,
+              "p95": 0.08648
+            },
+            "loss": {
+              "ranking_loss": 5,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "ranking_loss": 5,
+              "retrieval_miss": 1
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 38,
+        "status": {
+          "ok": 38
+        },
+        "scored": 38,
+        "applicable": 38,
+        "docs": {
+          "top1": 0.842105,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.897807,
+          "recall5": 1.0
+        },
+        "stages": {
+          "dense": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "final": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 16
+          },
+          "merged": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "union": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 38,
+            "mean": 0.068142,
+            "p50": 0.068,
+            "p95": 0.086245
+          },
+          "dense": {
+            "n": 38,
+            "mean": 10.556476,
+            "p50": 10.3163,
+            "p95": 12.470085
+          },
+          "merge": {
+            "n": 38,
+            "mean": 0.037632,
+            "p50": 0.03795,
+            "p95": 0.04669
+          },
+          "retrieval": {
+            "n": 38,
+            "mean": 10.937289,
+            "p50": 10.7098,
+            "p95": 12.86923
+          },
+          "total": {
+            "n": 38,
+            "mean": 11.0214,
+            "p50": 10.7971,
+            "p95": 12.96159
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 16,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 38,
+              "mean": 618.289474,
+              "p50": 615.0,
+              "p95": 656.55
+            },
+            "pieces": {
+              "n": 38,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 38,
+              "mean": 0.068142,
+              "p50": 0.068,
+              "p95": 0.086245
+            },
+            "loss": {
+              "retrieval_miss": 3
+            },
+            "earliest": {
+              "retrieval_miss": 3
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 64,
+        "status": {
+          "ok": 64
+        },
+        "scored": 64,
+        "applicable": 64,
+        "docs": {
+          "top1": 0.921875,
+          "any5": 0.984375,
+          "all5": 0.984375,
+          "rr5": 0.950521,
+          "recall5": 0.984375
+        },
+        "stages": {
+          "dense": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          },
+          "final": {
+            "n": 64,
+            "recall": 0.953125,
+            "all": 0.953125,
+            "negative": 0
+          },
+          "merged": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          },
+          "union": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "context": {
+            "n": 64,
+            "mean": 0.066917,
+            "p50": 0.0671,
+            "p95": 0.08645
+          },
+          "dense": {
+            "n": 64,
+            "mean": 9.658,
+            "p50": 9.65525,
+            "p95": 11.42264
+          },
+          "merge": {
+            "n": 64,
+            "mean": 0.037102,
+            "p50": 0.0368,
+            "p95": 0.0482
+          },
+          "retrieval": {
+            "n": 64,
+            "mean": 10.049431,
+            "p50": 10.0388,
+            "p95": 11.881005
+          },
+          "total": {
+            "n": 64,
+            "mean": 10.131883,
+            "p50": 10.10525,
+            "p95": 11.975735
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.953125,
+            "all": 0.953125,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 64,
+              "mean": 620.59375,
+              "p50": 614.5,
+              "p95": 661.25
+            },
+            "pieces": {
+              "n": 64,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 64,
+              "mean": 0.066917,
+              "p50": 0.0671,
+              "p95": 0.08645
+            },
+            "loss": {
+              "ranking_loss": 2,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "ranking_loss": 2,
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-development-B": {
+    "overall": {
+      "n": 100,
+      "status": {
+        "ok": 100
+      },
+      "scored": 100,
+      "applicable": 97,
+      "docs": {
+        "top1": 0.814433,
+        "any5": 0.948454,
+        "all5": 0.865979,
+        "rr5": 0.86701,
+        "recall5": 0.907216
+      },
+      "stages": {
+        "bm25": {
+          "n": 100,
+          "recall": 0.769759,
+          "all": 0.649485,
+          "negative": 6
+        },
+        "final": {
+          "n": 100,
+          "recall": 0.719931,
+          "all": 0.597938,
+          "negative": 5
+        },
+        "merged": {
+          "n": 100,
+          "recall": 0.769759,
+          "all": 0.649485,
+          "negative": 6
+        },
+        "union": {
+          "n": 100,
+          "recall": 0.769759,
+          "all": 0.649485,
+          "negative": 6
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 100,
+          "mean": 1.406965,
+          "p50": 1.3386,
+          "p95": 2.22261
+        },
+        "context": {
+          "n": 100,
+          "mean": 0.041753,
+          "p50": 0.04555,
+          "p95": 0.057875
+        },
+        "merge": {
+          "n": 100,
+          "mean": 0.026489,
+          "p50": 0.02985,
+          "p95": 0.0363
+        },
+        "retrieval": {
+          "n": 100,
+          "mean": 1.611329,
+          "p50": 1.54725,
+          "p95": 2.507525
+        },
+        "total": {
+          "n": 100,
+          "mean": 1.663198,
+          "p50": 1.6024,
+          "p95": 2.57135
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.719931,
+          "all": 0.597938,
+          "negative": 5,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 100,
+            "mean": 624.12,
+            "p50": 626.0,
+            "p95": 678.65
+          },
+          "pieces": {
+            "n": 100,
+            "mean": 4.94,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 100,
+            "mean": 0.041753,
+            "p50": 0.04555,
+            "p95": 0.057875
+          },
+          "loss": {
+            "retrieval_miss": 34,
+            "ranking_loss": 9
+          },
+          "earliest": {
+            "retrieval_miss": 34,
+            "ranking_loss": 5
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 7,
+        "status": {
+          "ok": 7
+        },
+        "scored": 7,
+        "applicable": 4,
+        "docs": {
+          "top1": 0.75,
+          "any5": 0.75,
+          "all5": 0.75,
+          "rr5": 0.75,
+          "recall5": 0.75
+        },
+        "stages": {
+          "bm25": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          },
+          "final": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          },
+          "merged": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          },
+          "union": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 7,
+            "mean": 1.362343,
+            "p50": 1.4933,
+            "p95": 1.86785
+          },
+          "context": {
+            "n": 7,
+            "mean": 0.040586,
+            "p50": 0.0405,
+            "p95": 0.0527
+          },
+          "merge": {
+            "n": 7,
+            "mean": 0.024171,
+            "p50": 0.022,
+            "p95": 0.03178
+          },
+          "retrieval": {
+            "n": 7,
+            "mean": 1.556029,
+            "p50": 1.6871,
+            "p95": 2.09869
+          },
+          "total": {
+            "n": 7,
+            "mean": 1.606257,
+            "p50": 1.737,
+            "p95": 2.15784
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 7,
+              "mean": 633.857143,
+              "p50": 637.0,
+              "p95": 680.2
+            },
+            "pieces": {
+              "n": 7,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 7,
+              "mean": 0.040586,
+              "p50": 0.0405,
+              "p95": 0.0527
+            },
+            "loss": {
+              "retrieval_miss": 2
+            },
+            "earliest": {
+              "retrieval_miss": 2
+            }
+          }
+        }
+      },
+      "cross_document": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 23,
+        "docs": {
+          "top1": 0.782609,
+          "any5": 0.956522,
+          "all5": 0.608696,
+          "rr5": 0.869565,
+          "recall5": 0.782609
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 0.702899,
+            "all": 0.478261,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.644928,
+            "all": 0.434783,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.702899,
+            "all": 0.478261,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 0.702899,
+            "all": 0.478261,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 1.649926,
+            "p50": 1.6563,
+            "p95": 2.29338
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.042926,
+            "p50": 0.0485,
+            "p95": 0.0578
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.026691,
+            "p50": 0.0305,
+            "p95": 0.03555
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 1.851352,
+            "p50": 1.871,
+            "p95": 2.50965
+          },
+          "total": {
+            "n": 23,
+            "mean": 1.904326,
+            "p50": 1.9413,
+            "p95": 2.579
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.644928,
+            "all": 0.434783,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 653.652174,
+              "p50": 643.0,
+              "p95": 703.0
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.042926,
+              "p50": 0.0485,
+              "p95": 0.0578
+            },
+            "loss": {
+              "retrieval_miss": 12,
+              "ranking_loss": 3
+            },
+            "earliest": {
+              "retrieval_miss": 12,
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 35,
+        "status": {
+          "ok": 35
+        },
+        "scored": 35,
+        "applicable": 35,
+        "docs": {
+          "top1": 0.885714,
+          "any5": 0.971429,
+          "all5": 0.971429,
+          "rr5": 0.912857,
+          "recall5": 0.971429
+        },
+        "stages": {
+          "bm25": {
+            "n": 35,
+            "recall": 0.728571,
+            "all": 0.542857,
+            "negative": 0
+          },
+          "final": {
+            "n": 35,
+            "recall": 0.657143,
+            "all": 0.457143,
+            "negative": 0
+          },
+          "merged": {
+            "n": 35,
+            "recall": 0.728571,
+            "all": 0.542857,
+            "negative": 0
+          },
+          "union": {
+            "n": 35,
+            "recall": 0.728571,
+            "all": 0.542857,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 35,
+            "mean": 1.311123,
+            "p50": 1.237,
+            "p95": 2.11019
+          },
+          "context": {
+            "n": 35,
+            "mean": 0.038771,
+            "p50": 0.0368,
+            "p95": 0.05783
+          },
+          "merge": {
+            "n": 35,
+            "mean": 0.023643,
+            "p50": 0.022,
+            "p95": 0.03593
+          },
+          "retrieval": {
+            "n": 35,
+            "mean": 1.500137,
+            "p50": 1.4261,
+            "p95": 2.3274
+          },
+          "total": {
+            "n": 35,
+            "mean": 1.548597,
+            "p50": 1.4642,
+            "p95": 2.38794
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.657143,
+            "all": 0.457143,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 35,
+              "mean": 607.228571,
+              "p50": 619.0,
+              "p95": 636.2
+            },
+            "pieces": {
+              "n": 35,
+              "mean": 4.885714,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 35,
+              "mean": 0.038771,
+              "p50": 0.0368,
+              "p95": 0.05783
+            },
+            "loss": {
+              "retrieval_miss": 16,
+              "ranking_loss": 5
+            },
+            "earliest": {
+              "retrieval_miss": 16,
+              "ranking_loss": 3
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 13,
+        "status": {
+          "ok": 13
+        },
+        "scored": 13,
+        "applicable": 13,
+        "docs": {
+          "top1": 0.692308,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.780769,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          },
+          "final": {
+            "n": 13,
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 5
+          },
+          "merged": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          },
+          "union": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 13,
+            "mean": 1.540777,
+            "p50": 1.5448,
+            "p95": 2.18112
+          },
+          "context": {
+            "n": 13,
+            "mean": 0.043923,
+            "p50": 0.047,
+            "p95": 0.06334
+          },
+          "merge": {
+            "n": 13,
+            "mean": 0.034077,
+            "p50": 0.031,
+            "p95": 0.0619
+          },
+          "retrieval": {
+            "n": 13,
+            "mean": 1.779923,
+            "p50": 1.7966,
+            "p95": 2.5015
+          },
+          "total": {
+            "n": 13,
+            "mean": 1.834085,
+            "p50": 1.8574,
+            "p95": 2.56758
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 5,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 13,
+              "mean": 623.538462,
+              "p50": 620.0,
+              "p95": 641.0
+            },
+            "pieces": {
+              "n": 13,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 13,
+              "mean": 0.043923,
+              "p50": 0.047,
+              "p95": 0.06334
+            },
+            "loss": {
+              "ranking_loss": 1,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "ranking_loss": 1,
+              "retrieval_miss": 1
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 22,
+        "status": {
+          "ok": 22
+        },
+        "scored": 22,
+        "applicable": 22,
+        "docs": {
+          "top1": 0.818182,
+          "any5": 0.909091,
+          "all5": 0.909091,
+          "rr5": 0.863636,
+          "recall5": 0.909091
+        },
+        "stages": {
+          "bm25": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          },
+          "final": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          },
+          "merged": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          },
+          "union": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 22,
+            "mean": 1.240564,
+            "p50": 1.2345,
+            "p95": 1.80222
+          },
+          "context": {
+            "n": 22,
+            "mean": 0.044359,
+            "p50": 0.04845,
+            "p95": 0.055655
+          },
+          "merge": {
+            "n": 22,
+            "mean": 0.027059,
+            "p50": 0.0302,
+            "p95": 0.033195
+          },
+          "retrieval": {
+            "n": 22,
+            "mean": 1.455264,
+            "p50": 1.46135,
+            "p95": 2.04154
+          },
+          "total": {
+            "n": 22,
+            "mean": 1.510568,
+            "p50": 1.51835,
+            "p95": 2.105545
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 22,
+              "mean": 617.363636,
+              "p50": 631.0,
+              "p95": 663.35
+            },
+            "pieces": {
+              "n": 22,
+              "mean": 4.909091,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 22,
+              "mean": 0.044359,
+              "p50": 0.04845,
+              "p95": 0.055655
+            },
+            "loss": {
+              "retrieval_miss": 3
+            },
+            "earliest": {
+              "retrieval_miss": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-test-B": {
+    "overall": {
+      "n": 200,
+      "status": {
+        "ok": 199,
+        "empty": 1
+      },
+      "scored": 200,
+      "applicable": 185,
+      "docs": {
+        "top1": 0.772973,
+        "any5": 0.945946,
+        "all5": 0.908108,
+        "rr5": 0.840901,
+        "recall5": 0.927027
+      },
+      "stages": {
+        "bm25": {
+          "n": 200,
+          "recall": 0.764865,
+          "all": 0.691892,
+          "negative": 18
+        },
+        "final": {
+          "n": 200,
+          "recall": 0.683784,
+          "all": 0.589189,
+          "negative": 17
+        },
+        "merged": {
+          "n": 200,
+          "recall": 0.764865,
+          "all": 0.691892,
+          "negative": 18
+        },
+        "union": {
+          "n": 200,
+          "recall": 0.764865,
+          "all": 0.691892,
+          "negative": 18
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 200,
+          "mean": 1.060012,
+          "p50": 0.97315,
+          "p95": 1.78875
+        },
+        "context": {
+          "n": 200,
+          "mean": 0.035534,
+          "p50": 0.0305,
+          "p95": 0.069045
+        },
+        "merge": {
+          "n": 200,
+          "mean": 0.021053,
+          "p50": 0.0179,
+          "p95": 0.03711
+        },
+        "retrieval": {
+          "n": 200,
+          "mean": 1.245503,
+          "p50": 1.1653,
+          "p95": 2.005715
+        },
+        "total": {
+          "n": 200,
+          "mean": 1.291625,
+          "p50": 1.2001,
+          "p95": 2.112305
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.683784,
+          "all": 0.589189,
+          "negative": 17,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 200,
+            "mean": 605.54,
+            "p50": 614.0,
+            "p95": 646.0
+          },
+          "pieces": {
+            "n": 200,
+            "mean": 4.91,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 200,
+            "mean": 0.035534,
+            "p50": 0.0305,
+            "p95": 0.069045
+          },
+          "loss": {
+            "retrieval_miss": 57,
+            "ranking_loss": 21
+          },
+          "earliest": {
+            "retrieval_miss": 57,
+            "ranking_loss": 19
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 8,
+        "docs": {
+          "top1": 0.625,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.754167,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 0.958661,
+            "p50": 0.9287,
+            "p95": 1.34286
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.034413,
+            "p50": 0.0296,
+            "p95": 0.05598
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.018213,
+            "p50": 0.0176,
+            "p95": 0.02822
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 1.126057,
+            "p50": 1.065,
+            "p95": 1.57564
+          },
+          "total": {
+            "n": 23,
+            "mean": 1.170057,
+            "p50": 1.1024,
+            "p95": 1.63518
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 605.608696,
+              "p50": 616.0,
+              "p95": 639.5
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 4.913043,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.034413,
+              "p50": 0.0296,
+              "p95": 0.05598
+            },
+            "loss": {
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "cross_document": {
+        "n": 36,
+        "status": {
+          "ok": 36
+        },
+        "scored": 36,
+        "applicable": 36,
+        "docs": {
+          "top1": 0.861111,
+          "any5": 1,
+          "all5": 0.805556,
+          "rr5": 0.921296,
+          "recall5": 0.902778
+        },
+        "stages": {
+          "bm25": {
+            "n": 36,
+            "recall": 0.75,
+            "all": 0.583333,
+            "negative": 0
+          },
+          "final": {
+            "n": 36,
+            "recall": 0.680556,
+            "all": 0.444444,
+            "negative": 0
+          },
+          "merged": {
+            "n": 36,
+            "recall": 0.75,
+            "all": 0.583333,
+            "negative": 0
+          },
+          "union": {
+            "n": 36,
+            "recall": 0.75,
+            "all": 0.583333,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 36,
+            "mean": 1.197289,
+            "p50": 1.0979,
+            "p95": 1.946675
+          },
+          "context": {
+            "n": 36,
+            "mean": 0.041225,
+            "p50": 0.0324,
+            "p95": 0.08555
+          },
+          "merge": {
+            "n": 36,
+            "mean": 0.023233,
+            "p50": 0.0184,
+            "p95": 0.045175
+          },
+          "retrieval": {
+            "n": 36,
+            "mean": 1.398978,
+            "p50": 1.2964,
+            "p95": 2.1927
+          },
+          "total": {
+            "n": 36,
+            "mean": 1.457408,
+            "p50": 1.35675,
+            "p95": 2.371675
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.680556,
+            "all": 0.444444,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 36,
+              "mean": 613.138889,
+              "p50": 612.5,
+              "p95": 634.75
+            },
+            "pieces": {
+              "n": 36,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 36,
+              "mean": 0.041225,
+              "p50": 0.0324,
+              "p95": 0.08555
+            },
+            "loss": {
+              "retrieval_miss": 15,
+              "ranking_loss": 5
+            },
+            "earliest": {
+              "retrieval_miss": 15,
+              "ranking_loss": 5
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 39,
+        "status": {
+          "ok": 39
+        },
+        "scored": 39,
+        "applicable": 39,
+        "docs": {
+          "top1": 0.794872,
+          "any5": 0.923077,
+          "all5": 0.923077,
+          "rr5": 0.839744,
+          "recall5": 0.923077
+        },
+        "stages": {
+          "bm25": {
+            "n": 39,
+            "recall": 0.75641,
+            "all": 0.564103,
+            "negative": 0
+          },
+          "final": {
+            "n": 39,
+            "recall": 0.666667,
+            "all": 0.435897,
+            "negative": 0
+          },
+          "merged": {
+            "n": 39,
+            "recall": 0.75641,
+            "all": 0.564103,
+            "negative": 0
+          },
+          "union": {
+            "n": 39,
+            "recall": 0.75641,
+            "all": 0.564103,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 39,
+            "mean": 1.187726,
+            "p50": 1.0224,
+            "p95": 2.08409
+          },
+          "context": {
+            "n": 39,
+            "mean": 0.036777,
+            "p50": 0.0308,
+            "p95": 0.07162
+          },
+          "merge": {
+            "n": 39,
+            "mean": 0.021736,
+            "p50": 0.018,
+            "p95": 0.03556
+          },
+          "retrieval": {
+            "n": 39,
+            "mean": 1.365538,
+            "p50": 1.1838,
+            "p95": 2.33706
+          },
+          "total": {
+            "n": 39,
+            "mean": 1.411144,
+            "p50": 1.2624,
+            "p95": 2.40626
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.666667,
+            "all": 0.435897,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 39,
+              "mean": 610.102564,
+              "p50": 613.0,
+              "p95": 636.0
+            },
+            "pieces": {
+              "n": 39,
+              "mean": 4.974359,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 39,
+              "mean": 0.036777,
+              "p50": 0.0308,
+              "p95": 0.07162
+            },
+            "loss": {
+              "retrieval_miss": 17,
+              "ranking_loss": 7
+            },
+            "earliest": {
+              "retrieval_miss": 17,
+              "ranking_loss": 5
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 38,
+        "status": {
+          "ok": 38
+        },
+        "scored": 38,
+        "applicable": 38,
+        "docs": {
+          "top1": 0.736842,
+          "any5": 0.894737,
+          "all5": 0.894737,
+          "rr5": 0.800439,
+          "recall5": 0.894737
+        },
+        "stages": {
+          "bm25": {
+            "n": 38,
+            "recall": 0.763158,
+            "all": 0.763158,
+            "negative": 18
+          },
+          "final": {
+            "n": 38,
+            "recall": 0.657895,
+            "all": 0.657895,
+            "negative": 17
+          },
+          "merged": {
+            "n": 38,
+            "recall": 0.763158,
+            "all": 0.763158,
+            "negative": 18
+          },
+          "union": {
+            "n": 38,
+            "recall": 0.763158,
+            "all": 0.763158,
+            "negative": 18
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 38,
+            "mean": 1.12145,
+            "p50": 1.0544,
+            "p95": 1.594075
+          },
+          "context": {
+            "n": 38,
+            "mean": 0.033203,
+            "p50": 0.0309,
+            "p95": 0.05262
+          },
+          "merge": {
+            "n": 38,
+            "mean": 0.021863,
+            "p50": 0.0181,
+            "p95": 0.03916
+          },
+          "retrieval": {
+            "n": 38,
+            "mean": 1.309713,
+            "p50": 1.24125,
+            "p95": 1.82513
+          },
+          "total": {
+            "n": 38,
+            "mean": 1.352011,
+            "p50": 1.2787,
+            "p95": 1.87485
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.657895,
+            "all": 0.657895,
+            "negative": 17,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 38,
+              "mean": 615.473684,
+              "p50": 623.0,
+              "p95": 651.8
+            },
+            "pieces": {
+              "n": 38,
+              "mean": 4.921053,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 38,
+              "mean": 0.033203,
+              "p50": 0.0309,
+              "p95": 0.05262
+            },
+            "loss": {
+              "ranking_loss": 4,
+              "retrieval_miss": 9
+            },
+            "earliest": {
+              "ranking_loss": 4,
+              "retrieval_miss": 9
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 64,
+        "status": {
+          "ok": 63,
+          "empty": 1
+        },
+        "scored": 64,
+        "applicable": 64,
+        "docs": {
+          "top1": 0.75,
+          "any5": 0.953125,
+          "all5": 0.953125,
+          "rr5": 0.83125,
+          "recall5": 0.953125
+        },
+        "stages": {
+          "bm25": {
+            "n": 64,
+            "recall": 0.75,
+            "all": 0.75,
+            "negative": 0
+          },
+          "final": {
+            "n": 64,
+            "recall": 0.6875,
+            "all": 0.6875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 64,
+            "recall": 0.75,
+            "all": 0.75,
+            "negative": 0
+          },
+          "union": {
+            "n": 64,
+            "recall": 0.75,
+            "all": 0.75,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 64,
+            "mean": 0.904914,
+            "p50": 0.8517,
+            "p95": 1.564455
+          },
+          "context": {
+            "n": 64,
+            "mean": 0.033361,
+            "p50": 0.0302,
+            "p95": 0.057905
+          },
+          "merge": {
+            "n": 64,
+            "mean": 0.01995,
+            "p50": 0.01785,
+            "p95": 0.03191
+          },
+          "retrieval": {
+            "n": 64,
+            "mean": 1.090828,
+            "p50": 1.02555,
+            "p95": 1.854585
+          },
+          "total": {
+            "n": 64,
+            "mean": 1.133373,
+            "p50": 1.058,
+            "p95": 1.89627
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.6875,
+            "all": 0.6875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 64,
+              "mean": 592.5625,
+              "p50": 612.0,
+              "p95": 642.55
+            },
+            "pieces": {
+              "n": 64,
+              "mean": 4.8125,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 64,
+              "mean": 0.033361,
+              "p50": 0.0302,
+              "p95": 0.057905
+            },
+            "loss": {
+              "retrieval_miss": 16,
+              "ranking_loss": 4
+            },
+            "earliest": {
+              "retrieval_miss": 16,
+              "ranking_loss": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-development-C": {
+    "overall": {
+      "n": 100,
+      "status": {
+        "ok": 100
+      },
+      "scored": 100,
+      "applicable": 97,
+      "docs": {
+        "top1": 0.927835,
+        "any5": 1,
+        "all5": 0.969072,
+        "rr5": 0.960481,
+        "recall5": 0.984536
+      },
+      "stages": {
+        "bm25": {
+          "n": 100,
+          "recall": 0.769759,
+          "all": 0.649485,
+          "negative": 6
+        },
+        "dense": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 9
+        },
+        "final": {
+          "n": 100,
+          "recall": 0.893471,
+          "all": 0.814433,
+          "negative": 6
+        },
+        "merged": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 7
+        },
+        "rrf": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 7
+        },
+        "union": {
+          "n": 100,
+          "recall": 0.955326,
+          "all": 0.917526,
+          "negative": 10
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 100,
+          "mean": 2.159352,
+          "p50": 2.151,
+          "p95": 2.86154
+        },
+        "context": {
+          "n": 100,
+          "mean": 0.071287,
+          "p50": 0.07175,
+          "p95": 0.081785
+        },
+        "dense": {
+          "n": 100,
+          "mean": 11.599201,
+          "p50": 11.5767,
+          "p95": 14.286445
+        },
+        "merge": {
+          "n": 100,
+          "mean": 0.039768,
+          "p50": 0.04,
+          "p95": 0.047095
+        },
+        "retrieval": {
+          "n": 100,
+          "mean": 14.221878,
+          "p50": 14.18615,
+          "p95": 17.568785
+        },
+        "rrf": {
+          "n": 100,
+          "mean": 0.043701,
+          "p50": 0.042,
+          "p95": 0.05844
+        },
+        "total": {
+          "n": 100,
+          "mean": 14.30923,
+          "p50": 14.27245,
+          "p95": 17.655345
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.893471,
+          "all": 0.814433,
+          "negative": 6,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 100,
+            "mean": 632.11,
+            "p50": 626.5,
+            "p95": 666.25
+          },
+          "pieces": {
+            "n": 100,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 100,
+            "mean": 0.071287,
+            "p50": 0.07175,
+            "p95": 0.081785
+          },
+          "loss": {
+            "fusion_loss": 3,
+            "ranking_loss": 7,
+            "retrieval_miss": 8
+          },
+          "earliest": {
+            "fusion_loss": 3,
+            "ranking_loss": 7,
+            "retrieval_miss": 8
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 7,
+        "status": {
+          "ok": 7
+        },
+        "scored": 7,
+        "applicable": 4,
+        "docs": {
+          "top1": 0.75,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.833333,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          },
+          "dense": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "final": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "merged": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "union": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 7,
+            "mean": 2.380686,
+            "p50": 2.2479,
+            "p95": 3.4195
+          },
+          "context": {
+            "n": 7,
+            "mean": 0.068214,
+            "p50": 0.0737,
+            "p95": 0.07816
+          },
+          "dense": {
+            "n": 7,
+            "mean": 11.751857,
+            "p50": 11.7167,
+            "p95": 13.84329
+          },
+          "merge": {
+            "n": 7,
+            "mean": 0.037629,
+            "p50": 0.0413,
+            "p95": 0.04311
+          },
+          "retrieval": {
+            "n": 7,
+            "mean": 14.598714,
+            "p50": 14.4298,
+            "p95": 17.79696
+          },
+          "rrf": {
+            "n": 7,
+            "mean": 0.046229,
+            "p50": 0.0429,
+            "p95": 0.06313
+          },
+          "total": {
+            "n": 7,
+            "mean": 14.682429,
+            "p50": 14.5148,
+            "p95": 17.88828
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 7,
+              "mean": 622,
+              "p50": 607.0,
+              "p95": 651.4
+            },
+            "pieces": {
+              "n": 7,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 7,
+              "mean": 0.068214,
+              "p50": 0.0737,
+              "p95": 0.07816
+            },
+            "loss": {},
+            "earliest": {}
+          }
+        }
+      },
+      "cross_document": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 23,
+        "docs": {
+          "top1": 0.956522,
+          "any5": 1,
+          "all5": 0.869565,
+          "rr5": 0.971014,
+          "recall5": 0.934783
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 0.702899,
+            "all": 0.478261,
+            "negative": 0
+          },
+          "dense": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.876812,
+            "all": 0.73913,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 0.963768,
+            "all": 0.913043,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 2.45743,
+            "p50": 2.3902,
+            "p95": 2.90926
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.07583,
+            "p50": 0.0752,
+            "p95": 0.08789
+          },
+          "dense": {
+            "n": 23,
+            "mean": 12.502048,
+            "p50": 12.5737,
+            "p95": 14.29061
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.041187,
+            "p50": 0.0407,
+            "p95": 0.05041
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 15.428278,
+            "p50": 15.4035,
+            "p95": 17.65716
+          },
+          "rrf": {
+            "n": 23,
+            "mean": 0.044661,
+            "p50": 0.0427,
+            "p95": 0.05517
+          },
+          "total": {
+            "n": 23,
+            "mean": 15.520752,
+            "p50": 15.499,
+            "p95": 17.76242
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.876812,
+            "all": 0.73913,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 657.130435,
+              "p50": 651.0,
+              "p95": 709.2
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.07583,
+              "p50": 0.0752,
+              "p95": 0.08789
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 2,
+              "ranking_loss": 2
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 2,
+              "ranking_loss": 2
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 35,
+        "status": {
+          "ok": 35
+        },
+        "scored": 35,
+        "applicable": 35,
+        "docs": {
+          "top1": 0.885714,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.942857,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 35,
+            "recall": 0.728571,
+            "all": 0.542857,
+            "negative": 0
+          },
+          "dense": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "final": {
+            "n": 35,
+            "recall": 0.871429,
+            "all": 0.742857,
+            "negative": 0
+          },
+          "merged": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "union": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 35,
+            "mean": 2.08206,
+            "p50": 2.0383,
+            "p95": 2.66384
+          },
+          "context": {
+            "n": 35,
+            "mean": 0.0711,
+            "p50": 0.071,
+            "p95": 0.07942
+          },
+          "dense": {
+            "n": 35,
+            "mean": 11.599434,
+            "p50": 11.5739,
+            "p95": 13.49434
+          },
+          "merge": {
+            "n": 35,
+            "mean": 0.040037,
+            "p50": 0.0399,
+            "p95": 0.04707
+          },
+          "retrieval": {
+            "n": 35,
+            "mean": 14.143077,
+            "p50": 14.1156,
+            "p95": 16.3958
+          },
+          "rrf": {
+            "n": 35,
+            "mean": 0.042223,
+            "p50": 0.0413,
+            "p95": 0.05483
+          },
+          "total": {
+            "n": 35,
+            "mean": 14.229977,
+            "p50": 14.2098,
+            "p95": 16.49001
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.871429,
+            "all": 0.742857,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 35,
+              "mean": 623.314286,
+              "p50": 623.0,
+              "p95": 641.0
+            },
+            "pieces": {
+              "n": 35,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 35,
+              "mean": 0.0711,
+              "p50": 0.071,
+              "p95": 0.07942
+            },
+            "loss": {
+              "ranking_loss": 4,
+              "retrieval_miss": 5
+            },
+            "earliest": {
+              "ranking_loss": 4,
+              "retrieval_miss": 5
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 13,
+        "status": {
+          "ok": 13
+        },
+        "scored": 13,
+        "applicable": 13,
+        "docs": {
+          "top1": 0.923077,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.961538,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          },
+          "dense": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 9
+          },
+          "final": {
+            "n": 13,
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 6
+          },
+          "merged": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 7
+          },
+          "rrf": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 7
+          },
+          "union": {
+            "n": 13,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 10
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 13,
+            "mean": 2.270438,
+            "p50": 2.2673,
+            "p95": 2.8074
+          },
+          "context": {
+            "n": 13,
+            "mean": 0.065323,
+            "p50": 0.0697,
+            "p95": 0.08556
+          },
+          "dense": {
+            "n": 13,
+            "mean": 11.243977,
+            "p50": 11.1405,
+            "p95": 14.3148
+          },
+          "merge": {
+            "n": 13,
+            "mean": 0.036946,
+            "p50": 0.0392,
+            "p95": 0.0501
+          },
+          "retrieval": {
+            "n": 13,
+            "mean": 13.977854,
+            "p50": 13.9214,
+            "p95": 17.6161
+          },
+          "rrf": {
+            "n": 13,
+            "mean": 0.045223,
+            "p50": 0.0434,
+            "p95": 0.05996
+          },
+          "total": {
+            "n": 13,
+            "mean": 14.058954,
+            "p50": 14.0017,
+            "p95": 17.70246
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 6,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 13,
+              "mean": 631,
+              "p50": 630.0,
+              "p95": 656.6
+            },
+            "pieces": {
+              "n": 13,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 13,
+              "mean": 0.065323,
+              "p50": 0.0697,
+              "p95": 0.08556
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 22,
+        "status": {
+          "ok": 22
+        },
+        "scored": 22,
+        "applicable": 22,
+        "docs": {
+          "top1": 1,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 1.0,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          },
+          "dense": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "final": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "merged": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "union": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 22,
+            "mean": 1.834623,
+            "p50": 1.82265,
+            "p95": 2.48544
+          },
+          "context": {
+            "n": 22,
+            "mean": 0.071336,
+            "p50": 0.07195,
+            "p95": 0.07851
+          },
+          "dense": {
+            "n": 22,
+            "mean": 10.816277,
+            "p50": 10.94725,
+            "p95": 12.679705
+          },
+          "merge": {
+            "n": 22,
+            "mean": 0.040205,
+            "p50": 0.0405,
+            "p95": 0.045925
+          },
+          "retrieval": {
+            "n": 22,
+            "mean": 13.1103,
+            "p50": 13.3637,
+            "p95": 15.194905
+          },
+          "rrf": {
+            "n": 22,
+            "mean": 0.043345,
+            "p50": 0.04295,
+            "p95": 0.05771
+          },
+          "total": {
+            "n": 22,
+            "mean": 13.197868,
+            "p50": 13.456,
+            "p95": 15.28399
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 22,
+              "mean": 623.818182,
+              "p50": 621.0,
+              "p95": 657.5
+            },
+            "pieces": {
+              "n": 22,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 22,
+              "mean": 0.071336,
+              "p50": 0.07195,
+              "p95": 0.07851
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-test-C": {
+    "overall": {
+      "n": 200,
+      "status": {
+        "ok": 200
+      },
+      "scored": 200,
+      "applicable": 185,
+      "docs": {
+        "top1": 0.908108,
+        "any5": 0.989189,
+        "all5": 0.962162,
+        "rr5": 0.941351,
+        "recall5": 0.975676
+      },
+      "stages": {
+        "bm25": {
+          "n": 200,
+          "recall": 0.764865,
+          "all": 0.691892,
+          "negative": 18
+        },
+        "dense": {
+          "n": 200,
+          "recall": 0.954054,
+          "all": 0.940541,
+          "negative": 18
+        },
+        "final": {
+          "n": 200,
+          "recall": 0.897297,
+          "all": 0.854054,
+          "negative": 18
+        },
+        "merged": {
+          "n": 200,
+          "recall": 0.940541,
+          "all": 0.918919,
+          "negative": 18
+        },
+        "rrf": {
+          "n": 200,
+          "recall": 0.940541,
+          "all": 0.918919,
+          "negative": 18
+        },
+        "union": {
+          "n": 200,
+          "recall": 0.981081,
+          "all": 0.972973,
+          "negative": 19
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 200,
+          "mean": 1.923498,
+          "p50": 1.92025,
+          "p95": 2.642875
+        },
+        "context": {
+          "n": 200,
+          "mean": 0.069796,
+          "p50": 0.07075,
+          "p95": 0.078405
+        },
+        "dense": {
+          "n": 200,
+          "mean": 10.934067,
+          "p50": 11.13995,
+          "p95": 12.89411
+        },
+        "merge": {
+          "n": 200,
+          "mean": 0.039748,
+          "p50": 0.04015,
+          "p95": 0.043305
+        },
+        "retrieval": {
+          "n": 200,
+          "mean": 13.314622,
+          "p50": 13.5902,
+          "p95": 15.94092
+        },
+        "rrf": {
+          "n": 200,
+          "mean": 0.043748,
+          "p50": 0.0433,
+          "p95": 0.049855
+        },
+        "total": {
+          "n": 200,
+          "mean": 13.400152,
+          "p50": 13.6719,
+          "p95": 16.01588
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.897297,
+          "all": 0.854054,
+          "negative": 18,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 200,
+            "mean": 616.815,
+            "p50": 614.0,
+            "p95": 648.0
+          },
+          "pieces": {
+            "n": 200,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 200,
+            "mean": 0.069796,
+            "p50": 0.07075,
+            "p95": 0.078405
+          },
+          "loss": {
+            "fusion_loss": 11,
+            "ranking_loss": 13,
+            "retrieval_miss": 5
+          },
+          "earliest": {
+            "fusion_loss": 10,
+            "ranking_loss": 12,
+            "retrieval_miss": 5
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 8,
+        "docs": {
+          "top1": 0.875,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.9375,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "dense": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 1.913083,
+            "p50": 1.8638,
+            "p95": 2.56932
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.071748,
+            "p50": 0.0708,
+            "p95": 0.08362
+          },
+          "dense": {
+            "n": 23,
+            "mean": 11.008939,
+            "p50": 11.2776,
+            "p95": 12.5456
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.040452,
+            "p50": 0.0405,
+            "p95": 0.04431
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 13.381091,
+            "p50": 13.6349,
+            "p95": 15.60984
+          },
+          "rrf": {
+            "n": 23,
+            "mean": 0.043909,
+            "p50": 0.0438,
+            "p95": 0.0496
+          },
+          "total": {
+            "n": 23,
+            "mean": 13.46853,
+            "p50": 13.7176,
+            "p95": 15.70928
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 618.217391,
+              "p50": 616.0,
+              "p95": 644.8
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.071748,
+              "p50": 0.0708,
+              "p95": 0.08362
+            },
+            "loss": {
+              "fusion_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1
+            }
+          }
+        }
+      },
+      "cross_document": {
+        "n": 36,
+        "status": {
+          "ok": 36
+        },
+        "scored": 36,
+        "applicable": 36,
+        "docs": {
+          "top1": 0.972222,
+          "any5": 1,
+          "all5": 0.861111,
+          "rr5": 0.986111,
+          "recall5": 0.930556
+        },
+        "stages": {
+          "bm25": {
+            "n": 36,
+            "recall": 0.75,
+            "all": 0.583333,
+            "negative": 0
+          },
+          "dense": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.861111,
+            "negative": 0
+          },
+          "final": {
+            "n": 36,
+            "recall": 0.847222,
+            "all": 0.75,
+            "negative": 0
+          },
+          "merged": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "union": {
+            "n": 36,
+            "recall": 0.958333,
+            "all": 0.916667,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 36,
+            "mean": 2.290067,
+            "p50": 2.28565,
+            "p95": 2.8575
+          },
+          "context": {
+            "n": 36,
+            "mean": 0.070986,
+            "p50": 0.07205,
+            "p95": 0.0786
+          },
+          "dense": {
+            "n": 36,
+            "mean": 11.844789,
+            "p50": 11.90385,
+            "p95": 13.40235
+          },
+          "merge": {
+            "n": 36,
+            "mean": 0.040514,
+            "p50": 0.04105,
+            "p95": 0.0433
+          },
+          "retrieval": {
+            "n": 36,
+            "mean": 14.605981,
+            "p50": 14.62175,
+            "p95": 16.589525
+          },
+          "rrf": {
+            "n": 36,
+            "mean": 0.043856,
+            "p50": 0.04365,
+            "p95": 0.04955
+          },
+          "total": {
+            "n": 36,
+            "mean": 14.692997,
+            "p50": 14.70715,
+            "p95": 16.670625
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.847222,
+            "all": 0.75,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 36,
+              "mean": 614.361111,
+              "p50": 611.0,
+              "p95": 644.25
+            },
+            "pieces": {
+              "n": 36,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 36,
+              "mean": 0.070986,
+              "p50": 0.07205,
+              "p95": 0.0786
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "ranking_loss": 6,
+              "retrieval_miss": 3
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "ranking_loss": 5,
+              "retrieval_miss": 3
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 39,
+        "status": {
+          "ok": 39
+        },
+        "scored": 39,
+        "applicable": 39,
+        "docs": {
+          "top1": 0.974359,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.987179,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 39,
+            "recall": 0.75641,
+            "all": 0.564103,
+            "negative": 0
+          },
+          "dense": {
+            "n": 39,
+            "recall": 0.974359,
+            "all": 0.974359,
+            "negative": 0
+          },
+          "final": {
+            "n": 39,
+            "recall": 0.884615,
+            "all": 0.769231,
+            "negative": 0
+          },
+          "merged": {
+            "n": 39,
+            "recall": 0.935897,
+            "all": 0.871795,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 39,
+            "recall": 0.935897,
+            "all": 0.871795,
+            "negative": 0
+          },
+          "union": {
+            "n": 39,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 39,
+            "mean": 1.982331,
+            "p50": 2.0106,
+            "p95": 2.57911
+          },
+          "context": {
+            "n": 39,
+            "mean": 0.069379,
+            "p50": 0.0707,
+            "p95": 0.07744
+          },
+          "dense": {
+            "n": 39,
+            "mean": 11.026005,
+            "p50": 11.642,
+            "p95": 12.8874
+          },
+          "merge": {
+            "n": 39,
+            "mean": 0.039613,
+            "p50": 0.0402,
+            "p95": 0.04322
+          },
+          "retrieval": {
+            "n": 39,
+            "mean": 13.460428,
+            "p50": 14.0198,
+            "p95": 15.58488
+          },
+          "rrf": {
+            "n": 39,
+            "mean": 0.043167,
+            "p50": 0.0433,
+            "p95": 0.04844
+          },
+          "total": {
+            "n": 39,
+            "mean": 13.545664,
+            "p50": 14.1115,
+            "p95": 15.66754
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.884615,
+            "all": 0.769231,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 39,
+              "mean": 614.333333,
+              "p50": 613.0,
+              "p95": 640.1
+            },
+            "pieces": {
+              "n": 39,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 39,
+              "mean": 0.069379,
+              "p50": 0.0707,
+              "p95": 0.07744
+            },
+            "loss": {
+              "fusion_loss": 5,
+              "ranking_loss": 4
+            },
+            "earliest": {
+              "fusion_loss": 5,
+              "ranking_loss": 4
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 38,
+        "status": {
+          "ok": 38
+        },
+        "scored": 38,
+        "applicable": 38,
+        "docs": {
+          "top1": 0.815789,
+          "any5": 0.947368,
+          "all5": 0.947368,
+          "rr5": 0.864912,
+          "recall5": 0.947368
+        },
+        "stages": {
+          "bm25": {
+            "n": 38,
+            "recall": 0.763158,
+            "all": 0.763158,
+            "negative": 18
+          },
+          "dense": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "final": {
+            "n": 38,
+            "recall": 0.868421,
+            "all": 0.868421,
+            "negative": 18
+          },
+          "merged": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "rrf": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "union": {
+            "n": 38,
+            "recall": 0.973684,
+            "all": 0.973684,
+            "negative": 19
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 38,
+            "mean": 2.059729,
+            "p50": 2.02795,
+            "p95": 2.760065
+          },
+          "context": {
+            "n": 38,
+            "mean": 0.070037,
+            "p50": 0.0719,
+            "p95": 0.077375
+          },
+          "dense": {
+            "n": 38,
+            "mean": 11.257163,
+            "p50": 11.2268,
+            "p95": 13.37481
+          },
+          "merge": {
+            "n": 38,
+            "mean": 0.039329,
+            "p50": 0.03995,
+            "p95": 0.04282
+          },
+          "retrieval": {
+            "n": 38,
+            "mean": 13.774892,
+            "p50": 13.77875,
+            "p95": 16.02488
+          },
+          "rrf": {
+            "n": 38,
+            "mean": 0.042445,
+            "p50": 0.04325,
+            "p95": 0.046545
+          },
+          "total": {
+            "n": 38,
+            "mean": 13.860761,
+            "p50": 13.86315,
+            "p95": 16.10145
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.868421,
+            "all": 0.868421,
+            "negative": 18,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 38,
+              "mean": 621.052632,
+              "p50": 620.5,
+              "p95": 653.75
+            },
+            "pieces": {
+              "n": 38,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 38,
+              "mean": 0.070037,
+              "p50": 0.0719,
+              "p95": 0.077375
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 1,
+              "ranking_loss": 2
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 1,
+              "ranking_loss": 2
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 64,
+        "status": {
+          "ok": 64
+        },
+        "scored": 64,
+        "applicable": 64,
+        "docs": {
+          "top1": 0.890625,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.934115,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 64,
+            "recall": 0.75,
+            "all": 0.75,
+            "negative": 0
+          },
+          "dense": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          },
+          "final": {
+            "n": 64,
+            "recall": 0.953125,
+            "all": 0.953125,
+            "negative": 0
+          },
+          "merged": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "union": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 64,
+            "mean": 1.604308,
+            "p50": 1.5757,
+            "p95": 2.162715
+          },
+          "context": {
+            "n": 64,
+            "mean": 0.068536,
+            "p50": 0.07025,
+            "p95": 0.0768
+          },
+          "dense": {
+            "n": 64,
+            "mean": 10.147016,
+            "p50": 10.3673,
+            "p95": 11.50565
+          },
+          "merge": {
+            "n": 64,
+            "mean": 0.039395,
+            "p50": 0.0399,
+            "p95": 0.043085
+          },
+          "retrieval": {
+            "n": 64,
+            "mean": 12.202209,
+            "p50": 12.40795,
+            "p95": 14.059505
+          },
+          "rrf": {
+            "n": 64,
+            "mean": 0.044759,
+            "p50": 0.04265,
+            "p95": 0.05774
+          },
+          "total": {
+            "n": 64,
+            "mean": 12.286197,
+            "p50": 12.48975,
+            "p95": 14.148465
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.953125,
+            "all": 0.953125,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 64,
+              "mean": 616.6875,
+              "p50": 613.5,
+              "p95": 645.85
+            },
+            "pieces": {
+              "n": 64,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 64,
+              "mean": 0.068536,
+              "p50": 0.07025,
+              "p95": 0.0768
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "retrieval_miss": 1,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "retrieval_miss": 1,
+              "ranking_loss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-probes-D": {
+    "overall": {
+      "n": 16,
+      "status": {
+        "ok": 16
+      },
+      "scored": 16,
+      "applicable": 15,
+      "docs": {
+        "top1": 0.666667,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.794444,
+        "recall5": 1.0
+      },
+      "stages": {
+        "bm25": {
+          "n": 16,
+          "recall": 0.733333,
+          "all": 0.666667,
+          "negative": 7
+        },
+        "dense": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 9
+        },
+        "final": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 7
+        },
+        "merged": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 7
+        },
+        "reranked": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 7
+        },
+        "rrf": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 7
+        },
+        "union": {
+          "n": 16,
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 11
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 16,
+          "mean": 1.310438,
+          "p50": 1.14995,
+          "p95": 2.099675
+        },
+        "context": {
+          "n": 16,
+          "mean": 0.050906,
+          "p50": 0.04855,
+          "p95": 0.0711
+        },
+        "dense": {
+          "n": 16,
+          "mean": 7.013263,
+          "p50": 7.02065,
+          "p95": 9.4811
+        },
+        "merge": {
+          "n": 16,
+          "mean": 0.023844,
+          "p50": 0.02075,
+          "p95": 0.0373
+        },
+        "rerank": {
+          "n": 16,
+          "mean": 409.268575,
+          "p50": 426.97845,
+          "p95": 481.11165
+        },
+        "retrieval": {
+          "n": 16,
+          "mean": 417.944956,
+          "p50": 435.0132,
+          "p95": 489.0902
+        },
+        "rrf": {
+          "n": 16,
+          "mean": 0.032506,
+          "p50": 0.02715,
+          "p95": 0.05405
+        },
+        "total": {
+          "n": 16,
+          "mean": 418.021819,
+          "p50": 435.0858,
+          "p95": 489.164325
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.933333,
+          "all": 0.866667,
+          "negative": 7,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 16,
+            "mean": 695.8125,
+            "p50": 695.5,
+            "p95": 753.5
+          },
+          "pieces": {
+            "n": 16,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 16,
+            "mean": 0.050906,
+            "p50": 0.04855,
+            "p95": 0.0711
+          },
+          "loss": {
+            "retrieval_miss": 2
+          },
+          "earliest": {
+            "retrieval_miss": 2
+          }
+        },
+        "parent": {
+          "recall": 1.0,
+          "all": 1,
+          "negative": 10,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 16,
+            "mean": 2152.6875,
+            "p50": 2230.0,
+            "p95": 2690.25
+          },
+          "pieces": {
+            "n": 16,
+            "mean": 15.875,
+            "p50": 16.5,
+            "p95": 21.25
+          },
+          "ms": {
+            "n": 16,
+            "mean": 0.24945,
+            "p50": 0.2378,
+            "p95": 0.38985
+          },
+          "loss": {
+            "retrieval_miss": 2,
+            "context_recovery": 2
+          },
+          "earliest": {
+            "retrieval_miss": 2
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 1,
+        "status": {
+          "ok": 1
+        },
+        "scored": 1,
+        "applicable": 0,
+        "docs": {
+          "top1": null,
+          "any5": null,
+          "all5": null,
+          "rr5": null,
+          "recall5": null
+        },
+        "stages": {
+          "bm25": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 0
+          },
+          "dense": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "final": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "merged": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "reranked": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "rrf": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          },
+          "union": {
+            "n": 1,
+            "recall": null,
+            "all": null,
+            "negative": 1
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 1,
+            "mean": 0.8765,
+            "p50": 0.8765,
+            "p95": 0.8765
+          },
+          "context": {
+            "n": 1,
+            "mean": 0.0428,
+            "p50": 0.0428,
+            "p95": 0.0428
+          },
+          "dense": {
+            "n": 1,
+            "mean": 5.6284,
+            "p50": 5.6284,
+            "p95": 5.6284
+          },
+          "merge": {
+            "n": 1,
+            "mean": 0.0213,
+            "p50": 0.0213,
+            "p95": 0.0213
+          },
+          "rerank": {
+            "n": 1,
+            "mean": 335.2261,
+            "p50": 335.2261,
+            "p95": 335.2261
+          },
+          "retrieval": {
+            "n": 1,
+            "mean": 341.9921,
+            "p50": 341.9921,
+            "p95": 341.9921
+          },
+          "rrf": {
+            "n": 1,
+            "mean": 0.0282,
+            "p50": 0.0282,
+            "p95": 0.0282
+          },
+          "total": {
+            "n": 1,
+            "mean": 342.058,
+            "p50": 342.058,
+            "p95": 342.058
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": null,
+            "all": null,
+            "negative": 1,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 1,
+              "mean": 693,
+              "p50": 693.0,
+              "p95": 693.0
+            },
+            "pieces": {
+              "n": 1,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 1,
+              "mean": 0.0428,
+              "p50": 0.0428,
+              "p95": 0.0428
+            },
+            "loss": {},
+            "earliest": {}
+          },
+          "parent": {
+            "recall": null,
+            "all": null,
+            "negative": 1,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 1,
+              "mean": 2020,
+              "p50": 2020.0,
+              "p95": 2020.0
+            },
+            "pieces": {
+              "n": 1,
+              "mean": 15,
+              "p50": 15.0,
+              "p95": 15.0
+            },
+            "ms": {
+              "n": 1,
+              "mean": 0.2055,
+              "p50": 0.2055,
+              "p95": 0.2055
+            },
+            "loss": {},
+            "earliest": {}
+          }
+        }
+      },
+      "probe": {
+        "n": 15,
+        "status": {
+          "ok": 15
+        },
+        "scored": 15,
+        "applicable": 15,
+        "docs": {
+          "top1": 0.666667,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.794444,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 15,
+            "recall": 0.733333,
+            "all": 0.666667,
+            "negative": 7
+          },
+          "dense": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 8
+          },
+          "final": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 6
+          },
+          "merged": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 6
+          },
+          "reranked": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 6
+          },
+          "rrf": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 6
+          },
+          "union": {
+            "n": 15,
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 10
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 15,
+            "mean": 1.339367,
+            "p50": 1.1768,
+            "p95": 2.10461
+          },
+          "context": {
+            "n": 15,
+            "mean": 0.051447,
+            "p50": 0.0493,
+            "p95": 0.07144
+          },
+          "dense": {
+            "n": 15,
+            "mean": 7.105587,
+            "p50": 7.0806,
+            "p95": 9.56846
+          },
+          "merge": {
+            "n": 15,
+            "mean": 0.024013,
+            "p50": 0.0206,
+            "p95": 0.03756
+          },
+          "rerank": {
+            "n": 15,
+            "mean": 414.20474,
+            "p50": 429.677,
+            "p95": 481.3646
+          },
+          "retrieval": {
+            "n": 15,
+            "mean": 423.00848,
+            "p50": 435.7991,
+            "p95": 489.54438
+          },
+          "rrf": {
+            "n": 15,
+            "mean": 0.032793,
+            "p50": 0.027,
+            "p95": 0.05608
+          },
+          "total": {
+            "n": 15,
+            "mean": 423.086073,
+            "p50": 435.87,
+            "p95": 489.61889
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.933333,
+            "all": 0.866667,
+            "negative": 6,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 15,
+              "mean": 696,
+              "p50": 698.0,
+              "p95": 755.6
+            },
+            "pieces": {
+              "n": 15,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 15,
+              "mean": 0.051447,
+              "p50": 0.0493,
+              "p95": 0.07144
+            },
+            "loss": {
+              "retrieval_miss": 2
+            },
+            "earliest": {
+              "retrieval_miss": 2
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 9,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 15,
+              "mean": 2161.533333,
+              "p50": 2313.0,
+              "p95": 2699.7
+            },
+            "pieces": {
+              "n": 15,
+              "mean": 15.933333,
+              "p50": 17.0,
+              "p95": 21.3
+            },
+            "ms": {
+              "n": 15,
+              "mean": 0.25238,
+              "p50": 0.2402,
+              "p95": 0.39808
+            },
+            "loss": {
+              "retrieval_miss": 2,
+              "context_recovery": 2
+            },
+            "earliest": {
+              "retrieval_miss": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-development-D": {
+    "overall": {
+      "n": 100,
+      "status": {
+        "ok": 100
+      },
+      "scored": 100,
+      "applicable": 97,
+      "docs": {
+        "top1": 0.969072,
+        "any5": 1,
+        "all5": 0.989691,
+        "rr5": 0.981959,
+        "recall5": 0.994845
+      },
+      "stages": {
+        "bm25": {
+          "n": 100,
+          "recall": 0.769759,
+          "all": 0.649485,
+          "negative": 6
+        },
+        "dense": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 9
+        },
+        "final": {
+          "n": 100,
+          "recall": 0.919244,
+          "all": 0.865979,
+          "negative": 6
+        },
+        "merged": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 7
+        },
+        "reranked": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 7
+        },
+        "rrf": {
+          "n": 100,
+          "recall": 0.934708,
+          "all": 0.886598,
+          "negative": 7
+        },
+        "union": {
+          "n": 100,
+          "recall": 0.955326,
+          "all": 0.917526,
+          "negative": 10
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 100,
+          "mean": 1.415105,
+          "p50": 1.3805,
+          "p95": 2.01362
+        },
+        "context": {
+          "n": 100,
+          "mean": 0.049992,
+          "p50": 0.0462,
+          "p95": 0.071495
+        },
+        "dense": {
+          "n": 100,
+          "mean": 7.315141,
+          "p50": 6.8314,
+          "p95": 10.582925
+        },
+        "merge": {
+          "n": 100,
+          "mean": 0.024755,
+          "p50": 0.02105,
+          "p95": 0.03516
+        },
+        "rerank": {
+          "n": 100,
+          "mean": 364.940822,
+          "p50": 370.0434,
+          "p95": 472.888485
+        },
+        "retrieval": {
+          "n": 100,
+          "mean": 374.024711,
+          "p50": 378.4853,
+          "p95": 482.716305
+        },
+        "rrf": {
+          "n": 100,
+          "mean": 0.029373,
+          "p50": 0.0279,
+          "p95": 0.037925
+        },
+        "total": {
+          "n": 100,
+          "mean": 374.103099,
+          "p50": 378.5504,
+          "p95": 482.797395
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.919244,
+          "all": 0.865979,
+          "negative": 6,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 100,
+            "mean": 634.17,
+            "p50": 630.0,
+            "p95": 674.2
+          },
+          "pieces": {
+            "n": 100,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 100,
+            "mean": 0.049992,
+            "p50": 0.0462,
+            "p95": 0.071495
+          },
+          "loss": {
+            "fusion_loss": 3,
+            "retrieval_miss": 8,
+            "ranking_loss": 2
+          },
+          "earliest": {
+            "fusion_loss": 3,
+            "retrieval_miss": 8,
+            "ranking_loss": 2
+          }
+        },
+        "parent": {
+          "recall": 0.994845,
+          "all": 0.989691,
+          "negative": 8,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 100,
+            "mean": 2313.61,
+            "p50": 2226.5,
+            "p95": 3489.55
+          },
+          "pieces": {
+            "n": 100,
+            "mean": 18.31,
+            "p50": 18.0,
+            "p95": 27.05
+          },
+          "ms": {
+            "n": 100,
+            "mean": 0.24415,
+            "p50": 0.22205,
+            "p95": 0.394235
+          },
+          "loss": {
+            "fusion_loss": 3,
+            "context_recovery": 12,
+            "retrieval_miss": 8,
+            "ranking_loss": 2
+          },
+          "earliest": {
+            "fusion_loss": 3,
+            "retrieval_miss": 8,
+            "ranking_loss": 2
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 7,
+        "status": {
+          "ok": 7
+        },
+        "scored": 7,
+        "applicable": 4,
+        "docs": {
+          "top1": 1,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 1.0,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 7,
+            "recall": 0.5,
+            "all": 0.5,
+            "negative": 0
+          },
+          "dense": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "final": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "merged": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "union": {
+            "n": 7,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 7,
+            "mean": 1.291957,
+            "p50": 1.2715,
+            "p95": 1.60208
+          },
+          "context": {
+            "n": 7,
+            "mean": 0.055714,
+            "p50": 0.0521,
+            "p95": 0.07451
+          },
+          "dense": {
+            "n": 7,
+            "mean": 7.279129,
+            "p50": 6.6706,
+            "p95": 9.80782
+          },
+          "merge": {
+            "n": 7,
+            "mean": 0.022871,
+            "p50": 0.0204,
+            "p95": 0.03351
+          },
+          "rerank": {
+            "n": 7,
+            "mean": 322.095286,
+            "p50": 319.9368,
+            "p95": 416.46547
+          },
+          "retrieval": {
+            "n": 7,
+            "mean": 331.036014,
+            "p50": 328.6097,
+            "p95": 425.425
+          },
+          "rrf": {
+            "n": 7,
+            "mean": 0.027471,
+            "p50": 0.0271,
+            "p95": 0.03044
+          },
+          "total": {
+            "n": 7,
+            "mean": 331.120714,
+            "p50": 328.7044,
+            "p95": 425.49333
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 7,
+              "mean": 624.428571,
+              "p50": 619.0,
+              "p95": 649.9
+            },
+            "pieces": {
+              "n": 7,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 7,
+              "mean": 0.055714,
+              "p50": 0.0521,
+              "p95": 0.07451
+            },
+            "loss": {},
+            "earliest": {}
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 7,
+              "mean": 2604.571429,
+              "p50": 2196.0,
+              "p95": 3692.5
+            },
+            "pieces": {
+              "n": 7,
+              "mean": 21,
+              "p50": 18.0,
+              "p95": 30.0
+            },
+            "ms": {
+              "n": 7,
+              "mean": 0.284586,
+              "p50": 0.2686,
+              "p95": 0.3988
+            },
+            "loss": {},
+            "earliest": {}
+          }
+        }
+      },
+      "cross_document": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 23,
+        "docs": {
+          "top1": 1,
+          "any5": 1,
+          "all5": 0.956522,
+          "rr5": 1.0,
+          "recall5": 0.978261
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 0.702899,
+            "all": 0.478261,
+            "negative": 0
+          },
+          "dense": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 23,
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 0.963768,
+            "all": 0.913043,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 1.554783,
+            "p50": 1.5093,
+            "p95": 2.23959
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.054396,
+            "p50": 0.0486,
+            "p95": 0.0879
+          },
+          "dense": {
+            "n": 23,
+            "mean": 7.580778,
+            "p50": 7.1368,
+            "p95": 10.39327
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.021348,
+            "p50": 0.0203,
+            "p95": 0.02563
+          },
+          "rerank": {
+            "n": 23,
+            "mean": 427.47147,
+            "p50": 422.0308,
+            "p95": 499.21955
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 436.936635,
+            "p50": 430.9726,
+            "p95": 508.02257
+          },
+          "rrf": {
+            "n": 23,
+            "mean": 0.0287,
+            "p50": 0.0277,
+            "p95": 0.03513
+          },
+          "total": {
+            "n": 23,
+            "mean": 437.019974,
+            "p50": 431.0453,
+            "p95": 508.14014
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.92029,
+            "all": 0.826087,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 662.608696,
+              "p50": 656.0,
+              "p95": 712.8
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.054396,
+              "p50": 0.0486,
+              "p95": 0.0879
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 2
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 2
+            }
+          },
+          "parent": {
+            "recall": 0.978261,
+            "all": 0.956522,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 2372.608696,
+              "p50": 2412.0,
+              "p95": 3452.1
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 18,
+              "p50": 17.0,
+              "p95": 25.8
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.276726,
+              "p50": 0.2591,
+              "p95": 0.39081
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "context_recovery": 3,
+              "retrieval_miss": 2
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 2
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 35,
+        "status": {
+          "ok": 35
+        },
+        "scored": 35,
+        "applicable": 35,
+        "docs": {
+          "top1": 1,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 1.0,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 35,
+            "recall": 0.728571,
+            "all": 0.542857,
+            "negative": 0
+          },
+          "dense": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "final": {
+            "n": 35,
+            "recall": 0.914286,
+            "all": 0.828571,
+            "negative": 0
+          },
+          "merged": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          },
+          "union": {
+            "n": 35,
+            "recall": 0.928571,
+            "all": 0.857143,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 35,
+            "mean": 1.47876,
+            "p50": 1.4287,
+            "p95": 2.04209
+          },
+          "context": {
+            "n": 35,
+            "mean": 0.049603,
+            "p50": 0.0457,
+            "p95": 0.07016
+          },
+          "dense": {
+            "n": 35,
+            "mean": 7.309471,
+            "p50": 6.7806,
+            "p95": 10.84827
+          },
+          "merge": {
+            "n": 35,
+            "mean": 0.028551,
+            "p50": 0.0212,
+            "p95": 0.03838
+          },
+          "rerank": {
+            "n": 35,
+            "mean": 353.28842,
+            "p50": 349.5065,
+            "p95": 448.96982
+          },
+          "retrieval": {
+            "n": 35,
+            "mean": 362.42788,
+            "p50": 357.4902,
+            "p95": 461.0319
+          },
+          "rrf": {
+            "n": 35,
+            "mean": 0.030314,
+            "p50": 0.0277,
+            "p95": 0.03865
+          },
+          "total": {
+            "n": 35,
+            "mean": 362.50664,
+            "p50": 357.5686,
+            "p95": 461.09482
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.914286,
+            "all": 0.828571,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 35,
+              "mean": 623.657143,
+              "p50": 624.0,
+              "p95": 649.3
+            },
+            "pieces": {
+              "n": 35,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 35,
+              "mean": 0.049603,
+              "p50": 0.0457,
+              "p95": 0.07016
+            },
+            "loss": {
+              "retrieval_miss": 5,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 5,
+              "ranking_loss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 35,
+              "mean": 2149.857143,
+              "p50": 2218.0,
+              "p95": 3007.5
+            },
+            "pieces": {
+              "n": 35,
+              "mean": 17.228571,
+              "p50": 18.0,
+              "p95": 24.0
+            },
+            "ms": {
+              "n": 35,
+              "mean": 0.232611,
+              "p50": 0.2117,
+              "p95": 0.40362
+            },
+            "loss": {
+              "retrieval_miss": 5,
+              "context_recovery": 6,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 5,
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 13,
+        "status": {
+          "ok": 13
+        },
+        "scored": 13,
+        "applicable": 13,
+        "docs": {
+          "top1": 0.846154,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.903846,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 6
+          },
+          "dense": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 9
+          },
+          "final": {
+            "n": 13,
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 6
+          },
+          "merged": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 7
+          },
+          "reranked": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 7
+          },
+          "rrf": {
+            "n": 13,
+            "recall": 0.923077,
+            "all": 0.923077,
+            "negative": 7
+          },
+          "union": {
+            "n": 13,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 10
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 13,
+            "mean": 1.545215,
+            "p50": 1.4709,
+            "p95": 2.11694
+          },
+          "context": {
+            "n": 13,
+            "mean": 0.049638,
+            "p50": 0.047,
+            "p95": 0.07052
+          },
+          "dense": {
+            "n": 13,
+            "mean": 8.644531,
+            "p50": 8.7513,
+            "p95": 10.88926
+          },
+          "merge": {
+            "n": 13,
+            "mean": 0.024346,
+            "p50": 0.0214,
+            "p95": 0.0348
+          },
+          "rerank": {
+            "n": 13,
+            "mean": 378.065731,
+            "p50": 383.839,
+            "p95": 438.06144
+          },
+          "retrieval": {
+            "n": 13,
+            "mean": 388.654938,
+            "p50": 395.4339,
+            "p95": 448.82882
+          },
+          "rrf": {
+            "n": 13,
+            "mean": 0.030408,
+            "p50": 0.0294,
+            "p95": 0.03826
+          },
+          "total": {
+            "n": 13,
+            "mean": 388.733269,
+            "p50": 395.5081,
+            "p95": 448.90382
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.846154,
+            "all": 0.846154,
+            "negative": 6,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 13,
+              "mean": 630.076923,
+              "p50": 628.0,
+              "p95": 651.2
+            },
+            "pieces": {
+              "n": 13,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 13,
+              "mean": 0.049638,
+              "p50": 0.047,
+              "p95": 0.07052
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "ranking_loss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 8,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 13,
+              "mean": 2339.153846,
+              "p50": 2229.0,
+              "p95": 3411.2
+            },
+            "pieces": {
+              "n": 13,
+              "mean": 18.692308,
+              "p50": 18.0,
+              "p95": 27.0
+            },
+            "ms": {
+              "n": 13,
+              "mean": 0.238531,
+              "p50": 0.2205,
+              "p95": 0.33834
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "context_recovery": 2,
+              "ranking_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "ranking_loss": 1
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 22,
+        "status": {
+          "ok": 22
+        },
+        "scored": 22,
+        "applicable": 22,
+        "docs": {
+          "top1": 0.954545,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.977273,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 22,
+            "recall": 0.863636,
+            "all": 0.863636,
+            "negative": 0
+          },
+          "dense": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "final": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "merged": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          },
+          "union": {
+            "n": 22,
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 22,
+            "mean": 1.130109,
+            "p50": 1.14965,
+            "p95": 1.37859
+          },
+          "context": {
+            "n": 22,
+            "mean": 0.044395,
+            "p50": 0.0436,
+            "p95": 0.04919
+          },
+          "dense": {
+            "n": 22,
+            "mean": 6.272359,
+            "p50": 5.8767,
+            "p95": 8.414455
+          },
+          "merge": {
+            "n": 22,
+            "mean": 0.023118,
+            "p50": 0.02145,
+            "p95": 0.034505
+          },
+          "rerank": {
+            "n": 22,
+            "mean": 323.982827,
+            "p50": 318.88685,
+            "p95": 422.685325
+          },
+          "retrieval": {
+            "n": 22,
+            "mean": 331.735745,
+            "p50": 327.11995,
+            "p95": 429.05436
+          },
+          "rrf": {
+            "n": 22,
+            "mean": 0.028573,
+            "p50": 0.02875,
+            "p95": 0.032245
+          },
+          "total": {
+            "n": 22,
+            "mean": 331.806391,
+            "p50": 327.1871,
+            "p95": 429.12472
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.954545,
+            "all": 0.954545,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 22,
+              "mean": 626.681818,
+              "p50": 622.5,
+              "p95": 665.8
+            },
+            "pieces": {
+              "n": 22,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 22,
+              "mean": 0.044395,
+              "p50": 0.0436,
+              "p95": 0.04919
+            },
+            "loss": {
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 22,
+              "mean": 2404.772727,
+              "p50": 2259.5,
+              "p95": 3398.95
+            },
+            "pieces": {
+              "n": 22,
+              "mean": 19.272727,
+              "p50": 18.0,
+              "p95": 26.85
+            },
+            "ms": {
+              "n": 22,
+              "mean": 0.218905,
+              "p50": 0.21325,
+              "p95": 0.28898
+            },
+            "loss": {
+              "retrieval_miss": 1,
+              "context_recovery": 1
+            },
+            "earliest": {
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "v2-test-D": {
+    "overall": {
+      "n": 200,
+      "status": {
+        "ok": 200
+      },
+      "scored": 200,
+      "applicable": 185,
+      "docs": {
+        "top1": 0.945946,
+        "any5": 1,
+        "all5": 0.978378,
+        "rr5": 0.967117,
+        "recall5": 0.989189
+      },
+      "stages": {
+        "bm25": {
+          "n": 200,
+          "recall": 0.764865,
+          "all": 0.691892,
+          "negative": 18
+        },
+        "dense": {
+          "n": 200,
+          "recall": 0.954054,
+          "all": 0.940541,
+          "negative": 18
+        },
+        "final": {
+          "n": 200,
+          "recall": 0.932432,
+          "all": 0.902703,
+          "negative": 15
+        },
+        "merged": {
+          "n": 200,
+          "recall": 0.940541,
+          "all": 0.918919,
+          "negative": 18
+        },
+        "reranked": {
+          "n": 200,
+          "recall": 0.940541,
+          "all": 0.918919,
+          "negative": 18
+        },
+        "rrf": {
+          "n": 200,
+          "recall": 0.940541,
+          "all": 0.918919,
+          "negative": 18
+        },
+        "union": {
+          "n": 200,
+          "recall": 0.981081,
+          "all": 0.972973,
+          "negative": 19
+        }
+      },
+      "ms": {
+        "bm25": {
+          "n": 200,
+          "mean": 1.371142,
+          "p50": 1.28625,
+          "p95": 2.085685
+        },
+        "context": {
+          "n": 200,
+          "mean": 0.052664,
+          "p50": 0.04875,
+          "p95": 0.08381
+        },
+        "dense": {
+          "n": 200,
+          "mean": 7.616153,
+          "p50": 7.0692,
+          "p95": 11.645355
+        },
+        "merge": {
+          "n": 200,
+          "mean": 0.026383,
+          "p50": 0.0232,
+          "p95": 0.042985
+        },
+        "rerank": {
+          "n": 200,
+          "mean": 342.681716,
+          "p50": 341.211,
+          "p95": 477.54311
+        },
+        "retrieval": {
+          "n": 200,
+          "mean": 352.061806,
+          "p50": 350.7342,
+          "p95": 490.027395
+        },
+        "rrf": {
+          "n": 200,
+          "mean": 0.034172,
+          "p50": 0.031,
+          "p95": 0.04675
+        },
+        "total": {
+          "n": 200,
+          "mean": 352.144073,
+          "p50": 350.83505,
+          "p95": 490.09828
+        }
+      },
+      "contexts": {
+        "chunk": {
+          "recall": 0.932432,
+          "all": 0.902703,
+          "negative": 15,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 200,
+            "mean": 615.9,
+            "p50": 613.0,
+            "p95": 645.2
+          },
+          "pieces": {
+            "n": 200,
+            "mean": 5,
+            "p50": 5.0,
+            "p95": 5.0
+          },
+          "ms": {
+            "n": 200,
+            "mean": 0.052664,
+            "p50": 0.04875,
+            "p95": 0.08381
+          },
+          "loss": {
+            "fusion_loss": 11,
+            "retrieval_miss": 5,
+            "ranking_loss": 3
+          },
+          "earliest": {
+            "fusion_loss": 10,
+            "retrieval_miss": 5,
+            "ranking_loss": 3
+          }
+        },
+        "parent": {
+          "recall": 0.989189,
+          "all": 0.978378,
+          "negative": 17,
+          "skipped_questions": 0,
+          "skipped_pieces": 0,
+          "chars": {
+            "n": 200,
+            "mean": 2253.885,
+            "p50": 2203.5,
+            "p95": 3515.2
+          },
+          "pieces": {
+            "n": 200,
+            "mean": 18.28,
+            "p50": 18.0,
+            "p95": 28.1
+          },
+          "ms": {
+            "n": 200,
+            "mean": 0.255578,
+            "p50": 0.2288,
+            "p95": 0.446025
+          },
+          "loss": {
+            "fusion_loss": 11,
+            "context_recovery": 15,
+            "retrieval_miss": 5,
+            "ranking_loss": 3
+          },
+          "earliest": {
+            "fusion_loss": 10,
+            "retrieval_miss": 5,
+            "ranking_loss": 3
+          }
+        }
+      }
+    },
+    "types": {
+      "boundary": {
+        "n": 23,
+        "status": {
+          "ok": 23
+        },
+        "scored": 23,
+        "applicable": 8,
+        "docs": {
+          "top1": 0.875,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.90625,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          },
+          "dense": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "final": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 23,
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0
+          },
+          "union": {
+            "n": 23,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 23,
+            "mean": 1.391109,
+            "p50": 1.2951,
+            "p95": 1.96746
+          },
+          "context": {
+            "n": 23,
+            "mean": 0.052243,
+            "p50": 0.0488,
+            "p95": 0.073
+          },
+          "dense": {
+            "n": 23,
+            "mean": 7.903191,
+            "p50": 7.2898,
+            "p95": 11.68156
+          },
+          "merge": {
+            "n": 23,
+            "mean": 0.025122,
+            "p50": 0.0226,
+            "p95": 0.03791
+          },
+          "rerank": {
+            "n": 23,
+            "mean": 345.747565,
+            "p50": 355.9931,
+            "p95": 440.64738
+          },
+          "retrieval": {
+            "n": 23,
+            "mean": 355.442043,
+            "p50": 363.8902,
+            "p95": 448.23434
+          },
+          "rrf": {
+            "n": 23,
+            "mean": 0.0331,
+            "p50": 0.0311,
+            "p95": 0.04341
+          },
+          "total": {
+            "n": 23,
+            "mean": 355.523983,
+            "p50": 363.9956,
+            "p95": 448.31266
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.875,
+            "all": 0.875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 618.086957,
+              "p50": 616.0,
+              "p95": 642.9
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.052243,
+              "p50": 0.0488,
+              "p95": 0.073
+            },
+            "loss": {
+              "fusion_loss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 23,
+              "mean": 2363.73913,
+              "p50": 2266.0,
+              "p95": 2974.1
+            },
+            "pieces": {
+              "n": 23,
+              "mean": 19.173913,
+              "p50": 18.0,
+              "p95": 24.0
+            },
+            "ms": {
+              "n": 23,
+              "mean": 0.252748,
+              "p50": 0.2486,
+              "p95": 0.40249
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "context_recovery": 1
+            },
+            "earliest": {
+              "fusion_loss": 1
+            }
+          }
+        }
+      },
+      "cross_document": {
+        "n": 36,
+        "status": {
+          "ok": 36
+        },
+        "scored": 36,
+        "applicable": 36,
+        "docs": {
+          "top1": 0.972222,
+          "any5": 1,
+          "all5": 0.888889,
+          "rr5": 0.986111,
+          "recall5": 0.944444
+        },
+        "stages": {
+          "bm25": {
+            "n": 36,
+            "recall": 0.75,
+            "all": 0.583333,
+            "negative": 0
+          },
+          "dense": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.861111,
+            "negative": 0
+          },
+          "final": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "merged": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 36,
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0
+          },
+          "union": {
+            "n": 36,
+            "recall": 0.958333,
+            "all": 0.916667,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 36,
+            "mean": 1.566358,
+            "p50": 1.4944,
+            "p95": 2.2122
+          },
+          "context": {
+            "n": 36,
+            "mean": 0.054686,
+            "p50": 0.05215,
+            "p95": 0.085475
+          },
+          "dense": {
+            "n": 36,
+            "mean": 7.695292,
+            "p50": 6.89185,
+            "p95": 11.973175
+          },
+          "merge": {
+            "n": 36,
+            "mean": 0.026175,
+            "p50": 0.0222,
+            "p95": 0.044825
+          },
+          "rerank": {
+            "n": 36,
+            "mean": 351.735122,
+            "p50": 336.2666,
+            "p95": 490.716875
+          },
+          "retrieval": {
+            "n": 36,
+            "mean": 361.37545,
+            "p50": 346.0837,
+            "p95": 503.5474
+          },
+          "rrf": {
+            "n": 36,
+            "mean": 0.034325,
+            "p50": 0.03105,
+            "p95": 0.045825
+          },
+          "total": {
+            "n": 36,
+            "mean": 361.460872,
+            "p50": 346.1547,
+            "p95": 503.632025
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.930556,
+            "all": 0.888889,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 36,
+              "mean": 612.083333,
+              "p50": 609.5,
+              "p95": 637.25
+            },
+            "pieces": {
+              "n": 36,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 36,
+              "mean": 0.054686,
+              "p50": 0.05215,
+              "p95": 0.085475
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 3
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "retrieval_miss": 3
+            }
+          },
+          "parent": {
+            "recall": 0.944444,
+            "all": 0.888889,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 36,
+              "mean": 2082.277778,
+              "p50": 2165.0,
+              "p95": 3158.75
+            },
+            "pieces": {
+              "n": 36,
+              "mean": 16.972222,
+              "p50": 18.0,
+              "p95": 25.5
+            },
+            "ms": {
+              "n": 36,
+              "mean": 0.263194,
+              "p50": 0.21185,
+              "p95": 0.449625
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 3,
+              "context_recovery": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "retrieval_miss": 3
+            }
+          }
+        }
+      },
+      "multi_clause": {
+        "n": 39,
+        "status": {
+          "ok": 39
+        },
+        "scored": 39,
+        "applicable": 39,
+        "docs": {
+          "top1": 0.948718,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.970085,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 39,
+            "recall": 0.75641,
+            "all": 0.564103,
+            "negative": 0
+          },
+          "dense": {
+            "n": 39,
+            "recall": 0.974359,
+            "all": 0.974359,
+            "negative": 0
+          },
+          "final": {
+            "n": 39,
+            "recall": 0.897436,
+            "all": 0.794872,
+            "negative": 0
+          },
+          "merged": {
+            "n": 39,
+            "recall": 0.935897,
+            "all": 0.871795,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 39,
+            "recall": 0.935897,
+            "all": 0.871795,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 39,
+            "recall": 0.935897,
+            "all": 0.871795,
+            "negative": 0
+          },
+          "union": {
+            "n": 39,
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 39,
+            "mean": 1.400531,
+            "p50": 1.2702,
+            "p95": 2.09025
+          },
+          "context": {
+            "n": 39,
+            "mean": 0.053415,
+            "p50": 0.0496,
+            "p95": 0.07924
+          },
+          "dense": {
+            "n": 39,
+            "mean": 7.8421,
+            "p50": 7.6278,
+            "p95": 11.06318
+          },
+          "merge": {
+            "n": 39,
+            "mean": 0.027364,
+            "p50": 0.0232,
+            "p95": 0.04326
+          },
+          "rerank": {
+            "n": 39,
+            "mean": 344.769856,
+            "p50": 345.7202,
+            "p95": 499.65642
+          },
+          "retrieval": {
+            "n": 39,
+            "mean": 354.409685,
+            "p50": 355.0967,
+            "p95": 513.09875
+          },
+          "rrf": {
+            "n": 39,
+            "mean": 0.032264,
+            "p50": 0.0294,
+            "p95": 0.04467
+          },
+          "total": {
+            "n": 39,
+            "mean": 354.492405,
+            "p50": 355.2102,
+            "p95": 513.17477
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.897436,
+            "all": 0.794872,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 39,
+              "mean": 613.666667,
+              "p50": 612.0,
+              "p95": 641.1
+            },
+            "pieces": {
+              "n": 39,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 39,
+              "mean": 0.053415,
+              "p50": 0.0496,
+              "p95": 0.07924
+            },
+            "loss": {
+              "fusion_loss": 5,
+              "ranking_loss": 3
+            },
+            "earliest": {
+              "fusion_loss": 5,
+              "ranking_loss": 3
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 39,
+              "mean": 2190.589744,
+              "p50": 2209.0,
+              "p95": 2986.9
+            },
+            "pieces": {
+              "n": 39,
+              "mean": 17.794872,
+              "p50": 18.0,
+              "p95": 24.0
+            },
+            "ms": {
+              "n": 39,
+              "mean": 0.246721,
+              "p50": 0.2339,
+              "p95": 0.44691
+            },
+            "loss": {
+              "fusion_loss": 5,
+              "context_recovery": 8,
+              "ranking_loss": 3
+            },
+            "earliest": {
+              "fusion_loss": 5,
+              "ranking_loss": 3
+            }
+          }
+        }
+      },
+      "scope": {
+        "n": 38,
+        "status": {
+          "ok": 38
+        },
+        "scored": 38,
+        "applicable": 38,
+        "docs": {
+          "top1": 0.868421,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.921053,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 38,
+            "recall": 0.763158,
+            "all": 0.763158,
+            "negative": 18
+          },
+          "dense": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "final": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 15
+          },
+          "merged": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "reranked": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "rrf": {
+            "n": 38,
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 18
+          },
+          "union": {
+            "n": 38,
+            "recall": 0.973684,
+            "all": 0.973684,
+            "negative": 19
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 38,
+            "mean": 1.483516,
+            "p50": 1.4297,
+            "p95": 2.15859
+          },
+          "context": {
+            "n": 38,
+            "mean": 0.052258,
+            "p50": 0.04805,
+            "p95": 0.081735
+          },
+          "dense": {
+            "n": 38,
+            "mean": 7.516724,
+            "p50": 6.7496,
+            "p95": 11.819725
+          },
+          "merge": {
+            "n": 38,
+            "mean": 0.029124,
+            "p50": 0.0235,
+            "p95": 0.044915
+          },
+          "rerank": {
+            "n": 38,
+            "mean": 341.869474,
+            "p50": 343.0756,
+            "p95": 458.61062
+          },
+          "retrieval": {
+            "n": 38,
+            "mean": 351.285671,
+            "p50": 351.7426,
+            "p95": 468.114635
+          },
+          "rrf": {
+            "n": 38,
+            "mean": 0.038634,
+            "p50": 0.03195,
+            "p95": 0.058665
+          },
+          "total": {
+            "n": 38,
+            "mean": 351.367889,
+            "p50": 351.8134,
+            "p95": 468.22492
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.921053,
+            "all": 0.921053,
+            "negative": 15,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 38,
+              "mean": 617.5,
+              "p50": 614.0,
+              "p95": 641.25
+            },
+            "pieces": {
+              "n": 38,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 38,
+              "mean": 0.052258,
+              "p50": 0.04805,
+              "p95": 0.081735
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 17,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 38,
+              "mean": 2303.947368,
+              "p50": 2206.0,
+              "p95": 3686.05
+            },
+            "pieces": {
+              "n": 38,
+              "mean": 18.631579,
+              "p50": 18.0,
+              "p95": 30.0
+            },
+            "ms": {
+              "n": 38,
+              "mean": 0.2513,
+              "p50": 0.2189,
+              "p95": 0.4067
+            },
+            "loss": {
+              "fusion_loss": 2,
+              "context_recovery": 3,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "fusion_loss": 2,
+              "retrieval_miss": 1
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 64,
+        "status": {
+          "ok": 64
+        },
+        "scored": 64,
+        "applicable": 64,
+        "docs": {
+          "top1": 0.984375,
+          "any5": 1,
+          "all5": 1,
+          "rr5": 0.989583,
+          "recall5": 1.0
+        },
+        "stages": {
+          "bm25": {
+            "n": 64,
+            "recall": 0.75,
+            "all": 0.75,
+            "negative": 0
+          },
+          "dense": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          },
+          "final": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "merged": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "reranked": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "rrf": {
+            "n": 64,
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0
+          },
+          "union": {
+            "n": 64,
+            "recall": 0.984375,
+            "all": 0.984375,
+            "negative": 0
+          }
+        },
+        "ms": {
+          "bm25": {
+            "n": 64,
+            "mean": 1.169525,
+            "p50": 1.063,
+            "p95": 1.820005
+          },
+          "context": {
+            "n": 64,
+            "mean": 0.051462,
+            "p50": 0.0476,
+            "p95": 0.07518
+          },
+          "dense": {
+            "n": 64,
+            "mean": 7.389831,
+            "p50": 7.1088,
+            "p95": 10.249205
+          },
+          "merge": {
+            "n": 64,
+            "mean": 0.024727,
+            "p50": 0.02315,
+            "p95": 0.039935
+          },
+          "rerank": {
+            "n": 64,
+            "mean": 335.697192,
+            "p50": 316.37365,
+            "p95": 471.22638
+          },
+          "retrieval": {
+            "n": 64,
+            "mean": 344.638198,
+            "p50": 324.7093,
+            "p95": 479.01449
+          },
+          "rrf": {
+            "n": 64,
+            "mean": 0.032986,
+            "p50": 0.03155,
+            "p95": 0.04271
+          },
+          "total": {
+            "n": 64,
+            "mean": 344.718562,
+            "p50": 324.78435,
+            "p95": 479.105375
+          }
+        },
+        "contexts": {
+          "chunk": {
+            "recall": 0.96875,
+            "all": 0.96875,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 64,
+              "mean": 617.671875,
+              "p50": 614.0,
+              "p95": 649.0
+            },
+            "pieces": {
+              "n": 64,
+              "mean": 5,
+              "p50": 5.0,
+              "p95": 5.0
+            },
+            "ms": {
+              "n": 64,
+              "mean": 0.051462,
+              "p50": 0.0476,
+              "p95": 0.07518
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "retrieval_miss": 1
+            }
+          },
+          "parent": {
+            "recall": 1.0,
+            "all": 1,
+            "negative": 0,
+            "skipped_questions": 0,
+            "skipped_pieces": 0,
+            "chars": {
+              "n": 64,
+              "mean": 2319.78125,
+              "p50": 2227.0,
+              "p95": 3598.4
+            },
+            "pieces": {
+              "n": 64,
+              "mean": 18.78125,
+              "p50": 18.0,
+              "p95": 29.7
+            },
+            "ms": {
+              "n": 64,
+              "mean": 0.260248,
+              "p50": 0.2294,
+              "p95": 0.443955
+            },
+            "loss": {
+              "fusion_loss": 1,
+              "context_recovery": 2,
+              "retrieval_miss": 1
+            },
+            "earliest": {
+              "fusion_loss": 1,
+              "retrieval_miss": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

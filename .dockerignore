@@ -6,6 +6,9 @@
 !knowledge/
 !knowledge/*.md
 !knowledge/LICENSE
+!knowledge_expanded/
+!knowledge_expanded/*.md
+!knowledge_expanded/LICENSE
 !frontend/
 !frontend/src/
 !frontend/src/**

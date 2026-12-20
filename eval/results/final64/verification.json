@@ -1,0 +1,43 @@
+{
+  "mode": "offline",
+  "paid_requests": 0,
+  "history_sha_matches": 36,
+  "git_diff_check": "passed",
+  "credentials_scan": "no matching tracked or deliverable credentials found; pattern scan only",
+  "python": {
+    "baseline": 337,
+    "added": 20,
+    "passed": 357
+  },
+  "frontend": {
+    "vitest": 12,
+    "tsc": true,
+    "vite": true
+  },
+  "ruff": {
+    "check": true,
+    "format": 335
+  },
+  "pip_check": true,
+  "browser": {
+    "mode": "Chrome via Playwright CLI, full stack",
+    "invalid_login": "visible alert",
+    "history": "executed card and order state restored",
+    "citation": "return_policy_2f2e66b9_02",
+    "followup": "ceramic retention extract only",
+    "declined": "ORD10002",
+    "returns_after_decline": 0,
+    "receipt_counts": {
+      "executed": 1,
+      "rejected": 1
+    }
+  },
+  "docker": {
+    "engine": "29.10.2",
+    "compose": "5.8.1",
+    "build": "initial dependency image built locally, both final Compose builds used PYTHON_DEPS=adaptive64-check:local",
+    "additional_download": "cancelled redundant cold dependency build after 16 min",
+    "full_app_data_empty": true,
+    "containers_networks_volumes_remaining": 0
+  }
+}

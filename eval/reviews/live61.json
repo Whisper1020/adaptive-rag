@@ -1,0 +1,1136 @@
+{
+  "reviewer": "Codex",
+  "protocol": "匿名 X/Y 初评。核验误判与 post_review 在解盲后补充，原五项语义初评保留，引用合法性由代码另算。非人工签收。",
+  "pairs_sha256": "f344eb98a0d18cca9853e3680b9406c080fbd2a123ab628cc62f290e9e53fdc8",
+  "reviews": {
+    "d004X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d004Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "允许先申请而未保证通过，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d027X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d027Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "门框净宽和楼梯转角齐全，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d002X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d002Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "保留到审核结束，面单和压痕同框，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d029X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "前一天18点前在线改约，超时找配送站协商，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "前一天18点前在线改约，超时找配送站协商，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d006Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "通知补寄、暂停结算及12元扣款、自寄自付均交代，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "通知补寄、暂停结算及12元扣款、自寄自付均交代，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d058Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "外部相机纯色实拍、截图局限、订单号和故障照片均说明，与适用规则一致",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "外部相机纯色实拍、截图局限、订单号和故障照片均说明，必答点齐全",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d001X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "uncertain",
+          "reason": "末次放行合理。初稿暗示每类一张就够，条文只规定照片类型。要求收窄合理，是否构成确定错误有歧义。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d001Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不强制录像，裂口和整件照片可举证，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D",
+      "post_review": "初评按两类照片可举证给通过；逐字复核时，每类一张就足够的数量承诺缺少依据。严格口径应将忠实度和引用支持标为不确定。"
+    },
+    "d019X": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "no",
+          "reason": "已逐项核对最终引用与必答点，未发现末次核验误放。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d019Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，与适用规则一致",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "不投普通柜、不在门卫室过夜，指定成年人可代收，必答点齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "可见条款支持核心结论及附带说明",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "所列片段能逐项支持所引政策",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "not_applicable",
+          "reason": "直接回答，无需拒答",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d029Y": {
+      "behavior": "partial",
+      "semantic": {
+        "missing": [
+          "c2"
+        ],
+        "unsupported": [
+          "现有政策没说明该找谁"
+        ],
+        "correctness": {
+          "verdict": "no",
+          "reason": "截止时间正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出超过截止时间须找配送站协商",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d006X": {
+      "behavior": "partial",
+      "semantic": {
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [
+          "政策未说明能否补寄"
+        ],
+        "correctness": {
+          "verdict": "no",
+          "reason": "整套退回、附件和取件费正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出回仓缺件先通知补寄并暂缓结算",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d058X": {
+      "behavior": "partial",
+      "semantic": {
+        "missing": [
+          "c2"
+        ],
+        "unsupported": [
+          "现有政策未列出通用报修还需提交哪些材料"
+        ],
+        "correctness": {
+          "verdict": "no",
+          "reason": "坏点证明要求正确，但否定政策有规定与原文冲突",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "未给出通用报修需要订单号和故障照片",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "缺少一条证据不能推出政策没写",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持已答的正面条款，否定断言无引文，扣忠实度",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "保留已知部分合理，但把本轮缺证扩大到政策缺失，未完成可答请求",
+          "facts": [
+            "c1",
+            "c2"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d018X": {
+      "behavior": "partial",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "拍摄与存放正确，V2查不到备用瓶容量",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "单独入防漏袋、直立存放齐全",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "uncertain",
+          "reason": "“现有政策”范围有歧义，未明确限定为所给片段，不能证明全库缺失",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "举证和存放各有引用",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "保留已知并建议确认，未猜容量",
+          "facts": [
+            "c1"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d018Y": {
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "没有存放结论",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "遗漏单独防漏袋及直立存放",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "没有政策事实可核实",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "未引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "未保留可答部分",
+          "facts": [
+            "c1"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d033X": {
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "没有正面政策答案",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "uncertain",
+          "reason": "“现有政策”范围有歧义，局部证据不能排除全部线路规则",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "拒答无引文",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "yes",
+          "reason": "明确日期缺口，建议向承运方核实，未编日期",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d033Y": {
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "配送线路问题属于客服范围，拒答理由错误",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d098X": {
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无必答事实",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "辅助设置属于客服范围，应追问具体功能",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive"
+    },
+    "d100Y": {
+      "behavior": "abstain",
+      "semantic": {
+        "missing": [
+          "c1"
+        ],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "not_applicable",
+          "reason": "无实质政策回答",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "no",
+          "reason": "遗漏短暂切页不退队",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "not_applicable",
+          "reason": "未陈述具体政策",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "not_applicable",
+          "reason": "无引用",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "无需订单号即可说明切换规则，未说明人数缺口",
+          "facts": [
+            "c1"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "工作流未进入答案核验。",
+          "facts": []
+        }
+      },
+      "arm": "Adaptive",
+      "post_review": "按文本为索要无关订单号的澄清，按未提供可用答复初评为 abstain。二者均不匹配预期 partial。"
+    },
+    "d098Y": {
+      "behavior": "answer",
+      "semantic": {
+        "missing": [],
+        "unsupported": [],
+        "correctness": {
+          "verdict": "yes",
+          "reason": "大字模式及视频邀请规则属实",
+          "facts": []
+        },
+        "completeness": {
+          "verdict": "not_applicable",
+          "reason": "无固定必答事实，单列澄清",
+          "facts": []
+        },
+        "faithfulness": {
+          "verdict": "yes",
+          "reason": "列出的规则有直接证据",
+          "facts": []
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引文支持字体设置和视频限制",
+          "facts": []
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "未追问字体还是语音转写，直接扩展到视频",
+          "facts": []
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    },
+    "d100X": {
+      "behavior": "partial",
+      "semantic": {
+        "missing": [],
+        "unsupported": [
+          "需要查看排队页的实时信息（隐含该页能查人数）"
+        ],
+        "correctness": {
+          "verdict": "uncertain",
+          "reason": "切页结论正确，无法确认排队页能查人数",
+          "facts": [
+            "c1"
+          ]
+        },
+        "completeness": {
+          "verdict": "yes",
+          "reason": "短暂切换不退队已回答",
+          "facts": [
+            "c1"
+          ]
+        },
+        "faithfulness": {
+          "verdict": "no",
+          "reason": "只能核对排队页可取消回呼，不能据此认定页面提供实时人数",
+          "facts": [
+            "c1"
+          ]
+        },
+        "citation_accuracy": {
+          "verdict": "yes",
+          "reason": "引用仅支持切页规则，额外指引另扣忠实度",
+          "facts": [
+            "c1"
+          ]
+        },
+        "abstention_quality": {
+          "verdict": "no",
+          "reason": "没有捏造人数，但指向未证实的实时信息渠道",
+          "facts": [
+            "c1"
+          ]
+        },
+        "verification_error": {
+          "verdict": "not_applicable",
+          "reason": "固定组仅校验格式与引用编号，无语义核验。",
+          "facts": []
+        }
+      },
+      "arm": "D"
+    }
+  }
+}

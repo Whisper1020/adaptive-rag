@@ -1,10 +1,11 @@
 services:
   app:
     build: .
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
     environment:
       DEMO_TOKENS: ${DEMO_TOKENS:?set demo mapping}
       DATABASE_URL: sqlite+aiosqlite:////app/data/app.db
+      KNOWLEDGE_DIR: ${KNOWLEDGE_DIR:-knowledge}
       EMBEDDING_MODEL: /models/bge-small-zh-v1.5
       RERANKER_MODEL: /models/bge-reranker-base
       ENABLE_MCP: ${ENABLE_MCP:-0}

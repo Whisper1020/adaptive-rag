@@ -1,3 +1,4 @@
+ARG PYTHON_DEPS=dependencies
 FROM node:24-bookworm-slim AS ui
 WORKDIR /ui
 COPY frontend/package*.json ./
@@ -5,14 +6,23 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim-bookworm AS dependencies
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=3
 WORKDIR /app
 RUN useradd -m -u 10001 desk && mkdir /app/data && chown desk:desk /app/data
+COPY pyproject.toml ./
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 && \
+    python -c "import tomllib; p=tomllib.load(open('pyproject.toml','rb'))['project']; print(*p['dependencies'], *p['optional-dependencies']['bge'], sep='\n')" > /tmp/requirements.txt && \
+    pip install --no-cache-dir -r /tmp/requirements.txt
+
+FROM ${PYTHON_DEPS}
+USER root
+WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 && pip install --no-cache-dir ".[bge]"
+RUN pip install --no-cache-dir --force-reinstall --no-deps . && pip check
 COPY knowledge ./knowledge
+COPY knowledge_expanded ./knowledge_expanded
 COPY --from=ui /ui/dist ./frontend/dist
 USER desk
 EXPOSE 8000

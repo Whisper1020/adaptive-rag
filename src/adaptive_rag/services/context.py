@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass
 
+from ..agents.intent import support_question
 from ..guardrails.injection import guardrail
 from ..tools.permissions import ORDER
 
@@ -79,7 +80,7 @@ class ModelContext:
             return q, "如需确认或拒绝操作，请使用对应的操作卡片。"
         if len(set(ORDER.findall(q.upper()))) > 1:
             return q, "一次请指定一个订单号，我再为你核对。"
-        if ORDER.search(q) or PRODUCT.search(q):
+        if ORDER.search(q) or PRODUCT.search(q) or support_question(q):
             return q, None
         # A conditional policy question may stand alone even after an order lookup.
         if POLICY.search(q) and not REFERENCE.search(q):

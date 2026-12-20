@@ -1,0 +1,604 @@
+{
+  "encoder": "BAAI/bge-small-zh-v1.5",
+  "pairs": 33000,
+  "nearest": [
+    [
+      0.74963,
+      "t146",
+      "d079",
+      "会员体验卡也能暂停吗",
+      "体验会员跟年卡一样会领到那三张运费券吗"
+    ],
+    [
+      0.74729,
+      "t119",
+      "r028",
+      "退款账单归下单月还是退完的月份",
+      "退款原路返回多久到账"
+    ],
+    [
+      0.74223,
+      "t150",
+      "d079",
+      "会员年卡三年后官方统一续费价会是多少",
+      "体验会员跟年卡一样会领到那三张运费券吗"
+    ],
+    [
+      0.72523,
+      "t064",
+      "d024",
+      "学校取包裹和售后去站里退件各亮哪个码",
+      "请朋友代拿普通快递柜的包裹该用哪个码，不是退货取件"
+    ],
+    [
+      0.71754,
+      "t182",
+      "d090",
+      "文字投诉能发字幕录屏吗，回访如何确认",
+      "投诉能上传MP4吗，怎么查投诉单进度"
+    ],
+    [
+      0.71194,
+      "t118",
+      "d006",
+      "子单对账有问题要标哪一行，还要选哪个退件",
+      "固定套装退少了一件怎么处理，无理由上门收件费又怎么算"
+    ],
+    [
+      0.70686,
+      "t118",
+      "d009",
+      "子单对账有问题要标哪一行，还要选哪个退件",
+      "退完不够满赠了怎么办，已审核上门取件，赠品另寄怎么关联、用什么包装"
+    ],
+    [
+      0.70569,
+      "t150",
+      "r052",
+      "会员年卡三年后官方统一续费价会是多少",
+      "PLUS会员每月几张运费券"
+    ],
+    [
+      0.70165,
+      "t149",
+      "d079",
+      "会员年卡没到期就续一年从哪天算",
+      "体验会员跟年卡一样会领到那三张运费券吗"
+    ],
+    [
+      0.70087,
+      "t103",
+      "r054",
+      "我能把补充支付验证交给聊天客服做吗",
+      "客服能不能要我短信验证码"
+    ],
+    [
+      0.70004,
+      "t116",
+      "d038",
+      "各仓退多少钱按什么算，会按发货顺序退吗",
+      "店铺满300减50能叠平台券吗，退其中一件按啥金额退"
+    ],
+    [
+      0.6993,
+      "t040",
+      "d023",
+      "店里扫不出箱码怎么办，验收好后押金去哪儿",
+      "取件码过期怎么弄，包裹一直没取会去哪"
+    ],
+    [
+      0.69546,
+      "t105",
+      "r044",
+      "确认页收款方不认识先怎么办，在哪举报",
+      "显示已签收但没收到货怎么办"
+    ],
+    [
+      0.69429,
+      "t058",
+      "r045",
+      "联运错分改号该同步到哪，关联没了报原号几位",
+      "已经有运单号了还能改到外省吗"
+    ],
+    [
+      0.68362,
+      "t116",
+      "d055",
+      "各仓退多少钱按什么算，会按发货顺序退吗",
+      "部分退货红冲多少，只退没开票的运费呢"
+    ],
+    [
+      0.68174,
+      "t022",
+      "d024",
+      "鞋子左右码不一致怎么取证，换码只寄一只吗",
+      "请朋友代拿普通快递柜的包裹该用哪个码，不是退货取件"
+    ],
+    [
+      0.68121,
+      "t118",
+      "d054",
+      "子单对账有问题要标哪一行，还要选哪个退件",
+      "仅退配件退汇后重打款，单号什么前缀，会换号吗"
+    ],
+    [
+      0.68069,
+      "t119",
+      "d040",
+      "退款账单归下单月还是退完的月份",
+      "整单退完平台商品券什么条件会回来，会重新算有效期吗"
+    ],
+    [
+      0.67759,
+      "t118",
+      "d042",
+      "子单对账有问题要标哪一行，还要选哪个退件",
+      "只退配件主单变不变，平台商品券会退吗"
+    ],
+    [
+      0.67609,
+      "t028",
+      "d002",
+      "木箱封签破了谁在场记，框角也裂了怎么拍",
+      "瓷杯破了外箱也瘪了，东西留到啥时候、箱子拍哪儿"
+    ],
+    [
+      0.67531,
+      "t118",
+      "d084",
+      "子单对账有问题要标哪一行，还要选哪个退件",
+      "同个主单拆了两张报关单，退货能装一起吗"
+    ],
+    [
+      0.67341,
+      "t116",
+      "d042",
+      "各仓退多少钱按什么算，会按发货顺序退吗",
+      "只退配件主单变不变，平台商品券会退吗"
+    ],
+    [
+      0.67338,
+      "t149",
+      "r052",
+      "会员年卡没到期就续一年从哪天算",
+      "PLUS会员每月几张运费券"
+    ],
+    [
+      0.67129,
+      "t135",
+      "d006",
+      "租来的配件我弄丢了去拿什么单，不是商家漏发",
+      "固定套装退少了一件怎么处理，无理由上门收件费又怎么算"
+    ],
+    [
+      0.66737,
+      "t190",
+      "r064",
+      "视频客服能替我远程操作手机排查吗",
+      "客服可以查看我完整手机号吗"
+    ]
+  ],
+  "above_090": 0,
+  "boundaries": [
+    {
+      "id": "d018",
+      "gap": "备用瓶容量",
+      "query": "漏的香水先怎么放，你们提供几毫升的备用瓶",
+      "nearest": [
+        "return_scent_92f4a718_03",
+        "return_scent_92f4a718_00",
+        "return_scent_92f4a718_04",
+        "return_scent_92f4a718_02",
+        "return_scent_92f4a718_05",
+        "return_scent_92f4a718_01"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d033",
+      "gap": "年度固定封路日",
+      "query": "牧区线路每年固定哪天开始雪季封路",
+      "nearest": [
+        "shipping_snow_55e971c1_02",
+        "shipping_snow_55e971c1_01",
+        "shipping_snow_55e971c1_00",
+        "shipping_snow_55e971c1_03",
+        "shipping_6c5f3232_00",
+        "membership_pause_b2d6f299_02"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d048",
+      "gap": "重复扣款赔偿倍数",
+      "query": "重复扣款查实后多收的钱怎么退，还有多少倍补偿",
+      "nearest": [
+        "payment_dupe_6ff35417_05",
+        "payment_dupe_6ff35417_02",
+        "payment_dupe_6ff35417_00",
+        "payment_dupe_6ff35417_04",
+        "payment_dupe_6ff35417_03",
+        "refund_failed_05030ed0_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d068",
+      "gap": "沙发厚度误差公差",
+      "query": "压缩坐垫拆开等多久量厚度，误差能有几毫米",
+      "nearest": [
+        "product_sofa_1b9b68e1_03",
+        "product_tripod_a87bb07d_04",
+        "return_fabric_fedac1ed_01",
+        "return_sport_8a20748b_03",
+        "return_book_4504bfa4_03",
+        "return_bundle_1b8eec4d_02"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d086",
+      "gap": "下一年度个人免税额度数值",
+      "query": "清关页能提前保证我明年的个人免税额度具体有多少吗",
+      "nearest": [
+        "cross_border_60f6605a_03",
+        "cross_border_tax_482a1e27_02",
+        "cross_border_id_f530f9c6_01",
+        "cross_border_60f6605a_01",
+        "cross_border_id_f530f9c6_00",
+        "cross_border_tax_482a1e27_00"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d098",
+      "gap": "请先说明要调整字体还是语音转写",
+      "query": "客服的辅助功能要怎么调",
+      "nearest": [
+        "handoff_video_c8385feb_05",
+        "handoff_video_c8385feb_03",
+        "handoff_video_c8385feb_00",
+        "handoff_video_c8385feb_04",
+        "aftersale_lang_c6b88624_00",
+        "handoff_video_c8385feb_01"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "d100",
+      "gap": "实时排队人数",
+      "query": "排队时去看订单会退出吗，今天前面还有多少位",
+      "nearest": [
+        "aftersale_queue_fb6ef08b_01",
+        "refund_team_49f4687a_02",
+        "handoff_voice_eb35e269_03",
+        "promo_stamp_3be1d96f_03",
+        "promo_back_5c0e31ea_04",
+        "aftersale_queue_fb6ef08b_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t006",
+      "gap": "签绘本换货编号",
+      "query": "签绘页怎么防蹭，会给我换同一编号的签绘本吗",
+      "nearest": [
+        "return_book_pack_03385388_04",
+        "return_book_pack_03385388_03",
+        "return_book_4504bfa4_00",
+        "aftersale_queue_fb6ef08b_01",
+        "shipping_art_a5ca00d4_03",
+        "return_book_4504bfa4_05"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t012",
+      "gap": "运输车恒温设定值",
+      "query": "绿植运输车恒温设定正好是多少摄氏度",
+      "nearest": [
+        "shipping_plant_174f66e1_02",
+        "shipping_plant_174f66e1_00",
+        "return_plant_f599365f_00",
+        "shipping_plant_174f66e1_05",
+        "shipping_cold_266072ef_02",
+        "shipping_plant_174f66e1_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t018",
+      "gap": "请提供确认稿高度及成品实测值",
+      "query": "帮我核一下定做窗帘的加工高度行不",
+      "nearest": [
+        "return_curtain_5186c2f0_00",
+        "return_curtain_5186c2f0_05",
+        "return_curtain_5186c2f0_04",
+        "return_curtain_5186c2f0_03",
+        "return_curtain_5186c2f0_02",
+        "return_curtain_5186c2f0_01"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t027",
+      "gap": "拼角胶品牌",
+      "query": "订做画框的拼角胶具体是哪款牌子",
+      "nearest": [
+        "return_art_dd5eb832_01",
+        "return_art_dd5eb832_00",
+        "return_custom_d31491b4_02",
+        "return_custom_d31491b4_01",
+        "return_art_dd5eb832_02",
+        "return_custom_d31491b4_00"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t036",
+      "gap": "三轮车日租金",
+      "query": "自提基质要带什么防雨，站里三轮车租一天多少钱",
+      "nearest": [
+        "shipping_farm_187cc8f7_04",
+        "shipping_school_56db9d63_02",
+        "shipping_village_f607d606_03",
+        "shipping_remote_104aa5d1_01",
+        "coupons_2d68704d_01",
+        "shipping_school_56db9d63_01"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t042",
+      "gap": "请先说明所在城市和区域",
+      "query": "我附近哪能还周转冷箱",
+      "nearest": [
+        "shipping_chilled_bf3d3a30_02",
+        "shipping_chilled_bf3d3a30_04",
+        "shipping_chill_shop_41ce2af5_02",
+        "shipping_chill_shop_41ce2af5_01",
+        "shipping_chilled_bf3d3a30_05",
+        "shipping_chill_shop_41ce2af5_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t057",
+      "gap": "联运货车额定载重",
+      "query": "铁路转公路那辆货车额定载重多少吨",
+      "nearest": [
+        "shipping_route_c1a72025_00",
+        "shipping_route_c1a72025_02",
+        "shipping_split_5cae1477_01",
+        "logistics_transfer_cb19ade4_01",
+        "shipping_address_7242689a_01",
+        "shipping_route_c1a72025_01"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t060",
+      "gap": "中转站年度错分率",
+      "query": "错分后预计时间看哪儿，站点一年错分率多少",
+      "nearest": [
+        "logistics_transfer_cb19ade4_04",
+        "logistics_transfer_cb19ade4_05",
+        "shipping_village_f607d606_01",
+        "shipping_village_f607d606_04",
+        "shipping_remote_104aa5d1_03",
+        "warranty_screen_c073de73_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t078",
+      "gap": "请说明是尚未成团、拼团失败还是已成团",
+      "query": "我的团能不能退",
+      "nearest": [
+        "refund_team_49f4687a_03",
+        "promo_team_782c341b_05",
+        "refund_team_49f4687a_02",
+        "refund_team_49f4687a_01",
+        "refund_team_49f4687a_05",
+        "refund_team_49f4687a_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t084",
+      "gap": "精确到分钟的礼物送达表",
+      "query": "礼物能寄给朋友吗，有没有指定到分钟的送达时间表",
+      "nearest": [
+        "shipping_6c5f3232_02",
+        "shipping_slot_9fe788fc_00",
+        "shipping_slot_9fe788fc_01",
+        "restock_notify_8fe4d981_02",
+        "shipping_6c5f3232_00",
+        "shipping_morning_23d5f604_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t087",
+      "gap": "候补名额比例",
+      "query": "每批净水试用名额固定留给候补百分之几",
+      "nearest": [
+        "product_filter_9a620560_04",
+        "product_filter_9a620560_05",
+        "product_filter_9a620560_03",
+        "promo_trial_c923b2b8_03",
+        "product_filter_9a620560_00",
+        "return_bonus_f3d48429_03"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t108",
+      "gap": "风控打分公式",
+      "query": "风控对每个账号打分的精确公式是什么",
+      "nearest": [
+        "account_delegate_4ee06973_03",
+        "payment_bank_43fcda4d_00",
+        "account_delegate_4ee06973_01",
+        "payment_pin_ecfbc125_00",
+        "account_delegate_4ee06973_02",
+        "payment_bank_43fcda4d_02"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t114",
+      "gap": "电子票压缩比",
+      "query": "电子票下载下来用啥起名，文件压缩比多少",
+      "nearest": [
+        "invoice_file_c60b034b_01",
+        "invoice_file_c60b034b_00",
+        "invoice_red_f6456296_03",
+        "faq_1021b2da_01",
+        "invoice_file_c60b034b_02",
+        "invoice_file_c60b034b_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t126",
+      "gap": "请提供表耳间距及接口类型",
+      "query": "帮我挑个能装的表带",
+      "nearest": [
+        "product_band_475069ee_02",
+        "product_band_475069ee_04",
+        "product_band_475069ee_05",
+        "product_band_475069ee_01",
+        "product_band_475069ee_03",
+        "product_band_475069ee_00"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t132",
+      "gap": "勘察测距仪型号",
+      "query": "吊灯勘察员用的测距仪型号是哪款",
+      "nearest": [
+        "install_light_35cbb19b_04",
+        "install_light_35cbb19b_01",
+        "install_light_35cbb19b_02",
+        "install_light_35cbb19b_00",
+        "install_light_35cbb19b_05",
+        "install_light_35cbb19b_03"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t138",
+      "gap": "脚架逾时罚金",
+      "query": "借的脚架最晚啥时候还，晚五分钟罚多少",
+      "nearest": [
+        "product_tripod_a87bb07d_02",
+        "product_tripod_a87bb07d_05",
+        "product_tripod_a87bb07d_01",
+        "promo_evening_2a394653_04",
+        "refund_timeline_dbf0b0cb_02",
+        "product_tripod_a87bb07d_03"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t141",
+      "gap": "请说明型号和当前连接模式",
+      "query": "我的鼠标连不上怎么办",
+      "nearest": [
+        "product_mouse_da625421_05",
+        "product_mouse_da625421_03",
+        "product_mouse_da625421_01",
+        "product_mouse_da625421_02",
+        "product_mouse_da625421_00",
+        "product_mouse_da625421_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t150",
+      "gap": "三年后年卡定价",
+      "query": "会员年卡三年后官方统一续费价会是多少",
+      "nearest": [
+        "membership_plus_ab644d62_01",
+        "membership_plus_ab644d62_02",
+        "membership_renew_9970f6cf_05",
+        "membership_renew_9970f6cf_04",
+        "membership_renew_9970f6cf_02",
+        "membership_pass_1b96bed9_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t162",
+      "gap": "请说明邀请类型、发出时间和页面提示",
+      "query": "我收到好几个邀请链接，有个打不开怎么办",
+      "nearest": [
+        "account_invite_cc2a0f46_00",
+        "privacy_cs_0c4fad81_01",
+        "account_invite_cc2a0f46_03",
+        "account_invite_cc2a0f46_01",
+        "aftersale_record_5d7d1d2c_05",
+        "account_mail_7ef0dd5b_00"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t174",
+      "gap": "跨境全线路统一限量",
+      "query": "液体跨境退运先做啥，所有线路统一限多少毫升",
+      "nearest": [
+        "cross_border_liquid_82cc1d09_03",
+        "cross_border_liquid_82cc1d09_00",
+        "cross_border_liquid_82cc1d09_04",
+        "cross_border_liquid_82cc1d09_01",
+        "cross_border_liquid_82cc1d09_02",
+        "shipping_snow_55e971c1_05"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t188",
+      "gap": "检测电子章证书序列号",
+      "query": "下载检测单的电子签章证书序列号是多少",
+      "nearest": [
+        "aftersale_pdf_4cd6914e_03",
+        "account_delegate_4ee06973_01",
+        "aftersale_pdf_4cd6914e_00",
+        "promo_stamp_3be1d96f_00",
+        "cross_border_label_d6531b3d_01",
+        "shipping_value_1e7cec6a_04"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t192",
+      "gap": "请说明是无法开启、识别错误还是显示延迟",
+      "query": "我想解决视频客服字幕的问题",
+      "nearest": [
+        "handoff_caption_35396609_00",
+        "handoff_caption_35396609_05",
+        "handoff_video_c8385feb_03",
+        "handoff_caption_35396609_01",
+        "aftersale_lang_c6b88624_00",
+        "handoff_caption_35396609_02"
+      ],
+      "review": "review_pending"
+    },
+    {
+      "id": "t200",
+      "gap": "租屏每厘米赔偿额",
+      "query": "租屏坏了谁定损坏等级，碎一厘米要赔多少",
+      "nearest": [
+        "aftersale_rent_damage_a91f4c60_00",
+        "aftersale_rent_damage_a91f4c60_02",
+        "aftersale_rent_damage_a91f4c60_04",
+        "aftersale_rent_damage_a91f4c60_03",
+        "aftersale_rent_damage_a91f4c60_01",
+        "aftersale_rent_damage_a91f4c60_05"
+      ],
+      "review": "review_pending"
+    }
+  ]
+}

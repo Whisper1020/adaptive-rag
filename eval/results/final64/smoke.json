@@ -1,0 +1,13 @@
+{
+  "test_queries": 0,
+  "dev": "d004",
+  "paid_requests": 0,
+  "mode": "real local BGE + ranker, LLM stub, synthetic usage",
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "calls": 6,
+  "anonymous_rows": 3
+}
