@@ -2,11 +2,14 @@ import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+from alembic import command
+from alembic.config import Config
 from sqlalchemy import URL, event, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
-from .models import Base, Order, OrderItem, Product, Refund
+from .models import Order, OrderItem, Product, Refund
 
 
 async def seed(s):
@@ -97,17 +100,39 @@ async def seed(s):
             )
 
 
+def upgrade(connection):
+    cfg = Config()
+    cfg.set_main_option(
+        "script_location",
+        str(Path(__file__).with_name("migrations")).replace("%", "%%"),
+    )
+    cfg.attributes["connection"] = connection
+    command.upgrade(cfg, "head")
+
+
 class Database:
     def __init__(self, path):
-        self.path = Path(path)
-        self.engine = create_async_engine(
-            URL.create("sqlite+aiosqlite", database=str(self.path)),
-            poolclass=NullPool,
-            connect_args={"timeout": 10},
+        self.url = (
+            make_url(str(path))
+            if "://" in str(path)
+            else URL.create("sqlite+aiosqlite", database=str(path))
         )
+        self.sqlite = self.url.drivername == "sqlite+aiosqlite"
+        if not self.sqlite and self.url.drivername != "postgresql+asyncpg":
+            raise ValueError("仅支持 sqlite+aiosqlite 或 postgresql+asyncpg")
+        self.path = Path(self.url.database) if self.sqlite else None
+        options = {"pool_pre_ping": True, "connect_args": {"timeout": 5}}
+        if self.sqlite:
+            options = {"connect_args": {"timeout": 10}}
+            if self.url.database != ":memory:":
+                options["poolclass"] = NullPool
+        self.engine = create_async_engine(self.url, **options)
         self.sessions = async_sessionmaker(self.engine, expire_on_commit=False)
         self.ready = False
         self.lock = asyncio.Lock()
+
+        if not self.sqlite:
+            return
 
         @event.listens_for(self.engine.sync_engine, "connect")
         def foreign_keys(conn, _):
@@ -119,19 +144,25 @@ class Database:
         async with self.lock:
             if self.ready:
                 return
-            self.path.parent.mkdir(parents=True, exist_ok=True)
+            if self.path:
+                self.path.parent.mkdir(parents=True, exist_ok=True)
             async with self.engine.begin() as conn:
-                await conn.exec_driver_sql("BEGIN IMMEDIATE")
-                await conn.run_sync(Base.metadata.create_all)
-            async with self.transaction() as session:
-                await seed(session)
+                if self.sqlite:
+                    await conn.exec_driver_sql("BEGIN IMMEDIATE")
+                else:
+                    await conn.execute(text("SELECT pg_advisory_xact_lock(57430251)"))
+                await conn.run_sync(upgrade)
+                async with self.sessions(bind=conn) as session:
+                    await seed(session)
+                    await session.commit()
             self.ready = True
 
     @asynccontextmanager
     async def transaction(self):
         async with self.sessions.begin() as session:
             # Reserve the writer slot before checking pending or idempotency rows.
-            await session.execute(text("BEGIN IMMEDIATE"))
+            if self.sqlite:
+                await session.execute(text("BEGIN IMMEDIATE"))
             yield session
 
     async def close(self):

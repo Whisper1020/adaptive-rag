@@ -1,0 +1,1 @@
+"""Forward-only application migrations."""

@@ -1,8 +1,12 @@
 import asyncio
+import os
+from uuid import uuid4
 
+import asyncpg
 import pytest
 import pytest_asyncio
 from sqlalchemy import func, select
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 
 from adaptive_rag.repositories.db import Database
@@ -33,8 +37,30 @@ ARGS = dict(order_id="ORD10003", reason="重复下单")
 
 @pytest_asyncio.fixture
 async def db(tmp_path):
-    async with Database(tmp_path / "test.sqlite") as db:
-        yield db
+    url = os.getenv("P5_TEST_POSTGRES")
+    if not url:
+        async with Database(tmp_path / "test.sqlite") as db:
+            yield db
+        return
+    # Explicit opt-in. Never run a business test on the supplied maintenance DB.
+    admin = make_url(url)
+    if admin.host not in {"127.0.0.1", "localhost"} or admin.database != "postgres":
+        raise ValueError("需要独立的本地 PostgreSQL 验收实例")
+    name = "test_" + uuid4().hex
+    conn = await asyncpg.connect(
+        admin.set(drivername="postgresql").render_as_string(hide_password=False)
+    )
+    try:
+        await conn.execute("CREATE DATABASE " + name)
+        try:
+            address = admin.set(database=name).render_as_string(hide_password=False)
+            async with Database(address) as db:
+                db.path = address
+                yield db
+        finally:
+            await conn.execute("DROP DATABASE " + name)
+    finally:
+        await conn.close()
 
 
 async def pending(db):

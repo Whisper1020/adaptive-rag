@@ -23,6 +23,7 @@ from ..retrieval.context import Context
 from ..retrieval.ingest import Corpus
 from ..retrieval.self_rag import SelfRAGLoop
 from ..schemas.answer import Answer
+from ..services.runtime import binding
 from .business import BusinessAgent
 from .intent import IntentClassifier
 from .router import AdaptiveRouter
@@ -76,6 +77,7 @@ class AdaptiveRAG:
         retriever: Retriever | None = None,
         scorer: PairScorer | None = None,
         retrieve_only: bool = False,
+        database: Database | None = None,
     ):
         self.settings = settings or Settings.adaptive()
         self.model = None if self.settings.offline else model
@@ -86,7 +88,7 @@ class AdaptiveRAG:
         self.classifier = IntentClassifier()
         self.router = AdaptiveRouter(self.settings.mcp_enabled)
         self.checker = FaithfulnessChecker()
-        self.database = Database(self.settings.business_db_path)
+        self.database = database or Database(self.settings.business_db_path)
         self.business = BusinessAgent(
             self.database, self.settings, corpus, self.retrieval, self.checker
         )
@@ -313,8 +315,16 @@ def build_graph(app: AdaptiveRAG):
             )
             if initial:
                 state = initial
+                if request := binding.get():
+                    initial["trace_id"] = request.identity.trace_id
+            if name == "agent" and (scope := binding.get()):
+                from dataclasses import replace
+
+                binding.set(replace(scope, private=True))
             calls = Calls(app.model)
             update = await task(state, calls)
+            if request := binding.get():
+                request.progress(name)
             ms = state["latency"].copy()
             ms[name] = ms.get(name, 0.0) + (perf_counter() - start) * 1000
             return (

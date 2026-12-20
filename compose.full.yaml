@@ -1,0 +1,49 @@
+services:
+  app:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://desk:${POSTGRES_PASSWORD:?use random hex}@db:5432/desk
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+    networks: [default, backend]
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: desk
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?use random hex}
+    volumes: [pg:/var/lib/postgresql/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "desk", "-d", "desk"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [vectors:/qdrant/storage]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/6333; printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+networks:
+  backend:
+    internal: true
+volumes:
+  pg:
+  vectors:

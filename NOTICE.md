@@ -12,4 +12,6 @@ Phase 3 参考同一版本的 `app/agents/`、`app/retrieval/adaptive.py`、`app
 
 Phase 4 参考同一版本 `app/tools/`、`app/repositories/`、`app/services/seed.py`、`app/services/chat_service.py`、`app/agents/nodes/` 和 `app/skills/` 的业务工具、演示商品与订单、规划执行和四类 Skill 设计。对照上游 `app/mcp/` 的仓库截单示例，客服时间以本仓库政策为准。自建实现使用本地 SQLite 持久化确认和审计，通过官方 Python SDK 进行标准 MCP stdio 通信。演示数据、脚本与模型输出仅用于[隔离验收](docs/phase4.md)。
 
+Phase 5 参考同一版本的 `app/asgi.py`、`app/api/`、`app/services/container.py`、`app/services/chat_service.py`、`app/memory/`、`app/infra/` 和 `app/observability/` 的分层及工程方向。在本仓库独立实现 FastAPI、React 工作台、核验后分段输出、摘要检查点、确认回执、双模式部署与监控。向量对照沿用上游 65 题，保存本地测得的排名和耗时，见 [Phase 5 报告](docs/phase5.md)。
+
 以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。

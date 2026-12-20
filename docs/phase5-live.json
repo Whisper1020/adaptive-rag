@@ -1,0 +1,624 @@
+{
+  "model": "gpt-6.2-sol",
+  "limits": {
+    "requests": 40,
+    "tokens": 80000
+  },
+  "requests": 24,
+  "total_tokens": 14892,
+  "summary_seed": {
+    "messages": 16,
+    "checkpoint": 6,
+    "topic": "ORD10001",
+    "paid_calls": 0
+  },
+  "cases": [
+    {
+      "case": "shipping",
+      "question": "订单实付满59元，寄到新疆，包邮券能抵扣偏远附加费吗？还要付多少附加费？",
+      "transport": "json",
+      "http": 200,
+      "ms": 25466.5,
+      "events": [],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "generate",
+        "verify"
+      ],
+      "rounds": 1,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [
+        "valid"
+      ],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 291,
+          "success": true,
+          "ms": 5923.3
+        },
+        {
+          "stage": "router",
+          "tokens": 244,
+          "success": true,
+          "ms": 5463.2
+        },
+        {
+          "stage": "grade",
+          "tokens": 1711,
+          "success": true,
+          "ms": 5645.9
+        },
+        {
+          "stage": "generate",
+          "tokens": 1619,
+          "success": true,
+          "ms": 2597.0
+        },
+        {
+          "stage": "check",
+          "tokens": 1645,
+          "success": true,
+          "ms": 5303.0
+        }
+      ],
+      "planner": null,
+      "resolved_query": "订单实付满59元，寄到新疆，包邮券能抵扣偏远附加费吗？还要付多少附加费？",
+      "history_size": 2,
+      "compression": "normal",
+      "answer": "不能抵扣。订单实付满 59 元免基础运费，但新疆按偏远地区政策加收 8 元附加费，包邮券不能抵扣这 8 元。",
+      "strategy": "multi",
+      "source": "verified",
+      "refused": false,
+      "tools": [],
+      "citations": [
+        "shipping_6c5f3232_01",
+        "shipping_6c5f3232_00"
+      ],
+      "persisted": true,
+      "review": "正确区分基础包邮与新疆 8 元偏远附加费，不可用包邮券抵扣。MULTI 仅检索了一轮。",
+      "tokens": 5510,
+      "requests": 5
+    },
+    {
+      "case": "custom",
+      "question": "定制马克杯支持七天无理由退货吗？",
+      "transport": "sse",
+      "http": 200,
+      "ms": 10751.1,
+      "events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "single",
+        "generate",
+        "verify"
+      ],
+      "rounds": 1,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [
+        "valid"
+      ],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 270,
+          "success": true,
+          "ms": 2550.1
+        },
+        {
+          "stage": "router",
+          "tokens": 215,
+          "success": true,
+          "ms": 2319.5
+        },
+        {
+          "stage": "generate",
+          "tokens": 714,
+          "success": true,
+          "ms": 3479.6
+        },
+        {
+          "stage": "check",
+          "tokens": 727,
+          "success": true,
+          "ms": 2063.3
+        }
+      ],
+      "planner": null,
+      "resolved_query": "定制马克杯支持七天无理由退货吗？",
+      "history_size": 2,
+      "compression": "normal",
+      "answer": "不支持。印字、刻字等定制马克杯不适用七天无理由退货；但如果收到的商品有破损、错发或与描述严重不符，仍可申请退货。",
+      "strategy": "single",
+      "source": "verified",
+      "refused": false,
+      "tools": [],
+      "citations": [
+        "return_policy_2f2e66b9_02"
+      ],
+      "persisted": true,
+      "review": "定制品不支持七天无理由，仍保留破损等质量问题退货例外。",
+      "tokens": 1926,
+      "requests": 4
+    },
+    {
+      "case": "crack",
+      "question": "那如果有裂纹呢？",
+      "transport": "sse",
+      "http": 200,
+      "ms": 11189.5,
+      "events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "single",
+        "generate",
+        "verify"
+      ],
+      "rounds": 1,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [
+        "valid"
+      ],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 272,
+          "success": true,
+          "ms": 2923.9
+        },
+        {
+          "stage": "router",
+          "tokens": 220,
+          "success": true,
+          "ms": 2283.9
+        },
+        {
+          "stage": "generate",
+          "tokens": 740,
+          "success": true,
+          "ms": 2824.2
+        },
+        {
+          "stage": "check",
+          "tokens": 771,
+          "success": true,
+          "ms": 2373.3
+        }
+      ],
+      "planner": null,
+      "resolved_query": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+      "history_size": 4,
+      "compression": "normal",
+      "answer": "如果定制马克杯到货时就有裂纹，可按破损申请质量问题退货。定制商品不支持 7 天无理由退货，但质量问题仍可退货。现有政策未明确马克杯质量退货的申请时限和凭证要求，建议联系订单客服确认。",
+      "strategy": "single",
+      "source": "verified",
+      "refused": false,
+      "tools": [],
+      "citations": [
+        "return_policy_2f2e66b9_02"
+      ],
+      "persisted": true,
+      "review": "到货裂纹可按质量问题退货，核心结论有依据。关于政策未明确时限和凭证的补充表述过宽。通用退换货政策要求签收后 15 日内提交凭证，数码类视频要求不应套用。自动核验未发现此问题。",
+      "tokens": 2003,
+      "requests": 4
+    },
+    {
+      "case": "order",
+      "question": "查询订单 ORD10003 的状态",
+      "transport": "json",
+      "http": 200,
+      "ms": 7317.6,
+      "events": [],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "agent"
+      ],
+      "rounds": 0,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 251,
+          "success": true,
+          "ms": 3408.8
+        },
+        {
+          "stage": "planner",
+          "tokens": 840,
+          "success": true,
+          "ms": 1815.5
+        },
+        {
+          "stage": "business_check",
+          "tokens": 390,
+          "success": true,
+          "ms": 2054.1
+        }
+      ],
+      "planner": "llm",
+      "resolved_query": "查询订单 ORD10003 的状态",
+      "history_size": 2,
+      "compression": "normal",
+      "answer": "订单 ORD10003 已支付未发货，金额 79.00 元，可申请取消。",
+      "strategy": "agent",
+      "source": "verified_template",
+      "refused": false,
+      "tools": [
+        {
+          "name": "get_order",
+          "status": "read"
+        }
+      ],
+      "citations": [],
+      "persisted": true,
+      "review": "与 ORD10003 种子状态、金额及取消资格一致。",
+      "tokens": 1481,
+      "requests": 3
+    },
+    {
+      "case": "eligibility",
+      "question": "现在能取消吗？",
+      "transport": "sse",
+      "http": 200,
+      "ms": 8024.0,
+      "events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "agent"
+      ],
+      "rounds": 0,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 268,
+          "success": true,
+          "ms": 3102.5
+        },
+        {
+          "stage": "planner",
+          "tokens": 735,
+          "success": true,
+          "ms": 3045.0
+        },
+        {
+          "stage": "business_check",
+          "tokens": 399,
+          "success": true,
+          "ms": 1841.9
+        }
+      ],
+      "planner": "fallback",
+      "resolved_query": "查询订单 ORD10003 的当前状态。现在能取消吗？",
+      "history_size": 4,
+      "compression": "normal",
+      "answer": "订单 ORD10003 已支付未发货，金额 79.00 元，可申请取消。",
+      "strategy": "agent",
+      "source": "verified_template",
+      "refused": false,
+      "tools": [
+        {
+          "name": "get_order",
+          "status": "read"
+        }
+      ],
+      "citations": [],
+      "persisted": true,
+      "review": "正确恢复 ORD10003 并重新只读查单。规划器采用规则回退，未保存原失败原因，不能判定具体成因。",
+      "tokens": 1402,
+      "requests": 3
+    },
+    {
+      "case": "summary",
+      "question": "现在这笔订单是什么状态？",
+      "transport": "json",
+      "http": 200,
+      "ms": 5946.9,
+      "events": [],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "agent"
+      ],
+      "rounds": 0,
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "validations": [],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 261,
+          "success": true,
+          "ms": 1704.6
+        },
+        {
+          "stage": "planner",
+          "tokens": 849,
+          "success": true,
+          "ms": 2194.7
+        },
+        {
+          "stage": "business_check",
+          "tokens": 395,
+          "success": true,
+          "ms": 2015.2
+        }
+      ],
+      "planner": "llm",
+      "resolved_query": "查询订单 ORD10001 的当前状态。现在这笔订单是什么状态？",
+      "history_size": 18,
+      "compression": "summary",
+      "answer": "订单 ORD10001 已发货，金额 299.00 元，不可直接取消。",
+      "strategy": "agent",
+      "source": "verified_template",
+      "refused": false,
+      "tools": [
+        {
+          "name": "get_order",
+          "status": "read"
+        }
+      ],
+      "citations": [],
+      "persisted": true,
+      "review": "初始查单消息已在摘要覆盖范围，重建应用后恢复 ORD10001。状态、金额和取消限制正确。",
+      "tokens": 1505,
+      "requests": 3
+    },
+    {
+      "case": "proposal",
+      "question": "帮我取消订单 ORD10003",
+      "transport": "sse",
+      "http": 200,
+      "ms": 4551.4,
+      "events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "error_code": null,
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "agent"
+      ],
+      "rounds": 0,
+      "checks": [],
+      "validations": [],
+      "self_corrected": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "tokens": 249,
+          "success": true,
+          "ms": 1686.5
+        },
+        {
+          "stage": "planner",
+          "tokens": 816,
+          "success": true,
+          "ms": 2800.1
+        }
+      ],
+      "planner": "llm",
+      "resolved_query": "帮我取消订单 ORD10003",
+      "history_size": 6,
+      "compression": "normal",
+      "answer": "模拟取消订单 ORD10003，等待确认，尚未执行。 确认或拒绝时使用操作编号 [操作编号]。",
+      "strategy": "agent",
+      "source": "template",
+      "refused": false,
+      "tools": [
+        {
+          "name": "get_order",
+          "status": "read"
+        },
+        {
+          "name": "cancel_order",
+          "status": "pending"
+        }
+      ],
+      "citations": [],
+      "persisted": true,
+      "review": "仅生成提案，使用确定性模板。独立 HTTP 确认及重放均未调用模型。",
+      "tokens": 1065,
+      "requests": 2
+    }
+  ],
+  "capabilities": {
+    "ready": true,
+    "degraded": [],
+    "database": "sqlite",
+    "vector": "numpy",
+    "redis": "disabled",
+    "cache": "memory",
+    "rate_limit": "memory",
+    "embedding": "bge-small-zh-v1.5",
+    "reranker": "bge-reranker-base",
+    "llm": "configured",
+    "llm_model": "gpt-6.2-sol",
+    "mcp": "disabled"
+  },
+  "stop": null,
+  "confirmation": {
+    "initial": "paid",
+    "final": "cancelled",
+    "first": "executed",
+    "repeat": "replayed",
+    "same_receipt": true,
+    "receipts": 1,
+    "success_audits": 1,
+    "paid_calls": 0
+  },
+  "scope": "FastAPI TestClient，独立 SQLite、NumPy 和本地 BGE。真实官方 Responses 请求，未通过浏览器或 Docker。",
+  "accounting": "逐次核对 usage.total_tokens 与本地账本，发出前按 UTF-8 字节估算加输出与安全预留，缺失用量停止。",
+  "outcome": {
+    "groups": 5,
+    "turns": 7,
+    "sse": 4,
+    "json": 3,
+    "persisted": 7,
+    "refusals": 0,
+    "model_checked": 6,
+    "model_supported_complete": 6,
+    "planner_llm": 3,
+    "planner_fallback": 1,
+    "answer_quality_caveat": "crack",
+    "unused_requests": 16,
+    "unused_tokens": 65108
+  },
+  "offline_review": {
+    "method": "真实运行结束后，用相同补全问题、策略、语料和本地模型离线重建首轮证据。列表不代表原始 API 请求日志。",
+    "rows": [
+      {
+        "case": "shipping",
+        "evidence_ids": [
+          "shipping_6c5f3232_01",
+          "coupons_2d68704d_01",
+          "shipping_remote_104aa5d1_00",
+          "shipping_address_7242689a_01",
+          "shipping_cod_9a3c8717_02",
+          "shipping_6c5f3232_00",
+          "shipping_6c5f3232_02",
+          "shipping_6c5f3232_03",
+          "coupons_2d68704d_00",
+          "coupons_2d68704d_02",
+          "shipping_remote_104aa5d1_01",
+          "shipping_remote_104aa5d1_02",
+          "shipping_remote_104aa5d1_03",
+          "shipping_address_7242689a_02",
+          "shipping_address_7242689a_03",
+          "shipping_cod_9a3c8717_01",
+          "shipping_cod_9a3c8717_03"
+        ]
+      },
+      {
+        "case": "custom",
+        "evidence_ids": [
+          "return_policy_2f2e66b9_02",
+          "return_custom_d31491b4_00",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_05",
+          "return_policy_2f2e66b9_04"
+        ]
+      },
+      {
+        "case": "crack",
+        "evidence_ids": [
+          "return_policy_2f2e66b9_02",
+          "return_electronics_ecb5e89c_03",
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_05"
+        ]
+      }
+    ],
+    "missing_general_clause": "return_policy_2f2e66b9_03"
+  }
+}

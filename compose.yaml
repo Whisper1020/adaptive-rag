@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DEMO_TOKENS: ${DEMO_TOKENS:?set demo mapping}
+      DATABASE_URL: sqlite+aiosqlite:////app/data/app.db
+      EMBEDDING_MODEL: /models/bge-small-zh-v1.5
+      RERANKER_MODEL: /models/bge-reranker-base
+      ENABLE_MCP: ${ENABLE_MCP:-0}
+      ENABLE_LLM: ${ENABLE_LLM:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      RATE_LIMIT: ${RATE_LIMIT:-60}
+      RATE_WINDOW: ${RATE_WINDOW:-60}
+      CACHE_TTL: ${CACHE_TTL:-60}
+      NUMPY_FALLBACK: ${NUMPY_FALLBACK:-1}
+      CONTEXT_BUDGET: ${CONTEXT_BUDGET:-16000}
+      CONTEXT_THRESHOLDS: ${CONTEXT_THRESHOLDS:-0.5,0.7,0.85}
+    volumes:
+      - sqlite:/app/data
+      - ${MODEL_DIR:-./models}:/models:ro
+volumes:
+  sqlite:

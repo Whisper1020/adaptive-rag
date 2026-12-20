@@ -1,6 +1,27 @@
 # adaptive-rag
 
-一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md)、[Phase 3 自适应工作流](docs/phase3.md) 和 [Phase 4 电商 Agent](docs/phase4.md)。网页服务见[后续路线](docs/roadmap.md)。
+一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md)、[Phase 3 自适应工作流](docs/phase3.md)、[Phase 4 电商 Agent](docs/phase4.md) 和 [Phase 5 客服工作台](docs/phase5.md)。
+
+## 从浏览器体验
+
+先按下文安装 Python 环境，准备 Node.js 24 和本地模型。以下 PowerShell 命令在仓库根目录执行，临时凭证只保存在当前终端环境中。用 `$demo` 在自己的终端查看凭证，填入网页的登录框。请勿分享凭证或录入真实订单。
+
+```powershell
+conda activate adaptive-rag-dev
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+$demo = [guid]::NewGuid().ToString("N")
+$env:DEMO_TOKENS = (@{ $demo = "u_demo" } | ConvertTo-Json -Compress)
+$env:ENABLE_LLM = "0"
+$env:ENABLE_MCP = "1"
+# 若精排权重未放入 Hugging Face 缓存，请设置 RERANKER_MODEL 指向本地模型目录
+$demo
+python -m uvicorn adaptive_rag.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+打开 [客服中心](http://127.0.0.1:8000/) 或 [接口文档](http://127.0.0.1:8000/docs)。先问「定制马克杯支持七天无理由退货吗」，再追问「那如果有裂纹呢」。另开会话查询 ORD10003，发送「帮我取消订单 ORD10003」后可在卡片上拒绝或确认。确认会改变本地模拟数据。
+
+默认使用 SQLite、NumPy 和进程内缓存。离线政策回答展示原文摘录，业务回答来自模拟工具。查看 [实际后端](http://127.0.0.1:8000/api/v1/capabilities) 中的模型及降级情况。完整模式、部署说明、实测数据和待验项见 [Phase 5 报告](docs/phase5.md)。
 
 ## 从一个问题开始
 

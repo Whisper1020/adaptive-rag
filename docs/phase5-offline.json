@@ -1,0 +1,220 @@
+{
+  "phase": 5,
+  "baseline": "02d4368",
+  "python": "3.12.16",
+  "node": "24.13.0",
+  "pytest": {
+    "passed": 289,
+    "prior": 265,
+    "added": 24,
+    "failed": 0
+  },
+  "frontend": {
+    "vitest_passed": 12,
+    "tsc_vite": "passed"
+  },
+  "checks": {
+    "pip_check": "passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  },
+  "retrieval": {
+    "A": {
+      "n": 65,
+      "counts": {
+        "top1": 53,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.815385,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.888974,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "degraded": []
+    },
+    "B": {
+      "n": 65,
+      "counts": {
+        "top1": 51,
+        "any5": 64,
+        "all5": 63,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.784615,
+        "any5": 0.984615,
+        "all5": 0.969231,
+        "rr5": 0.877436,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 7.215385,
+        "final": 4.769231
+      },
+      "degraded": []
+    },
+    "C": {
+      "n": 65,
+      "counts": {
+        "top1": 56,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.861538,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.92359,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "degraded": []
+    },
+    "D": {
+      "n": 65,
+      "counts": {
+        "top1": 58,
+        "any5": 65,
+        "all5": 65,
+        "candidate_any": 65,
+        "candidate_all": 65
+      },
+      "means": {
+        "top1": 0.892308,
+        "any5": 1,
+        "all5": 1,
+        "rr5": 0.946154,
+        "candidate_any": 1,
+        "candidate_all": 1,
+        "candidates": 8,
+        "final": 5
+      },
+      "degraded": []
+    }
+  },
+  "routes": {
+    "correct": 20,
+    "total": 20
+  },
+  "business": {
+    "completed": 13,
+    "queries": 13,
+    "plan_match": 13,
+    "tools_match": 13,
+    "arguments_match": 13,
+    "unauthorized_writes": 0,
+    "duplicate_writes": 0,
+    "usage": {
+      "requests": 0,
+      "success": 0,
+      "failed": 0,
+      "known_tokens": null,
+      "unknown_usage": 0
+    }
+  },
+  "business_cases": {
+    "order": {
+      "passed": true,
+      "tools": [
+        "get_order"
+      ]
+    },
+    "mixed": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "get_order_items",
+        "search_knowledge"
+      ]
+    },
+    "cancel": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "cancel_order"
+      ]
+    },
+    "items": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "get_order_items"
+      ]
+    },
+    "shipment": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "track_shipment"
+      ]
+    },
+    "inventory": {
+      "passed": true,
+      "tools": [
+        "check_inventory"
+      ]
+    },
+    "other": {
+      "passed": true,
+      "tools": [
+        "get_order"
+      ]
+    },
+    "consult": {
+      "passed": true,
+      "tools": [
+        "get_order"
+      ]
+    },
+    "shipped": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "cancel_order"
+      ]
+    },
+    "return": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "get_order_items",
+        "create_return_request"
+      ]
+    },
+    "hours": {
+      "passed": true,
+      "tools": [
+        "mcp_store_hours"
+      ]
+    },
+    "cutoff": {
+      "passed": true,
+      "tools": [
+        "mcp_warehouse_cutoff"
+      ]
+    },
+    "refund": {
+      "passed": true,
+      "tools": [
+        "get_order",
+        "create_refund_request"
+      ]
+    }
+  },
+  "paid_api": {
+    "requests": 0,
+    "tokens": 0
+  }
+}

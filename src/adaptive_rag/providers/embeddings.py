@@ -10,12 +10,17 @@ MODEL = "BAAI/bge-small-zh-v1.5"
 class BGE:
     model_name = MODEL
 
-    def __init__(self, *, offline: bool = False, device: str = "cpu"):
+    def __init__(
+        self, *, offline: bool = False, device: str = "cpu", model_name: str = MODEL
+    ):
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as exc:
             raise RuntimeError("请先安装 .[bge]") from exc
-        self.model = SentenceTransformer(MODEL, device=device, local_files_only=offline)
+        self.model_name = model_name
+        self.model = SentenceTransformer(
+            model_name, device=device, local_files_only=offline
+        )
 
     def encode(self, texts: list[str]) -> np.ndarray:
         # Include the title and special tokens when checking the model limit.

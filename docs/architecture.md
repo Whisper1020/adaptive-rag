@@ -62,3 +62,53 @@ SINGLE 和 MULTI 复用上面的 `RAGPipeline.retrieve`、`build_context` 及答
 - 取消 ORD10003 只生成持久化提案。确认命令独立调用 [ActionService.resolve](../src/adaptive_rag/services/actions.py)，重新核对身份、有效期、工具参数和当前状态，在同一事务中提交业务变更、回执、审计与操作状态。重复确认重放首次结果。
 
 本地 MCP 使用官方 SDK 和标准输入输出，工具经过白名单、Schema 与风险检查。协议、数据表和异常处理见[Phase 4 报告](phase4.md)。
+
+## 7. 从浏览器到持久化回执
+
+```mermaid
+flowchart TD
+    UI[React 工作台] --> HTTP[FastAPI 认证、参数校验、限流]
+    HTTP --> Chat[ChatService]
+    Chat --> Session[Sessions 所有权、增量摘要、原始消息]
+    Session --> Resolve[ModelContext 补全指代或请用户澄清]
+    Resolve --> Graph[AdaptiveRAG 请求级状态]
+    CLI[原 CLI] --> Graph
+    Graph --> Direct[DIRECT / REFUSE]
+    Graph --> Retrieval[SINGLE / MULTI]
+    Graph --> Biz[AGENT 规划与执行]
+    Biz --> Tool[模拟业务与只读 MCP]
+    Biz -->|政策工具| Retrieval
+    Retrieval --> Hybrid[NumPy 或 Qdrant + BM25 + RRF]
+    Hybrid --> Cache[公共候选缓存]
+    Cache --> Rank[精排与证据预算]
+    Rank --> Check[在线生成与核验 / 离线原文]
+    Direct --> Save[持久化最终回答]
+    Tool --> Save
+    Check --> Save
+    Save --> Return[JSON 或 SSE 正文]
+    Return --> UI
+    HTTP -->|独立确认接口| Action[ActionService.resolve]
+    Action --> DB[(SQLite 或 PostgreSQL)]
+    Session --> DB
+    Save --> DB
+    Action -->|事务回执| UI
+```
+
+读图时注意三个时间点。缓存命中会跳过两路召回和融合，随后仍精排。SSE 的节点事件可在推理期间发送，正文必须等助手消息提交完成。写工具在对话阶段只创建提案，点击确认才另开事务，业务写入、操作状态、幂等记录、成功审计和会话回执一起提交。
+
+CLI 的身份仍来自本地配置。服务端通过 [AppContainer](../src/adaptive_rag/services/container.py) 复用模型、索引、图、连接池和工具定义，通过 [Binding](../src/adaptive_rag/services/runtime.py) 把认证身份和进度回调传入当前请求。会话记录、图状态和实际送入模型的证据分开管理。部署、降级与验收见 [Phase 5](phase5.md)。
+
+### 容器部署与恢复边界
+
+两套 Compose 共用 [Dockerfile](../Dockerfile)。Node 构建的静态资源由同一 FastAPI 进程提供。应用以非 root 单 Worker 运行，启动时加载只读模型目录、构建 BM25 并初始化向量后端。关闭 LLM 时仍使用本地向量编码与精排，政策返回原文摘录，业务使用规则规划。MCP 使用应用容器内独立子进程和标准 stdio 协议。
+
+| 职责 | [轻量](../compose.yaml) | [完整覆盖](../compose.full.yaml) |
+|---|---|---|
+| 会话、订单、提案、幂等、审计及回执 | SQLite，挂载到 /app/data | PostgreSQL 的 pg 卷。基础定义仍挂载 sqlite 卷，实际使用的数据库由 DATABASE_URL 决定 |
+| 稠密召回 | 进程内 NumPy | 内网 Qdrant 的 vectors 卷，验收时设置 NUMPY_FALLBACK=0 |
+| 公共候选与限流 | 进程内，重启丢失 | 内网 Redis，缓存和限流状态均不承担事务恢复 |
+| 服务就绪 | /api/v1/ready | 依赖先通过 pg_isready、PING、/readyz，应用再检查自身就绪状态 |
+
+重启后客户端用同一身份重新读会话。从库中取回的 pending 允许独立确认，已执行的 action_id 只重放原回执。恢复不依赖旧图状态、Redis 或模型再次规划。验收时联合检查 /api/v1/capabilities、请求日志、数据库事务、向量查询及 Redis 实际键，单看 ready 无法排除降级。
+
+[服务观测](../src/adaptive_rag/api/metrics.py) 用 trace_id 和 request_id 关联 planner 事件。source 为 rules 时可表示主动离线运行，fallback 才代表模型规划失败后采用规则。reason 取自业务 trace 的 plan_error，仅保存校验代码或异常类型。Prometheus 按固定 planner_fallback 原因计数，详细原因留在日志中。SSE 首事件、首个正文片段和完成时刻分开记录。

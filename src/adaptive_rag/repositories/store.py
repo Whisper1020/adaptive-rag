@@ -18,8 +18,8 @@ class Repository:
     def __init__(self, s):
         self.s = s
 
-    async def order(self, user, oid):
-        row = await self.s.get(Order, oid)
+    async def order(self, user, oid, *, lock=False):
+        row = await self.s.get(Order, oid, with_for_update=lock, populate_existing=lock)
         if not row:
             raise Conflict("absent")
         if row.user_id != user:
@@ -69,7 +69,7 @@ class Repository:
         return list(await self.s.scalars(q.order_by(Product.sku).limit(5)))
 
     async def eligible(self, user, oid, tool):
-        o = await self.order(user, oid)
+        o = await self.order(user, oid, lock=True)
         valid = {
             "cancel_order": {"created", "paid"},
             "create_refund_request": {"paid", "delivered"},

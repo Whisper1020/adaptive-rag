@@ -1,0 +1,115 @@
+{
+  "platform": "Windows 本机隔离服务，非容器",
+  "full": {
+    "ready": true,
+    "degraded": [],
+    "database": "postgresql",
+    "vector": "qdrant",
+    "redis": "ready",
+    "cache": "redis",
+    "rate_limit": "redis",
+    "embedding": "bge-small-zh-v1.5",
+    "reranker": "bge-reranker-base",
+    "llm": "disabled",
+    "llm_model": null,
+    "mcp": "ready"
+  },
+  "light": {
+    "database": "sqlite",
+    "vector": "numpy",
+    "cache": "memory",
+    "rate_limit": "memory",
+    "llm": "disabled",
+    "ready": true
+  },
+  "postgresql": {
+    "version": 19,
+    "revision": "002_history",
+    "summary_restored": true,
+    "transaction_tests": 16,
+    "individual_temporary_databases": true
+  },
+  "qdrant": {
+    "version": "1.20.4",
+    "checks": [
+      "重复写入",
+      "更新与删除后切换快照",
+      "维度变更",
+      "载荷字段"
+    ],
+    "source": "phase5-vectors.json",
+    "numpy": {
+      "hit": 1,
+      "recall": 1.0,
+      "median_ms": 8.234,
+      "mean_ms": 7.824030769230769,
+      "p95_ms": 12.154
+    },
+    "qdrant": {
+      "hit": 1,
+      "recall": 1.0,
+      "median_ms": 29.418,
+      "mean_ms": 27.09563076923077,
+      "p95_ms": 37.12
+    },
+    "identical_rank": 65
+  },
+  "redis": {
+    "version": "8.12.2 Windows port",
+    "checks": [
+      "首次未命中后命中",
+      "TTL 过期",
+      "版本失效",
+      "滑动窗口恢复"
+    ],
+    "concurrent_requests": 12,
+    "allowed": 3,
+    "limit": 3
+  },
+  "unreachable_endpoints": {
+    "qdrant": [
+      "numpy",
+      "bm25"
+    ],
+    "redis": [
+      "cache off",
+      "memory limiter"
+    ]
+  },
+  "mcp": {
+    "transport": "stdio",
+    "tools": [
+      {
+        "name": "mcp_warehouse_cutoff",
+        "status": "simulated"
+      }
+    ]
+  },
+  "browser": {
+    "engine": "Chrome",
+    "transport": "POST SSE",
+    "follow_up": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+    "citation": "return_policy_2f2e66b9_02",
+    "order": "ORD10003",
+    "confirmed": true,
+    "replay": "replayed",
+    "conversation_receipts": 1,
+    "process_restart": true,
+    "screenshots": [
+      "phase5-policy.png",
+      "phase5-receipt.png"
+    ]
+  },
+  "docker": {
+    "compose_light_config": "passed",
+    "compose_full_config": "passed",
+    "build": "not_run",
+    "start": "not_run",
+    "reason": "无 Docker CLI 和可用引擎"
+  },
+  "llm": {
+    "status": "not_authorized",
+    "requests": 0,
+    "tokens": 0
+  }
+}

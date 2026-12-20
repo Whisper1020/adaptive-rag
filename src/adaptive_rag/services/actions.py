@@ -92,13 +92,15 @@ class ActionService:
             permission="confirmation_required",
         )
 
-    async def resolve(self, ctx, action_id, *, confirm: bool):
+    async def resolve(self, ctx, action_id, *, confirm: bool, persist=None):
         # The caller supplies a decision and an opaque ID only. No plan or tool arguments.
         if type(confirm) is not bool:
             raise ValueError("需要明确确认或拒绝")
         try:
             async with self.db.transaction() as s:
                 result = await self._resolve(s, ctx, action_id, confirm)
+                if persist and result.status in {"executed", "rejected"}:
+                    await persist(s, result)
             return result
         except (SQLAlchemyError, OSError):
             # Best effort only, after the business transaction has rolled back.
@@ -125,7 +127,7 @@ class ActionService:
     async def _resolve(self, s, ctx, aid, confirm):
         repo = Repository(s)
         keys = IdempotencyRepository(s)
-        a = await s.get(PendingAction, aid)
+        a = await s.get(PendingAction, aid, with_for_update=True)
         if not a or (a.user_id, a.session_id) != (ctx.user_id, ctx.session_id):
             repo.audit(ctx, "resolve", "denied", reason="action_unavailable")
             return ToolResult(

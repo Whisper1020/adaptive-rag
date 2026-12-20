@@ -1,0 +1,347 @@
+{
+  "mode": "离线复盘，未调用 LLM。排名来自相同配置重建，非原始请求快照。",
+  "source": "phase5-live.json#crack",
+  "query": "定制马克杯质量问题退货咨询，那如果有裂纹呢？",
+  "actual": {
+    "strategy": "single",
+    "answer": "如果定制马克杯到货时就有裂纹，可按破损申请质量问题退货。定制商品不支持 7 天无理由退货，但质量问题仍可退货。现有政策未明确马克杯质量退货的申请时限和凭证要求，建议联系订单客服确认。",
+    "citations": [
+      "return_policy_2f2e66b9_02"
+    ],
+    "validations": [
+      "valid"
+    ],
+    "checks": [
+      {
+        "status": "supported",
+        "complete": true,
+        "span_count": 0
+      }
+    ],
+    "self_corrected": false
+  },
+  "local": {
+    "fingerprint": "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a",
+    "embedding": "BAAI/bge-small-zh-v1.5",
+    "reranker": "bge-reranker-base",
+    "text_mode": "section",
+    "recall_k": 8,
+    "rrf_k": 60,
+    "top_k": 5,
+    "max_context_chars": 4000,
+    "context": "chunk",
+    "rewrite": false,
+    "cache": "bypass",
+    "failures": [],
+    "stages": {
+      "dense": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 0.6325427293777466,
+          "source": "dense"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 2,
+          "score": 0.5796995162963867,
+          "source": "dense"
+        },
+        {
+          "id": "size_guide_d5cd5f47_02",
+          "rank": 3,
+          "score": 0.5566978454589844,
+          "source": "dense"
+        },
+        {
+          "id": "return_policy_2f2e66b9_05",
+          "rank": 4,
+          "score": 0.5353851318359375,
+          "source": "dense"
+        },
+        {
+          "id": "return_custom_d31491b4_00",
+          "rank": 5,
+          "score": 0.5327039361000061,
+          "source": "dense"
+        },
+        {
+          "id": "warranty_1f88fd5f_01",
+          "rank": 6,
+          "score": 0.5271603465080261,
+          "source": "dense"
+        },
+        {
+          "id": "packaging_gift_89a65515_03",
+          "rank": 7,
+          "score": 0.5238311290740967,
+          "source": "dense"
+        },
+        {
+          "id": "return_apparel_bef262ac_02",
+          "rank": 8,
+          "score": 0.5235114097595215,
+          "source": "dense"
+        }
+      ],
+      "bm25": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 8.886446790226449,
+          "source": "bm25"
+        },
+        {
+          "id": "return_policy_2f2e66b9_01",
+          "rank": 2,
+          "score": 7.461747416436365,
+          "source": "bm25"
+        },
+        {
+          "id": "return_apparel_bef262ac_02",
+          "rank": 3,
+          "score": 6.318461566776131,
+          "source": "bm25"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 4,
+          "score": 6.060857887668522,
+          "source": "bm25"
+        },
+        {
+          "id": "return_electronics_ecb5e89c_03",
+          "rank": 5,
+          "score": 5.927463695813534,
+          "source": "bm25"
+        },
+        {
+          "id": "cross_border_60f6605a_02",
+          "rank": 6,
+          "score": 5.447853678695413,
+          "source": "bm25"
+        },
+        {
+          "id": "pickup_return_d230b6de_03",
+          "rank": 7,
+          "score": 5.447853678695413,
+          "source": "bm25"
+        },
+        {
+          "id": "return_custom_d31491b4_02",
+          "rank": 8,
+          "score": 5.331974868804029,
+          "source": "bm25"
+        }
+      ],
+      "rrf": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 0.03278688524590164,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 2,
+          "score": 0.031754032258064516,
+          "source": "rrf"
+        },
+        {
+          "id": "return_apparel_bef262ac_02",
+          "rank": 3,
+          "score": 0.03057889822595705,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_01",
+          "rank": 4,
+          "score": 0.016129032258064516,
+          "source": "rrf"
+        },
+        {
+          "id": "size_guide_d5cd5f47_02",
+          "rank": 5,
+          "score": 0.015873015873015872,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_05",
+          "rank": 6,
+          "score": 0.015625,
+          "source": "rrf"
+        },
+        {
+          "id": "return_custom_d31491b4_00",
+          "rank": 7,
+          "score": 0.015384615384615385,
+          "source": "rrf"
+        },
+        {
+          "id": "return_electronics_ecb5e89c_03",
+          "rank": 8,
+          "score": 0.015384615384615385,
+          "source": "rrf"
+        }
+      ],
+      "merged": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 0.03278688524590164,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 2,
+          "score": 0.031754032258064516,
+          "source": "rrf"
+        },
+        {
+          "id": "return_apparel_bef262ac_02",
+          "rank": 3,
+          "score": 0.03057889822595705,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_01",
+          "rank": 4,
+          "score": 0.016129032258064516,
+          "source": "rrf"
+        },
+        {
+          "id": "size_guide_d5cd5f47_02",
+          "rank": 5,
+          "score": 0.015873015873015872,
+          "source": "rrf"
+        },
+        {
+          "id": "return_policy_2f2e66b9_05",
+          "rank": 6,
+          "score": 0.015625,
+          "source": "rrf"
+        },
+        {
+          "id": "return_custom_d31491b4_00",
+          "rank": 7,
+          "score": 0.015384615384615385,
+          "source": "rrf"
+        },
+        {
+          "id": "return_electronics_ecb5e89c_03",
+          "rank": 8,
+          "score": 0.015384615384615385,
+          "source": "rrf"
+        }
+      ],
+      "reranked": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 0.688581645488739,
+          "source": "rerank"
+        },
+        {
+          "id": "return_electronics_ecb5e89c_03",
+          "rank": 2,
+          "score": 0.5075908303260803,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 3,
+          "score": 0.4386574625968933,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_01",
+          "rank": 4,
+          "score": 0.2892276644706726,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_05",
+          "rank": 5,
+          "score": 0.19678367674350739,
+          "source": "rerank"
+        },
+        {
+          "id": "return_apparel_bef262ac_02",
+          "rank": 6,
+          "score": 0.06273316591978073,
+          "source": "rerank"
+        },
+        {
+          "id": "size_guide_d5cd5f47_02",
+          "rank": 7,
+          "score": 0.04856410250067711,
+          "source": "rerank"
+        },
+        {
+          "id": "return_custom_d31491b4_00",
+          "rank": 8,
+          "score": 0.039620619267225266,
+          "source": "rerank"
+        }
+      ],
+      "final": [
+        {
+          "id": "return_policy_2f2e66b9_02",
+          "rank": 1,
+          "score": 0.688581645488739,
+          "source": "rerank"
+        },
+        {
+          "id": "return_electronics_ecb5e89c_03",
+          "rank": 2,
+          "score": 0.5075908303260803,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_04",
+          "rank": 3,
+          "score": 0.4386574625968933,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_01",
+          "rank": 4,
+          "score": 0.2892276644706726,
+          "source": "rerank"
+        },
+        {
+          "id": "return_policy_2f2e66b9_05",
+          "rank": 5,
+          "score": 0.19678367674350739,
+          "source": "rerank"
+        }
+      ]
+    },
+    "evidence_ids": [
+      "return_policy_2f2e66b9_02",
+      "return_electronics_ecb5e89c_03",
+      "return_policy_2f2e66b9_04",
+      "return_policy_2f2e66b9_01",
+      "return_policy_2f2e66b9_05"
+    ],
+    "context_chars": 738,
+    "skipped_ids": [],
+    "prior_offline_review_matches": true
+  },
+  "target": {
+    "id": "return_policy_2f2e66b9_03",
+    "content": "质量问题需在签收后 15 日内提交凭证。审核通过后运费由平台承担,退款原路返回,到账时间 1-3 个工作日。",
+    "stage_rank": {
+      "dense": null,
+      "bm25": null,
+      "rrf": null,
+      "merged": null,
+      "reranked": null,
+      "final": null
+    },
+    "diagnostic_all_chunks_rank": {
+      "dense": 33,
+      "bm25": 9
+    }
+  }
+}

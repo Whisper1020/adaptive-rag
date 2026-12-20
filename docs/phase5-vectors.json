@@ -1,0 +1,1785 @@
+{
+  "model": "BAAI/bge-small-zh-v1.5",
+  "dimension": 512,
+  "mode": "section",
+  "top_k": 5,
+  "metric": "cosine",
+  "fingerprint": "0acb06084a9007aea4b667b055521f97f043a3eb07a395bc7fcb3cd7e008398a",
+  "documents": 39,
+  "points": 127,
+  "queries": 65,
+  "summary": {
+    "numpy": {
+      "hit": 1,
+      "recall": 1.0,
+      "median_ms": 8.234,
+      "mean_ms": 7.824030769230769,
+      "p95_ms": 12.154
+    },
+    "qdrant": {
+      "hit": 1,
+      "recall": 1.0,
+      "median_ms": 29.418,
+      "mean_ms": 27.09563076923077,
+      "p95_ms": 37.12
+    },
+    "identical_rank": 65
+  },
+  "rows": [
+    {
+      "id": "r001",
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_04",
+          "cross_border_60f6605a_02",
+          "return_custom_d31491b4_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 34.119
+      },
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_02",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_04",
+          "cross_border_60f6605a_02",
+          "return_custom_d31491b4_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 15.102
+      }
+    },
+    {
+      "id": "r002",
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_01",
+          "coupons_2d68704d_01",
+          "shipping_cod_9a3c8717_02",
+          "shipping_remote_104aa5d1_00",
+          "shipping_remote_104aa5d1_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.465
+      },
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_01",
+          "coupons_2d68704d_01",
+          "shipping_cod_9a3c8717_02",
+          "shipping_remote_104aa5d1_00",
+          "shipping_remote_104aa5d1_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 16.234
+      }
+    },
+    {
+      "id": "r003",
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_03",
+          "pickup_return_d230b6de_03",
+          "return_custom_d31491b4_02",
+          "shipping_cod_9a3c8717_03",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 35.34
+      },
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_03",
+          "pickup_return_d230b6de_03",
+          "return_custom_d31491b4_02",
+          "shipping_cod_9a3c8717_03",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 14.922
+      }
+    },
+    {
+      "id": "r004",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_01",
+          "invoice_vat_d600f1a3_00",
+          "invoice_vat_d600f1a3_01",
+          "missing_wrong_item_3dcbac87_01",
+          "invoice_vat_d600f1a3_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.301
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_01",
+          "invoice_vat_d600f1a3_00",
+          "invoice_vat_d600f1a3_01",
+          "missing_wrong_item_3dcbac87_01",
+          "invoice_vat_d600f1a3_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 33.124
+      }
+    },
+    {
+      "id": "r005",
+      "qdrant": {
+        "rank": [
+          "warranty_1f88fd5f_00",
+          "warranty_1f88fd5f_02",
+          "repair_onsite_ede3d888_01",
+          "warranty_jewelry_579c96b6_01",
+          "warranty_battery_a9dec946_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.725
+      },
+      "numpy": {
+        "rank": [
+          "warranty_1f88fd5f_00",
+          "warranty_1f88fd5f_02",
+          "repair_onsite_ede3d888_01",
+          "warranty_jewelry_579c96b6_01",
+          "warranty_battery_a9dec946_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.673
+      }
+    },
+    {
+      "id": "r006",
+      "numpy": {
+        "rank": [
+          "payment_methods_82a85cb2_02",
+          "faq_1021b2da_00",
+          "installment_huabei_55f3f6f1_03",
+          "installment_huabei_55f3f6f1_02",
+          "points_expiry_52095870_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.666
+      },
+      "qdrant": {
+        "rank": [
+          "payment_methods_82a85cb2_02",
+          "faq_1021b2da_00",
+          "installment_huabei_55f3f6f1_03",
+          "installment_huabei_55f3f6f1_02",
+          "points_expiry_52095870_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 15.45
+      }
+    },
+    {
+      "id": "r007",
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_00",
+          "shipping_split_5cae1477_02",
+          "payment_methods_82a85cb2_03",
+          "restock_notify_8fe4d981_03",
+          "promo_stacking_a3820716_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 17.682
+      },
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_00",
+          "shipping_split_5cae1477_02",
+          "payment_methods_82a85cb2_03",
+          "restock_notify_8fe4d981_03",
+          "promo_stacking_a3820716_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 11.44
+      }
+    },
+    {
+      "id": "r008",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_02",
+          "points_expiry_52095870_00",
+          "coupons_2d68704d_02",
+          "points_expiry_52095870_01",
+          "points_expiry_52095870_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.523
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_02",
+          "points_expiry_52095870_00",
+          "coupons_2d68704d_02",
+          "points_expiry_52095870_01",
+          "points_expiry_52095870_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 13.758
+      }
+    },
+    {
+      "id": "r009",
+      "qdrant": {
+        "rank": [
+          "handoff_hours_2d7a34e9_01",
+          "faq_1021b2da_03",
+          "complaint_sla_f6fe97f8_01",
+          "install_appliance_ff51ceed_01",
+          "shipping_6c5f3232_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 33.442
+      },
+      "numpy": {
+        "rank": [
+          "handoff_hours_2d7a34e9_01",
+          "faq_1021b2da_03",
+          "complaint_sla_f6fe97f8_01",
+          "install_appliance_ff51ceed_01",
+          "shipping_6c5f3232_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.289
+      }
+    },
+    {
+      "id": "r010",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_03",
+          "return_policy_2f2e66b9_04",
+          "repair_onsite_ede3d888_03",
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.229
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_03",
+          "return_policy_2f2e66b9_04",
+          "repair_onsite_ede3d888_03",
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 28.025
+      }
+    },
+    {
+      "id": "r011",
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_05",
+          "return_policy_2f2e66b9_01",
+          "return_electronics_ecb5e89c_02",
+          "return_food_287bf71d_02",
+          "return_policy_2f2e66b9_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 14.359
+      },
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_05",
+          "return_policy_2f2e66b9_01",
+          "return_electronics_ecb5e89c_02",
+          "return_food_287bf71d_02",
+          "return_policy_2f2e66b9_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.693
+      }
+    },
+    {
+      "id": "r012",
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03",
+          "refund_timeline_dbf0b0cb_02",
+          "return_policy_2f2e66b9_04",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.419
+      },
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03",
+          "refund_timeline_dbf0b0cb_02",
+          "return_policy_2f2e66b9_04",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 15.996
+      }
+    },
+    {
+      "id": "r013",
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_02",
+          "return_electronics_ecb5e89c_03",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 45.412
+      },
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_04",
+          "return_policy_2f2e66b9_02",
+          "return_electronics_ecb5e89c_03",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 15.469
+      }
+    },
+    {
+      "id": "r014",
+      "numpy": {
+        "rank": [
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_05",
+          "size_guide_d5cd5f47_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 12.154
+      },
+      "qdrant": {
+        "rank": [
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_02",
+          "return_policy_2f2e66b9_05",
+          "size_guide_d5cd5f47_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 36.027
+      }
+    },
+    {
+      "id": "r015",
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_00",
+          "shipping_cod_9a3c8717_01",
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_01",
+          "cross_border_60f6605a_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 14.755
+      },
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_00",
+          "shipping_cod_9a3c8717_01",
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_01",
+          "cross_border_60f6605a_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.291
+      }
+    },
+    {
+      "id": "r016",
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_00",
+          "shipping_remote_104aa5d1_03",
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_01",
+          "shipping_cod_9a3c8717_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.025
+      },
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_00",
+          "shipping_remote_104aa5d1_03",
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_01",
+          "shipping_cod_9a3c8717_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 27.743
+      }
+    },
+    {
+      "id": "r017",
+      "qdrant": {
+        "rank": [
+          "shipping_remote_104aa5d1_00",
+          "shipping_6c5f3232_01",
+          "shipping_remote_104aa5d1_01",
+          "coupons_2d68704d_01",
+          "membership_plus_ab644d62_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.597
+      },
+      "numpy": {
+        "rank": [
+          "shipping_remote_104aa5d1_00",
+          "shipping_6c5f3232_01",
+          "shipping_remote_104aa5d1_01",
+          "coupons_2d68704d_01",
+          "membership_plus_ab644d62_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.888
+      }
+    },
+    {
+      "id": "r018",
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_02",
+          "faq_1021b2da_03",
+          "shipping_split_5cae1477_03",
+          "restock_notify_8fe4d981_01",
+          "live_presale_2eba858e_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.663
+      },
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_02",
+          "faq_1021b2da_03",
+          "shipping_split_5cae1477_03",
+          "restock_notify_8fe4d981_01",
+          "live_presale_2eba858e_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 27.568
+      }
+    },
+    {
+      "id": "r019",
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_03",
+          "logistics_exception_b97f65d5_00",
+          "faq_1021b2da_03",
+          "restock_notify_8fe4d981_01",
+          "logistics_exception_b97f65d5_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.57
+      },
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_03",
+          "logistics_exception_b97f65d5_00",
+          "faq_1021b2da_03",
+          "restock_notify_8fe4d981_01",
+          "logistics_exception_b97f65d5_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.535
+      }
+    },
+    {
+      "id": "r020",
+      "numpy": {
+        "rank": [
+          "warranty_1f88fd5f_00",
+          "repair_onsite_ede3d888_01",
+          "warranty_jewelry_579c96b6_01",
+          "warranty_1f88fd5f_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.102
+      },
+      "qdrant": {
+        "rank": [
+          "warranty_1f88fd5f_00",
+          "repair_onsite_ede3d888_01",
+          "warranty_jewelry_579c96b6_01",
+          "warranty_1f88fd5f_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.638
+      }
+    },
+    {
+      "id": "r021",
+      "qdrant": {
+        "rank": [
+          "return_policy_2f2e66b9_04",
+          "warranty_battery_a9dec946_03",
+          "warranty_1f88fd5f_01",
+          "return_electronics_ecb5e89c_03",
+          "repair_onsite_ede3d888_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.7
+      },
+      "numpy": {
+        "rank": [
+          "return_policy_2f2e66b9_04",
+          "warranty_battery_a9dec946_03",
+          "warranty_1f88fd5f_01",
+          "return_electronics_ecb5e89c_03",
+          "repair_onsite_ede3d888_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.883
+      }
+    },
+    {
+      "id": "r022",
+      "numpy": {
+        "rank": [
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_02",
+          "warranty_1f88fd5f_00",
+          "warranty_battery_a9dec946_01",
+          "warranty_jewelry_579c96b6_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 6.608
+      },
+      "qdrant": {
+        "rank": [
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_02",
+          "warranty_1f88fd5f_00",
+          "warranty_battery_a9dec946_01",
+          "warranty_jewelry_579c96b6_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.68
+      }
+    },
+    {
+      "id": "r023",
+      "qdrant": {
+        "rank": [
+          "coupons_2d68704d_00",
+          "promo_stacking_a3820716_02",
+          "membership_plus_ab644d62_03",
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 31.99
+      },
+      "numpy": {
+        "rank": [
+          "coupons_2d68704d_00",
+          "promo_stacking_a3820716_02",
+          "membership_plus_ab644d62_03",
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 5.566
+      }
+    },
+    {
+      "id": "r024",
+      "numpy": {
+        "rank": [
+          "coupons_2d68704d_00",
+          "return_custom_d31491b4_03",
+          "membership_plus_ab644d62_03",
+          "coupons_2d68704d_02",
+          "gift_card_25ceb666_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.789
+      },
+      "qdrant": {
+        "rank": [
+          "coupons_2d68704d_00",
+          "return_custom_d31491b4_03",
+          "membership_plus_ab644d62_03",
+          "coupons_2d68704d_02",
+          "gift_card_25ceb666_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 21.674
+      }
+    },
+    {
+      "id": "r025",
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_01",
+          "coupons_2d68704d_01",
+          "shipping_remote_104aa5d1_00",
+          "membership_plus_ab644d62_01",
+          "coupons_2d68704d_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 31.783
+      },
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_01",
+          "coupons_2d68704d_01",
+          "shipping_remote_104aa5d1_00",
+          "membership_plus_ab644d62_01",
+          "coupons_2d68704d_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.069
+      }
+    },
+    {
+      "id": "r026",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_02",
+          "coupons_2d68704d_02",
+          "payment_methods_82a85cb2_02",
+          "points_expiry_52095870_00",
+          "return_custom_d31491b4_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.564
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_02",
+          "coupons_2d68704d_02",
+          "payment_methods_82a85cb2_02",
+          "points_expiry_52095870_00",
+          "return_custom_d31491b4_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 23.381
+      }
+    },
+    {
+      "id": "r027",
+      "qdrant": {
+        "rank": [
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "membership_plus_ab644d62_03",
+          "return_custom_d31491b4_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 31.696
+      },
+      "numpy": {
+        "rank": [
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "membership_plus_ab644d62_03",
+          "return_custom_d31491b4_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.945
+      }
+    },
+    {
+      "id": "r028",
+      "numpy": {
+        "rank": [
+          "refund_timeline_dbf0b0cb_01",
+          "return_policy_2f2e66b9_03",
+          "price_protect_f0bf249d_03",
+          "repair_onsite_ede3d888_03",
+          "faq_1021b2da_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.684
+      },
+      "qdrant": {
+        "rank": [
+          "refund_timeline_dbf0b0cb_01",
+          "return_policy_2f2e66b9_03",
+          "price_protect_f0bf249d_03",
+          "repair_onsite_ede3d888_03",
+          "faq_1021b2da_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 24.101
+      }
+    },
+    {
+      "id": "r029",
+      "qdrant": {
+        "rank": [
+          "pickup_return_d230b6de_02",
+          "packaging_gift_89a65515_03",
+          "warranty_battery_a9dec946_03",
+          "shipping_6c5f3232_03",
+          "missing_wrong_item_3dcbac87_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.171
+      },
+      "numpy": {
+        "rank": [
+          "pickup_return_d230b6de_02",
+          "packaging_gift_89a65515_03",
+          "warranty_battery_a9dec946_03",
+          "shipping_6c5f3232_03",
+          "missing_wrong_item_3dcbac87_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.166
+      }
+    },
+    {
+      "id": "r030",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_01",
+          "packaging_gift_89a65515_02",
+          "invoice_vat_d600f1a3_01",
+          "invoice_vat_d600f1a3_02",
+          "invoice_vat_d600f1a3_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.627
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_01",
+          "packaging_gift_89a65515_02",
+          "invoice_vat_d600f1a3_01",
+          "invoice_vat_d600f1a3_02",
+          "invoice_vat_d600f1a3_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.591
+      }
+    },
+    {
+      "id": "r031",
+      "qdrant": {
+        "rank": [
+          "return_electronics_ecb5e89c_02",
+          "return_electronics_ecb5e89c_01",
+          "warranty_battery_a9dec946_03",
+          "packaging_gift_89a65515_03",
+          "warranty_1f88fd5f_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 32.56
+      },
+      "numpy": {
+        "rank": [
+          "return_electronics_ecb5e89c_02",
+          "return_electronics_ecb5e89c_01",
+          "warranty_battery_a9dec946_03",
+          "packaging_gift_89a65515_03",
+          "warranty_1f88fd5f_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 11.537
+      }
+    },
+    {
+      "id": "r032",
+      "numpy": {
+        "rank": [
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_02",
+          "restock_notify_8fe4d981_01",
+          "shipping_6c5f3232_00",
+          "pickup_return_d230b6de_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.539
+      },
+      "qdrant": {
+        "rank": [
+          "shipping_6c5f3232_02",
+          "restock_notify_8fe4d981_02",
+          "restock_notify_8fe4d981_01",
+          "shipping_6c5f3232_00",
+          "pickup_return_d230b6de_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 129.149
+      }
+    },
+    {
+      "id": "r033",
+      "qdrant": {
+        "rank": [
+          "return_electronics_ecb5e89c_01",
+          "account_security_afb16737_02",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_04",
+          "gift_card_25ceb666_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 41.05
+      },
+      "numpy": {
+        "rank": [
+          "return_electronics_ecb5e89c_01",
+          "account_security_afb16737_02",
+          "return_policy_2f2e66b9_01",
+          "return_policy_2f2e66b9_04",
+          "gift_card_25ceb666_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.454
+      }
+    },
+    {
+      "id": "r034",
+      "numpy": {
+        "rank": [
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_apparel_bef262ac_03",
+          "exchange_size_216f0802_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.264
+      },
+      "qdrant": {
+        "rank": [
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "return_apparel_bef262ac_03",
+          "exchange_size_216f0802_02",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 36.566
+      }
+    },
+    {
+      "id": "r035",
+      "qdrant": {
+        "rank": [
+          "return_food_287bf71d_01",
+          "return_food_287bf71d_02",
+          "packaging_gift_89a65515_03",
+          "return_policy_2f2e66b9_04",
+          "return_electronics_ecb5e89c_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.015
+      },
+      "numpy": {
+        "rank": [
+          "return_food_287bf71d_01",
+          "return_food_287bf71d_02",
+          "packaging_gift_89a65515_03",
+          "return_policy_2f2e66b9_04",
+          "return_electronics_ecb5e89c_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.158
+      }
+    },
+    {
+      "id": "r036",
+      "numpy": {
+        "rank": [
+          "return_custom_d31491b4_01",
+          "return_custom_d31491b4_00",
+          "return_policy_2f2e66b9_02",
+          "return_electronics_ecb5e89c_03",
+          "promo_stacking_a3820716_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.887
+      },
+      "qdrant": {
+        "rank": [
+          "return_custom_d31491b4_01",
+          "return_custom_d31491b4_00",
+          "return_policy_2f2e66b9_02",
+          "return_electronics_ecb5e89c_03",
+          "promo_stacking_a3820716_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 22.953
+      }
+    },
+    {
+      "id": "r037",
+      "qdrant": {
+        "rank": [
+          "exchange_size_216f0802_01",
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_02",
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.844
+      },
+      "numpy": {
+        "rank": [
+          "exchange_size_216f0802_01",
+          "return_apparel_bef262ac_01",
+          "return_apparel_bef262ac_02",
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.202
+      }
+    },
+    {
+      "id": "r038",
+      "numpy": {
+        "rank": [
+          "missing_wrong_item_3dcbac87_02",
+          "missing_wrong_item_3dcbac87_01",
+          "points_expiry_52095870_01",
+          "missing_wrong_item_3dcbac87_03",
+          "price_protect_f0bf249d_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.408
+      },
+      "qdrant": {
+        "rank": [
+          "missing_wrong_item_3dcbac87_02",
+          "missing_wrong_item_3dcbac87_01",
+          "points_expiry_52095870_01",
+          "missing_wrong_item_3dcbac87_03",
+          "price_protect_f0bf249d_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 35.816
+      }
+    },
+    {
+      "id": "r039",
+      "qdrant": {
+        "rank": [
+          "refund_timeline_dbf0b0cb_01",
+          "membership_plus_ab644d62_02",
+          "points_expiry_52095870_02",
+          "installment_huabei_55f3f6f1_03",
+          "faq_1021b2da_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 28.272
+      },
+      "numpy": {
+        "rank": [
+          "refund_timeline_dbf0b0cb_01",
+          "membership_plus_ab644d62_02",
+          "points_expiry_52095870_02",
+          "installment_huabei_55f3f6f1_03",
+          "faq_1021b2da_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.473
+      }
+    },
+    {
+      "id": "r040",
+      "numpy": {
+        "rank": [
+          "pickup_return_d230b6de_01",
+          "repair_onsite_ede3d888_02",
+          "pickup_return_d230b6de_03",
+          "missing_wrong_item_3dcbac87_03",
+          "packaging_gift_89a65515_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.161
+      },
+      "qdrant": {
+        "rank": [
+          "pickup_return_d230b6de_01",
+          "repair_onsite_ede3d888_02",
+          "pickup_return_d230b6de_03",
+          "missing_wrong_item_3dcbac87_03",
+          "packaging_gift_89a65515_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 29.418
+      }
+    },
+    {
+      "id": "r041",
+      "qdrant": {
+        "rank": [
+          "shipping_remote_104aa5d1_01",
+          "membership_plus_ab644d62_01",
+          "shipping_remote_104aa5d1_00",
+          "coupons_2d68704d_01",
+          "shipping_6c5f3232_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 31.196
+      },
+      "numpy": {
+        "rank": [
+          "shipping_remote_104aa5d1_01",
+          "membership_plus_ab644d62_01",
+          "shipping_remote_104aa5d1_00",
+          "coupons_2d68704d_01",
+          "shipping_6c5f3232_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.122
+      }
+    },
+    {
+      "id": "r042",
+      "numpy": {
+        "rank": [
+          "shipping_split_5cae1477_01",
+          "shipping_split_5cae1477_03",
+          "shipping_address_7242689a_03",
+          "shipping_address_7242689a_01",
+          "missing_wrong_item_3dcbac87_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 6.204
+      },
+      "qdrant": {
+        "rank": [
+          "shipping_split_5cae1477_01",
+          "shipping_split_5cae1477_03",
+          "shipping_address_7242689a_03",
+          "shipping_address_7242689a_01",
+          "missing_wrong_item_3dcbac87_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.393
+      }
+    },
+    {
+      "id": "r043",
+      "qdrant": {
+        "rank": [
+          "shipping_cod_9a3c8717_02",
+          "shipping_cod_9a3c8717_01",
+          "shipping_address_7242689a_01",
+          "payment_methods_82a85cb2_01",
+          "shipping_6c5f3232_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 24.215
+      },
+      "numpy": {
+        "rank": [
+          "shipping_cod_9a3c8717_02",
+          "shipping_cod_9a3c8717_01",
+          "shipping_address_7242689a_01",
+          "payment_methods_82a85cb2_01",
+          "shipping_6c5f3232_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.528
+      }
+    },
+    {
+      "id": "r044",
+      "numpy": {
+        "rank": [
+          "logistics_exception_b97f65d5_03",
+          "restock_notify_8fe4d981_02",
+          "missing_wrong_item_3dcbac87_01",
+          "repair_onsite_ede3d888_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.793
+      },
+      "qdrant": {
+        "rank": [
+          "logistics_exception_b97f65d5_03",
+          "restock_notify_8fe4d981_02",
+          "missing_wrong_item_3dcbac87_01",
+          "repair_onsite_ede3d888_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.474
+      }
+    },
+    {
+      "id": "r045",
+      "qdrant": {
+        "rank": [
+          "shipping_address_7242689a_02",
+          "account_security_afb16737_02",
+          "shipping_address_7242689a_01",
+          "privacy_cs_0c4fad81_01",
+          "shipping_remote_104aa5d1_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 27.003
+      },
+      "numpy": {
+        "rank": [
+          "shipping_address_7242689a_02",
+          "account_security_afb16737_02",
+          "shipping_address_7242689a_01",
+          "privacy_cs_0c4fad81_01",
+          "shipping_remote_104aa5d1_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.63
+      }
+    },
+    {
+      "id": "r046",
+      "numpy": {
+        "rank": [
+          "warranty_battery_a9dec946_01",
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_00",
+          "warranty_1f88fd5f_02",
+          "warranty_jewelry_579c96b6_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.214
+      },
+      "qdrant": {
+        "rank": [
+          "warranty_battery_a9dec946_01",
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_00",
+          "warranty_1f88fd5f_02",
+          "warranty_jewelry_579c96b6_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.262
+      }
+    },
+    {
+      "id": "r047",
+      "qdrant": {
+        "rank": [
+          "install_appliance_ff51ceed_02",
+          "install_appliance_ff51ceed_01",
+          "repair_onsite_ede3d888_02",
+          "packaging_gift_89a65515_03",
+          "exchange_size_216f0802_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 35.214
+      },
+      "numpy": {
+        "rank": [
+          "install_appliance_ff51ceed_02",
+          "install_appliance_ff51ceed_01",
+          "repair_onsite_ede3d888_02",
+          "packaging_gift_89a65515_03",
+          "exchange_size_216f0802_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.693
+      }
+    },
+    {
+      "id": "r048",
+      "numpy": {
+        "rank": [
+          "repair_onsite_ede3d888_02",
+          "repair_onsite_ede3d888_01",
+          "price_protect_f0bf249d_03",
+          "install_appliance_ff51ceed_02",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.077
+      },
+      "qdrant": {
+        "rank": [
+          "repair_onsite_ede3d888_02",
+          "repair_onsite_ede3d888_01",
+          "price_protect_f0bf249d_03",
+          "install_appliance_ff51ceed_02",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.976
+      }
+    },
+    {
+      "id": "r049",
+      "qdrant": {
+        "rank": [
+          "warranty_jewelry_579c96b6_01",
+          "warranty_1f88fd5f_00",
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_02",
+          "install_appliance_ff51ceed_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 7.326
+      },
+      "numpy": {
+        "rank": [
+          "warranty_jewelry_579c96b6_01",
+          "warranty_1f88fd5f_00",
+          "repair_onsite_ede3d888_01",
+          "warranty_1f88fd5f_02",
+          "install_appliance_ff51ceed_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 3.916
+      }
+    },
+    {
+      "id": "r050",
+      "numpy": {
+        "rank": [
+          "installment_huabei_55f3f6f1_02",
+          "installment_huabei_55f3f6f1_01",
+          "refund_timeline_dbf0b0cb_01",
+          "payment_methods_82a85cb2_02",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 5.143
+      },
+      "qdrant": {
+        "rank": [
+          "installment_huabei_55f3f6f1_02",
+          "installment_huabei_55f3f6f1_01",
+          "refund_timeline_dbf0b0cb_01",
+          "payment_methods_82a85cb2_02",
+          "shipping_cod_9a3c8717_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.7
+      }
+    },
+    {
+      "id": "r051",
+      "qdrant": {
+        "rank": [
+          "invoice_vat_d600f1a3_01",
+          "invoice_vat_d600f1a3_02",
+          "faq_1021b2da_01",
+          "packaging_gift_89a65515_01",
+          "invoice_vat_d600f1a3_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 32.054
+      },
+      "numpy": {
+        "rank": [
+          "invoice_vat_d600f1a3_01",
+          "invoice_vat_d600f1a3_02",
+          "faq_1021b2da_01",
+          "packaging_gift_89a65515_01",
+          "invoice_vat_d600f1a3_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 5.517
+      }
+    },
+    {
+      "id": "r052",
+      "numpy": {
+        "rank": [
+          "membership_plus_ab644d62_01",
+          "promo_stacking_a3820716_01",
+          "membership_plus_ab644d62_02",
+          "membership_plus_ab644d62_03",
+          "coupons_2d68704d_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 4.23
+      },
+      "qdrant": {
+        "rank": [
+          "membership_plus_ab644d62_01",
+          "promo_stacking_a3820716_01",
+          "membership_plus_ab644d62_02",
+          "membership_plus_ab644d62_03",
+          "coupons_2d68704d_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 20.008
+      }
+    },
+    {
+      "id": "r053",
+      "qdrant": {
+        "rank": [
+          "points_expiry_52095870_01",
+          "points_expiry_52095870_00",
+          "points_expiry_52095870_03",
+          "installment_huabei_55f3f6f1_01",
+          "warranty_1f88fd5f_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 29.503
+      },
+      "numpy": {
+        "rank": [
+          "points_expiry_52095870_01",
+          "points_expiry_52095870_00",
+          "points_expiry_52095870_03",
+          "installment_huabei_55f3f6f1_01",
+          "warranty_1f88fd5f_00"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.287
+      }
+    },
+    {
+      "id": "r054",
+      "numpy": {
+        "rank": [
+          "account_security_afb16737_01",
+          "privacy_cs_0c4fad81_01",
+          "account_security_afb16737_02",
+          "privacy_cs_0c4fad81_02",
+          "complaint_sla_f6fe97f8_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.421
+      },
+      "qdrant": {
+        "rank": [
+          "account_security_afb16737_01",
+          "privacy_cs_0c4fad81_01",
+          "account_security_afb16737_02",
+          "privacy_cs_0c4fad81_02",
+          "complaint_sla_f6fe97f8_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 13.537
+      }
+    },
+    {
+      "id": "r055",
+      "qdrant": {
+        "rank": [
+          "gift_card_25ceb666_01",
+          "gift_card_25ceb666_02",
+          "packaging_gift_89a65515_02",
+          "packaging_gift_89a65515_01",
+          "return_apparel_bef262ac_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 31.559
+      },
+      "numpy": {
+        "rank": [
+          "gift_card_25ceb666_01",
+          "gift_card_25ceb666_02",
+          "packaging_gift_89a65515_02",
+          "packaging_gift_89a65515_01",
+          "return_apparel_bef262ac_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.375
+      }
+    },
+    {
+      "id": "r056",
+      "numpy": {
+        "rank": [
+          "size_guide_d5cd5f47_01",
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "size_guide_d5cd5f47_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.234
+      },
+      "qdrant": {
+        "rank": [
+          "size_guide_d5cd5f47_01",
+          "exchange_size_216f0802_02",
+          "size_guide_d5cd5f47_02",
+          "return_apparel_bef262ac_02",
+          "size_guide_d5cd5f47_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 28.412
+      }
+    },
+    {
+      "id": "r057",
+      "qdrant": {
+        "rank": [
+          "live_presale_2eba858e_01",
+          "promo_stacking_a3820716_03",
+          "installment_huabei_55f3f6f1_03",
+          "price_protect_f0bf249d_02",
+          "membership_plus_ab644d62_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 30.24
+      },
+      "numpy": {
+        "rank": [
+          "live_presale_2eba858e_01",
+          "promo_stacking_a3820716_03",
+          "installment_huabei_55f3f6f1_03",
+          "price_protect_f0bf249d_02",
+          "membership_plus_ab644d62_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 5.37
+      }
+    },
+    {
+      "id": "r058",
+      "numpy": {
+        "rank": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 5.012
+      },
+      "qdrant": {
+        "rank": [
+          "cross_border_60f6605a_02",
+          "return_policy_2f2e66b9_01",
+          "cross_border_60f6605a_01",
+          "return_apparel_bef262ac_01",
+          "return_policy_2f2e66b9_04"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 9.74
+      }
+    },
+    {
+      "id": "r059",
+      "qdrant": {
+        "rank": [
+          "complaint_sla_f6fe97f8_01",
+          "refund_timeline_dbf0b0cb_02",
+          "complaint_sla_f6fe97f8_02",
+          "return_policy_2f2e66b9_03",
+          "privacy_cs_0c4fad81_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 26.478
+      },
+      "numpy": {
+        "rank": [
+          "complaint_sla_f6fe97f8_01",
+          "refund_timeline_dbf0b0cb_02",
+          "complaint_sla_f6fe97f8_02",
+          "return_policy_2f2e66b9_03",
+          "privacy_cs_0c4fad81_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 8.402
+      }
+    },
+    {
+      "id": "r060",
+      "numpy": {
+        "rank": [
+          "faq_1021b2da_03",
+          "return_policy_2f2e66b9_04",
+          "handoff_hours_2d7a34e9_01",
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.662
+      },
+      "qdrant": {
+        "rank": [
+          "faq_1021b2da_03",
+          "return_policy_2f2e66b9_04",
+          "handoff_hours_2d7a34e9_01",
+          "return_policy_2f2e66b9_03",
+          "return_electronics_ecb5e89c_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 16.559
+      }
+    },
+    {
+      "id": "r061",
+      "qdrant": {
+        "rank": [
+          "price_protect_f0bf249d_01",
+          "return_apparel_bef262ac_03",
+          "price_protect_f0bf249d_03",
+          "repair_onsite_ede3d888_02",
+          "packaging_gift_89a65515_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 18.7
+      },
+      "numpy": {
+        "rank": [
+          "price_protect_f0bf249d_01",
+          "return_apparel_bef262ac_03",
+          "price_protect_f0bf249d_03",
+          "repair_onsite_ede3d888_02",
+          "packaging_gift_89a65515_03"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 10.339
+      }
+    },
+    {
+      "id": "r062",
+      "numpy": {
+        "rank": [
+          "restock_notify_8fe4d981_01",
+          "restock_notify_8fe4d981_02",
+          "repair_onsite_ede3d888_03",
+          "shipping_6c5f3232_00",
+          "cross_border_60f6605a_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 11.179
+      },
+      "qdrant": {
+        "rank": [
+          "restock_notify_8fe4d981_01",
+          "restock_notify_8fe4d981_02",
+          "repair_onsite_ede3d888_03",
+          "shipping_6c5f3232_00",
+          "cross_border_60f6605a_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 32.458
+      }
+    },
+    {
+      "id": "r063",
+      "qdrant": {
+        "rank": [
+          "packaging_gift_89a65515_01",
+          "packaging_gift_89a65515_02",
+          "gift_card_25ceb666_01",
+          "invoice_vat_d600f1a3_01",
+          "faq_1021b2da_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 16.094
+      },
+      "numpy": {
+        "rank": [
+          "packaging_gift_89a65515_01",
+          "packaging_gift_89a65515_02",
+          "gift_card_25ceb666_01",
+          "invoice_vat_d600f1a3_01",
+          "faq_1021b2da_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 11.204
+      }
+    },
+    {
+      "id": "r064",
+      "numpy": {
+        "rank": [
+          "privacy_cs_0c4fad81_01",
+          "handoff_hours_2d7a34e9_01",
+          "account_security_afb16737_02",
+          "complaint_sla_f6fe97f8_02",
+          "privacy_cs_0c4fad81_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 12.003
+      },
+      "qdrant": {
+        "rank": [
+          "privacy_cs_0c4fad81_01",
+          "handoff_hours_2d7a34e9_01",
+          "account_security_afb16737_02",
+          "complaint_sla_f6fe97f8_02",
+          "privacy_cs_0c4fad81_02"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 37.12
+      }
+    },
+    {
+      "id": "r065",
+      "qdrant": {
+        "rank": [
+          "membership_plus_ab644d62_03",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 16.021
+      },
+      "numpy": {
+        "rank": [
+          "membership_plus_ab644d62_03",
+          "promo_stacking_a3820716_02",
+          "coupons_2d68704d_00",
+          "return_custom_d31491b4_03",
+          "promo_stacking_a3820716_01"
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "ms": 11.174
+      }
+    }
+  ]
+}

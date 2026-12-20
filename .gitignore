@@ -39,3 +39,8 @@ build/
 *.sqlite*
 *.log
 node_modules/
+
+frontend/dist/
+*.tsbuildinfo
+output/playwright/
+.playwright-cli/

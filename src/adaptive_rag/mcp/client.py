@@ -15,6 +15,7 @@ MCP_NAMES = {"mcp_store_hours", "mcp_warehouse_cutoff"}
 
 class MCPToolProxy(Tool):
     def __init__(self, session, definition, timeout):
+        self.session = session
         name = definition.name
         if (
             name not in MCP_NAMES

@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-20",
+  "mode": "Docker Desktop Linux，离线 LLM，真实本地 BGE 编码及精排，演示数据",
+  "paid_requests": 0,
+  "versions": {
+    "engine": "29.10.2",
+    "cli": "29.10.2",
+    "compose": "5.8.1",
+    "postgresql": "17.12",
+    "redis": "8.12.2",
+    "qdrant": "1.20.4"
+  },
+  "environment": {
+    "ENABLE_LLM": 0,
+    "ENABLE_MCP": 1,
+    "NUMPY_FALLBACK": 0,
+    "COMPOSE_DISABLE_ENV_FILE": 1,
+    "host": "127.0.0.1"
+  },
+  "regression": {
+    "scope": "主机开发环境，补齐规划观测后",
+    "pytest": 292,
+    "vitest": 12,
+    "ruff_check": true,
+    "ruff_format_files": 159,
+    "pip_check": true,
+    "frontend_build": true
+  },
+  "db_columns": [
+    "order_status",
+    "pending_count",
+    "idempotency_count",
+    "executed_audits",
+    "receipt_messages",
+    "alembic_version"
+  ],
+  "phases": {
+    "initial": "新库查询并提案",
+    "restart": "容器 ID 保持，启动时间变化。核对原提案、历史与 trace 后显式确认",
+    "recreate": "容器 ID 全部变化，沿用卷，重放同一 action_id，再次查询业务状态"
+  },
+  "memory_mib_sample": {
+    "note": "重建后再次 SSE 查询时的单次 docker stats 快照，非峰值",
+    "light_app": 839.2,
+    "full_app": 877.2,
+    "db": 26.52,
+    "qdrant": 149.9,
+    "redis": 8.668
+  },
+  "shutdown": {
+    "exit_codes": {
+      "light_app": 0,
+      "full_app": 0,
+      "db": 0,
+      "redis": 0,
+      "qdrant": 143
+    },
+    "qdrant": "Docker kill signal=15，服务日志 SIGTERM received，随后 die 143",
+    "oom_killed": false,
+    "remaining_containers_networks_volumes_app_images": 0,
+    "bind_verified_free": [
+      18151,
+      18152
+    ],
+    "retained": "依赖镜像和构建缓存"
+  },
+  "full": {
+    "mode": "full",
+    "port": 18152,
+    "capabilities": {
+      "ready": true,
+      "degraded": [],
+      "database": "postgresql",
+      "vector": "qdrant",
+      "redis": "ready",
+      "cache": "redis",
+      "rate_limit": "redis",
+      "embedding": "bge-small-zh-v1.5",
+      "reranker": "bge-reranker-base",
+      "llm": "disabled",
+      "llm_model": null,
+      "mcp": "ready"
+    },
+    "containers": {
+      "initial": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:21:48.605646515Z",
+          "id": "07bdb8220a54"
+        },
+        "db": {
+          "health": "healthy",
+          "started": "2026-12-20T08:11:56.152173463Z",
+          "id": "e06bff083f09"
+        },
+        "redis": {
+          "health": "healthy",
+          "started": "2026-12-20T08:11:56.024325521Z",
+          "id": "6216cf2d1ffc"
+        },
+        "qdrant": {
+          "health": "healthy",
+          "started": "2026-12-20T08:11:56.258432161Z",
+          "id": "5fcea59e9c43"
+        }
+      },
+      "restart": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:41.672794998Z",
+          "id": "07bdb8220a54"
+        },
+        "db": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:36.197076629Z",
+          "id": "e06bff083f09"
+        },
+        "redis": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:36.266796172Z",
+          "id": "6216cf2d1ffc"
+        },
+        "qdrant": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:36.136715207Z",
+          "id": "5fcea59e9c43"
+        }
+      },
+      "recreate": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:23:15.116229668Z",
+          "id": "54685bbf544b"
+        },
+        "db": {
+          "health": "healthy",
+          "started": "2026-12-20T08:23:09.473538307Z",
+          "id": "6cb567f75b4f"
+        },
+        "redis": {
+          "health": "healthy",
+          "started": "2026-12-20T08:23:09.36356347Z",
+          "id": "f61b37079264"
+        },
+        "qdrant": {
+          "health": "healthy",
+          "started": "2026-12-20T08:23:09.254774601Z",
+          "id": "aea12d618ba6"
+        }
+      }
+    },
+    "uid": 10001,
+    "api_key_empty": true,
+    "frontend_assets": [
+      "/assets/index-C_2CDu1p.js",
+      "/assets/index-onjjsY94.css"
+    ],
+    "sse": {
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "refuse"
+      ],
+      "chunks": 4,
+      "start": true,
+      "done": true,
+      "body_match": true
+    },
+    "retrieval": {
+      "first": "return_policy_2f2e66b9_02",
+      "follow_up": "return_policy_2f2e66b9_02",
+      "source": "extract"
+    },
+    "mcp": {
+      "transport": "stdio",
+      "tool": {
+        "name": "mcp_warehouse_cutoff",
+        "status": "simulated"
+      },
+      "cutoff": "16:00"
+    },
+    "redis": {
+      "keys": 1,
+      "ttl_seconds": 57,
+      "rate_entries": 10
+    },
+    "qdrant": {
+      "collections": 1,
+      "points": 127,
+      "dimension": 512,
+      "requests_seen": 2
+    },
+    "postgres": "desk|17.12 (Debian 17.12-1.pgdg12+1)",
+    "pending": {
+      "order_status": "paid",
+      "pending_count": 1,
+      "idempotency_count": 0,
+      "executed_audits": 0,
+      "receipt_messages": 0,
+      "alembic_version": "002_history"
+    },
+    "metrics": [
+      "rag_duration_seconds_count{stage=\"sse_first_event\"} 1.0",
+      "rag_duration_seconds_count{stage=\"sse_first_answer_chunk\"} 1.0",
+      "rag_duration_seconds_count{stage=\"sse_complete\"} 1.0",
+      "rag_llm_tokens_total 0.0",
+      "rag_routes_total{strategy=\"multi\"} 3.0",
+      "rag_routes_total{strategy=\"agent\"} 3.0",
+      "rag_cache_total{state=\"miss\"} 1.0",
+      "rag_cache_total{state=\"hit\"} 1.0",
+      "rag_cache_total{state=\"bypass\"} 1.0",
+      "rag_tools_total{status=\"simulated\",tool=\"mcp_warehouse_cutoff\"} 1.0",
+      "rag_tools_total{status=\"read\",tool=\"get_order\"} 2.0",
+      "rag_tools_total{status=\"pending\",tool=\"cancel_order\"} 1.0"
+    ],
+    "backend_logs": [
+      {
+        "cache": "miss",
+        "backend": "qdrant",
+        "rerank_ms": 1939.56
+      },
+      {
+        "cache": "hit",
+        "backend": "cache",
+        "rerank_ms": 320.04
+      },
+      {
+        "cache": "bypass",
+        "backend": "qdrant",
+        "rerank_ms": 417.44
+      }
+    ],
+    "trace": [
+      "start",
+      "sse_first_event",
+      "route",
+      "retrieval",
+      "sse_first_answer_chunk",
+      "sse_complete",
+      "end"
+    ],
+    "executed": {
+      "order_status": "cancelled",
+      "pending_count": 0,
+      "idempotency_count": 1,
+      "executed_audits": 1,
+      "receipt_messages": 1,
+      "alembic_version": "002_history"
+    },
+    "replayed": {
+      "order_status": "cancelled",
+      "pending_count": 0,
+      "idempotency_count": 1,
+      "executed_audits": 1,
+      "receipt_messages": 1,
+      "alembic_version": "002_history"
+    },
+    "same_receipt": true,
+    "latest_order": "cancelled",
+    "after_recreate": {
+      "stream_events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "backend": "qdrant",
+      "cache": "miss",
+      "rerank_ms": 308.42,
+      "pip_check": true,
+      "model_read_only": true,
+      "mcp_subprocess": true,
+      "no_app_db": true,
+      "qdrant_queries": true,
+      "redis_rate": true
+    },
+    "image_id_prefix": "e3759ff8e108",
+    "chrome_after_recreate": [
+      "已登录",
+      "离线检索",
+      "定制商品摘录",
+      "三个历史会话",
+      "已执行卡片",
+      "已取消订单状态"
+    ],
+    "http": {
+      "health": 200,
+      "ready": 200,
+      "unauthenticated_sessions": 401,
+      "metrics": 200,
+      "confirm": [
+        "executed",
+        "replayed"
+      ]
+    },
+    "initial_db": {
+      "order_status": "paid",
+      "pending_count": 0,
+      "idempotency_count": 0,
+      "executed_audits": 0,
+      "receipt_messages": 0,
+      "alembic_version": "002_history"
+    }
+  },
+  "light": {
+    "mode": "light",
+    "port": 18151,
+    "capabilities": {
+      "ready": true,
+      "degraded": [],
+      "database": "sqlite",
+      "vector": "numpy",
+      "redis": "disabled",
+      "cache": "memory",
+      "rate_limit": "memory",
+      "embedding": "bge-small-zh-v1.5",
+      "reranker": "bge-reranker-base",
+      "llm": "disabled",
+      "llm_model": null,
+      "mcp": "ready"
+    },
+    "containers": {
+      "initial": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:04.759533511Z",
+          "id": "a0e01fa33305"
+        }
+      },
+      "restart": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:22:28.795558783Z",
+          "id": "a0e01fa33305"
+        }
+      },
+      "recreate": {
+        "app": {
+          "health": "healthy",
+          "started": "2026-12-20T08:23:10.730435402Z",
+          "id": "d1ddbd311577"
+        }
+      }
+    },
+    "uid": 10001,
+    "api_key_empty": true,
+    "frontend_assets": [
+      "/assets/index-C_2CDu1p.js",
+      "/assets/index-onjjsY94.css"
+    ],
+    "sse": {
+      "nodes": [
+        "guardrail",
+        "classify",
+        "route",
+        "multi",
+        "refuse"
+      ],
+      "chunks": 4,
+      "start": true,
+      "done": true,
+      "body_match": true
+    },
+    "retrieval": {
+      "first": "return_policy_2f2e66b9_02",
+      "follow_up": "return_policy_2f2e66b9_02",
+      "source": "extract"
+    },
+    "mcp": {
+      "transport": "stdio",
+      "tool": {
+        "name": "mcp_warehouse_cutoff",
+        "status": "simulated"
+      },
+      "cutoff": "16:00"
+    },
+    "pending": {
+      "order_status": "paid",
+      "pending_count": 1,
+      "idempotency_count": 0,
+      "executed_audits": 0,
+      "receipt_messages": 0,
+      "alembic_version": "002_history"
+    },
+    "metrics": [
+      "rag_duration_seconds_count{stage=\"sse_first_event\"} 1.0",
+      "rag_duration_seconds_count{stage=\"sse_first_answer_chunk\"} 1.0",
+      "rag_duration_seconds_count{stage=\"sse_complete\"} 1.0",
+      "rag_llm_tokens_total 0.0",
+      "rag_routes_total{strategy=\"multi\"} 3.0",
+      "rag_routes_total{strategy=\"agent\"} 3.0",
+      "rag_cache_total{state=\"miss\"} 1.0",
+      "rag_cache_total{state=\"hit\"} 1.0",
+      "rag_cache_total{state=\"bypass\"} 1.0",
+      "rag_tools_total{status=\"simulated\",tool=\"mcp_warehouse_cutoff\"} 1.0",
+      "rag_tools_total{status=\"read\",tool=\"get_order\"} 2.0",
+      "rag_tools_total{status=\"pending\",tool=\"cancel_order\"} 1.0"
+    ],
+    "backend_logs": [
+      {
+        "cache": "miss",
+        "backend": "numpy",
+        "rerank_ms": 317.51
+      },
+      {
+        "cache": "hit",
+        "backend": "cache",
+        "rerank_ms": 268.78
+      },
+      {
+        "cache": "bypass",
+        "backend": "numpy",
+        "rerank_ms": 337.72
+      }
+    ],
+    "trace": [
+      "start",
+      "sse_first_event",
+      "route",
+      "retrieval",
+      "sse_first_answer_chunk",
+      "sse_complete",
+      "end"
+    ],
+    "executed": {
+      "order_status": "cancelled",
+      "pending_count": 0,
+      "idempotency_count": 1,
+      "executed_audits": 1,
+      "receipt_messages": 1,
+      "alembic_version": "002_history"
+    },
+    "replayed": {
+      "order_status": "cancelled",
+      "pending_count": 0,
+      "idempotency_count": 1,
+      "executed_audits": 1,
+      "receipt_messages": 1,
+      "alembic_version": "002_history"
+    },
+    "same_receipt": true,
+    "latest_order": "cancelled",
+    "after_recreate": {
+      "stream_events": [
+        "started",
+        "node",
+        "node",
+        "node",
+        "node",
+        "node",
+        "token",
+        "token",
+        "token",
+        "token",
+        "answer",
+        "done"
+      ],
+      "backend": "numpy",
+      "cache": "miss",
+      "rerank_ms": 1594.16,
+      "pip_check": true,
+      "model_read_only": true,
+      "mcp_subprocess": true
+    },
+    "image_id_prefix": "7822486e7aa7",
+    "chrome_after_recreate": [
+      "已登录",
+      "离线检索",
+      "定制商品摘录",
+      "三个历史会话",
+      "已执行卡片",
+      "已取消订单状态"
+    ],
+    "http": {
+      "health": 200,
+      "ready": 200,
+      "unauthenticated_sessions": 401,
+      "metrics": 200,
+      "confirm": [
+        "executed",
+        "replayed"
+      ]
+    },
+    "initial_db": {
+      "order_status": "paid",
+      "pending_count": 0,
+      "idempotency_count": 0,
+      "executed_audits": 0,
+      "receipt_messages": 0,
+      "alembic_version": "002_history"
+    }
+  }
+}

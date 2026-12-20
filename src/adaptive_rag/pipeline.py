@@ -151,6 +151,8 @@ class RAGPipeline:
                 dict(
                     query=q,
                     ms=recall.ms,
+                    cache=getattr(recall, "cache_status", "off"),
+                    backend=getattr(recall, "backend", None),
                     failures=recall.failures,
                     **{name: describe(hits) for name, hits in recall.stages.items()},
                 )

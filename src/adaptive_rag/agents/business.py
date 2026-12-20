@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from dataclasses import replace
 from time import perf_counter
 
@@ -7,6 +8,7 @@ from ..mcp.client import local_tools
 from ..retrieval.base import Hit
 from ..retrieval.context import build_context
 from ..services.actions import ActionService
+from ..services.runtime import binding
 from ..skills.loader import SkillMatcher
 from ..tools.base import ToolContext
 from ..tools.factory import build_registry
@@ -23,11 +25,21 @@ class BusinessAgent:
         self.retrieval = retrieval
         self.checker = checker
         self.matcher = SkillMatcher()
+        self.registry = None
+        self.mcp_status = "disabled"
         self.actions = ActionService(db, settings.pending_action_ttl)
 
     async def run(self, q, intent, trace_id, calls, read_only=False):
         s = self.settings
-        ctx = ToolContext(s.demo_user, s.session_id, trace_id)
+        request = binding.get()
+        if self.registry is not None and request is None:
+            raise RuntimeError("缺少请求身份")
+        ctx = (
+            request.identity
+            if request
+            else ToolContext(s.demo_user, s.session_id, trace_id)
+        )
+        read_only = read_only or bool(request and request.read_only)
         trace = dict(
             tool_results=[],
             tool_call_count=0,
@@ -40,13 +52,19 @@ class BusinessAgent:
         )
         try:
             await self.db.initialize()
-            registry = build_registry(self.db, self.corpus, self.retrieval, s)
+            registry = self.registry or build_registry(
+                self.db, self.corpus, self.retrieval, s
+            )
             skill = self.matcher.match(q, intent) if s.skills_enabled else None
             if mcp_target(q):
                 skill = None
-            async with local_tools(
-                registry, bool(s.mcp_enabled and mcp_target(q))
-            ) as mcp:
+            enabled = bool(s.mcp_enabled and mcp_target(q))
+            manager = (
+                nullcontext(self.mcp_status if enabled else "disabled")
+                if self.registry
+                else local_tools(registry, enabled)
+            )
+            async with manager as mcp:
                 allowed = allowed_names(q, skill, registry, read_only)
                 trace.update(
                     skill=skill.name if skill else None,
