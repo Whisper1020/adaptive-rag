@@ -1,0 +1,28 @@
+{
+  "name": "return_handling",
+  "description": "退货与退款",
+  "triggers": [
+    "退货",
+    "退款",
+    "售后",
+    "无理由",
+    "退钱",
+    "能退"
+  ],
+  "intents": [
+    "refund",
+    "return_exchange"
+  ],
+  "steps": [
+    "核对订单",
+    "核对商品与政策或退款状态",
+    "申请需确认"
+  ],
+  "tools": [
+    "get_order",
+    "get_order_items",
+    "get_refund_status",
+    "create_return_request",
+    "create_refund_request"
+  ]
+}

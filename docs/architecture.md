@@ -46,8 +46,19 @@
 
 ## 5. 自适应流程
 
-[CLI](../src/adaptive_rag/cli.py) 仅在指定 `--adaptive` 时构建 [AdaptiveRAG](../src/adaptive_rag/agents/graph.py)。图编译一次，每个请求只输入 user_query。护栏先检查输入，通过后分别判断用户想做什么和需要哪些证据。寒暄、业务占位、拒答均可绕过检索。
+[CLI](../src/adaptive_rag/cli.py) 仅在指定 `--adaptive` 时构建 [AdaptiveRAG](../src/adaptive_rag/agents/graph.py)。图编译一次，每个请求只输入 user_query。护栏先检查输入，通过后分别判断用户想做什么和需要哪些证据。寒暄、纯订单查询、拒答均可绕过检索。
 
 SINGLE 和 MULTI 复用上面的 `RAGPipeline.retrieve`、`build_context` 及答案校验。MULTI 交给 [SelfRAGLoop](../src/adaptive_rag/retrieval/self_rag.py) 累积候选，使用预算内证据判断是否继续。图中的 verify 节点检查答案，只有明确缺乏支持的草稿才能转到 correct，之后还需重新核验。
 
 以新疆运费问题为例，命中包邮条款后展开同篇地区表，第一轮就能回答。离线只能展示证据和路径，无法给出模型充分性判断。详见[节点图与实测记录](phase3.md)。
+
+
+## 6. 业务工具和确认
+
+[BusinessAgent.run](../src/adaptive_rag/agents/business.py) 接管 AGENT 节点。身份来自运行配置。Skill 和显式请求限定可见工具，[Planner](../src/adaptive_rag/agents/planner.py) 提出静态计划，[Executor](../src/adaptive_rag/agents/executor.py) 独立校验并按预算顺序执行。模型不可用时，规则规划仍经过同一校验。
+
+- 查询 ORD10001 的事实来自用户可见的本地订单。业务结果在 `trace.business` 中以 result_id 标识。
+- ORD10002 的定制属性来自订单明细，退货规则来自 `search_knowledge` 调用的原有检索链路。业务事实和政策原文共同送入核验器，政策编号仍需通过引用校验。
+- 取消 ORD10003 只生成持久化提案。确认命令独立调用 [ActionService.resolve](../src/adaptive_rag/services/actions.py)，重新核对身份、有效期、工具参数和当前状态，在同一事务中提交业务变更、回执、审计与操作状态。重复确认重放首次结果。
+
+本地 MCP 使用官方 SDK 和标准输入输出，工具经过白名单、Schema 与风险检查。协议、数据表和异常处理见[Phase 4 报告](phase4.md)。

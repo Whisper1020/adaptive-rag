@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from statistics import mean
+from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from dotenv import dotenv_values
@@ -399,33 +400,36 @@ async def main(args):
         if args.part == "checks":
             await checks(args, corpus, model, report)
         else:
-            settings = Settings.adaptive(
-                offline=not args.live,
-                reranker_model=args.reranker_model,
-                multi_context=args.multi_context,
-            )
-            start = perf_counter()
-            app = AdaptiveRAG(
-                corpus,
-                BGE(offline=True),
-                model,
-                settings,
-                scorer=CrossEncoderScorer(replace(settings, offline=True)),
-            )
-            pipe = app.retrieval().pipeline
-            pipe.scorer.load()
-            report.update(
-                load_ms=(perf_counter() - start) * 1000,
-                embedding=pipe.index.dense.embedder.model_name,
-                reranker=Path(args.reranker_model).name,
-                multi_context=args.multi_context,
-            )
-            if args.part == "routes":
-                await routes(args, app, report)
-            elif args.part == "feedback":
-                await feedback(app, model, report)
-            else:
-                await compare(args, app, report, model)
+            with TemporaryDirectory() as demo:
+                settings = Settings.adaptive(
+                    business_db_path=Path(demo) / "demo.sqlite",
+                    offline=not args.live,
+                    reranker_model=args.reranker_model,
+                    multi_context=args.multi_context,
+                )
+                start = perf_counter()
+                app = AdaptiveRAG(
+                    corpus,
+                    BGE(offline=True),
+                    model,
+                    settings,
+                    scorer=CrossEncoderScorer(replace(settings, offline=True)),
+                )
+                pipe = app.retrieval().pipeline
+                pipe.scorer.load()
+                report.update(
+                    load_ms=(perf_counter() - start) * 1000,
+                    embedding=pipe.index.dense.embedder.model_name,
+                    reranker=Path(args.reranker_model).name,
+                    multi_context=args.multi_context,
+                )
+                if args.part == "routes":
+                    await routes(args, app, report)
+                elif args.part == "feedback":
+                    await feedback(app, model, report)
+                else:
+                    await compare(args, app, report, model)
+                await app.close()
     save(args, report)
 
 

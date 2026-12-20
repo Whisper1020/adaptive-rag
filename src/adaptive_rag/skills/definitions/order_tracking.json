@@ -1,0 +1,26 @@
+{
+  "name": "order_tracking",
+  "description": "订单与物流",
+  "triggers": [
+    "物流",
+    "快递",
+    "到哪",
+    "发货",
+    "运单",
+    "订单",
+    "ORD"
+  ],
+  "intents": [
+    "order_inquiry",
+    "logistics"
+  ],
+  "steps": [
+    "查看订单",
+    "按需查看明细和发货时间"
+  ],
+  "tools": [
+    "get_order",
+    "get_order_items",
+    "track_shipment"
+  ]
+}

@@ -29,12 +29,22 @@ class FaithfulnessResult(BaseModel):
 
 class FaithfulnessChecker:
     async def check(
-        self, query: str, answer: Answer, context: Context, model: LanguageModel | None
+        self,
+        query: str,
+        answer: Answer,
+        context: Context,
+        model: LanguageModel | None,
+        *,
+        business: list[dict] | None = None,
     ):
-        if not model or not context.evidence or answer.refused:
+        if not model or (not context.evidence and not business) or answer.refused:
             return None
         prompt = json.dumps(
             dict(query=query, answer=answer.model_dump()), ensure_ascii=False
         )
-        raw = await model.generate(CHECK, prompt + "\n证据\n" + context.text)
+        instruction = CHECK
+        if business:
+            instruction += "业务事实仅与成功工具结果核对，纯业务回答无需政策编号。申请不等于审核或到账，未确认不能视为执行。"
+            prompt += "\n成功工具结果\n" + json.dumps(business, ensure_ascii=False)
+        raw = await model.generate(instruction, prompt + "\n证据\n" + context.text)
         return FaithfulnessResult.model_validate_json(raw)

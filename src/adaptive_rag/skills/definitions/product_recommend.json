@@ -1,0 +1,26 @@
+{
+  "name": "product_recommend",
+  "description": "商品推荐和查询",
+  "triggers": [
+    "推荐",
+    "库存",
+    "商品",
+    "SKU-",
+    "有货"
+  ],
+  "intents": [
+    "recommendation",
+    "product_consult"
+  ],
+  "steps": [
+    "匹配商品",
+    "核对库存、规格或保修"
+  ],
+  "tools": [
+    "search_products",
+    "recommend_products",
+    "check_inventory",
+    "get_product_detail",
+    "get_warranty"
+  ]
+}

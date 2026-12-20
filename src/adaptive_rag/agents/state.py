@@ -13,6 +13,7 @@ class AgentInput(TypedDict):
 
 
 class AgentState(AgentInput, total=False):
+    business: dict
     trace_id: str
     intent: IntentResult
     classification: dict

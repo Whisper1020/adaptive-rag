@@ -1,6 +1,6 @@
 # adaptive-rag
 
-一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md) 和 [Phase 3 自适应工作流](docs/phase3.md)。业务工具与网页服务见[后续路线](docs/roadmap.md)。
+一个能追溯到原始政策段落的电商问答系统。沿着 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 的技术路线独立复现。已实现基础问答、[Phase 2 混合检索](docs/phase2.md)、[Phase 3 自适应工作流](docs/phase3.md) 和 [Phase 4 电商 Agent](docs/phase4.md)。网页服务见[后续路线](docs/roadmap.md)。
 
 ## 从一个问题开始
 
@@ -68,14 +68,31 @@ python examples/inspect_documents.py .\samples\policy.pdf .\samples\policy.docx
 
 ## Phase 3 自适应问答
 
-加 `--adaptive` 后由 LangGraph 在直接答复、单轮检索、多轮检索、业务占位和拒答间选择。下列命令均离线。第二条需要本地 BGE 和重排权重，权重存放在独立目录时可指定 `--reranker-model`。
+加 `--adaptive` 后由 LangGraph 在直接答复、单轮检索、多轮检索、模拟业务工具和拒答间选择。下列命令均离线。第二条需要本地 BGE 和重排权重，权重存放在独立目录时可指定 `--reranker-model`。
 
 ```powershell
 python -m adaptive_rag --adaptive --offline --trace "你好"
 python -m adaptive_rag --adaptive --offline --retrieve-only --json "跨境购能七天无理由吗？清关多久？"
 ```
 
-在线生成请配置密钥并移除 `--offline` 与 `--retrieve-only`。一次提问可能触发多次付费请求。MULTI 默认最多查 3 轮，先展开同篇证据再判断缺口。所有自适应知识库答复都要检查引用和事实，最多纠错一次。订单、物流等操作仍未接入。见[设计、逐题实验与复现方式](docs/phase3.md)。
+在线生成请配置密钥并移除 `--offline` 与 `--retrieve-only`。一次提问可能触发多次付费请求。MULTI 默认最多查 3 轮，先展开同篇证据再判断缺口。所有自适应知识库答复都要检查引用和事实，最多纠错一次。Phase 4 另为 AGENT 分支接入本地模拟订单与物流。见[设计、逐题实验与复现方式](docs/phase3.md)。
+
+## Phase 4 本地模拟业务
+
+使用独立的 SQLite 演示库。以下示例只访问本机，前两条查询不需要下载向量模型。跨进程确认需沿用同一库、用户与会话。只有明确确认才修改订单或创建售后记录。
+
+```powershell
+python -m adaptive_rag --init-db
+python -m adaptive_rag --adaptive --offline --trace "查询 ORD10001 物流"
+python -m adaptive_rag --adaptive --offline --enable-mcp "仓库几点截单"
+$p = python -m adaptive_rag --adaptive --offline --json "帮我取消 ORD10003" | ConvertFrom-Json
+$p.trace.business.pending_action
+# 核对提案后仅选一条运行
+# python -m adaptive_rag --confirm-action-id $p.trace.business.pending_action.action_id
+# python -m adaptive_rag --reject-action-id $p.trace.business.pending_action.action_id
+```
+
+默认库位于用户主目录下的 `.adaptive-rag/demo.sqlite3`。初始化只补齐缺失记录。模拟身份参数不提供真实认证，禁止录入真实订单和个人信息。在线模式可能向 OpenAI 发送工具定义、必要的模拟业务结果和政策证据。详见[工具清单、事务、MCP 与验收](docs/phase4.md)。
 
 ## 测试与源码
 

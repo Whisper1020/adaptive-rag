@@ -1,0 +1,353 @@
+{
+  "model": "gpt-6.2-sol",
+  "scenarios": {
+    "order": {
+      "query": "查询 ORD10001 的状态",
+      "expected": [
+        "get_order"
+      ],
+      "actual": [
+        "get_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查询订单状态",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10001"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": "用户仅查询订单状态，无需查询物流或执行写入操作。"
+      },
+      "plan_source": "llm",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_tracking",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 1,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "answer": "订单 ORD10001 已发货，金额 299.00 元，不可直接取消。",
+      "answer_source": "verified_template",
+      "citations": [],
+      "refused": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 246,
+          "ms": 3907.094500002131
+        },
+        {
+          "stage": "planner",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 867,
+          "ms": 5884.32830000238
+        },
+        {
+          "stage": "business_check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 382,
+          "ms": 2840.5908000022464
+        }
+      ],
+      "ms": 12650.156600000628,
+      "stage_ms": {
+        "planner": 5886.243100001593,
+        "executor": 5.768200000602519,
+        "answer": 2840.7202000016696
+      },
+      "passed": true
+    },
+    "mixed": {
+      "query": "ORD10002 还能七天无理由退货吗",
+      "expected": [
+        "get_order",
+        "get_order_items",
+        "search_knowledge"
+      ],
+      "actual": [
+        "get_order",
+        "get_order_items",
+        "search_knowledge"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查询订单状态和收货时间",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "核对商品及其定制属性",
+            "tool_name": "get_order_items",
+            "arguments": {
+              "order_id": "ORD10002"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 3,
+            "goal": "查询七天无理由退货的期限和适用条件",
+            "tool_name": "search_knowledge",
+            "arguments": {
+              "query": "ORD10002 还能七天无理由退货吗"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": "结合收货时间、商品属性和退货政策判断是否仍可退货。用户仅咨询，不提交退货申请。"
+      },
+      "plan_source": "llm",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "return_handling",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 3,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ]
+      ],
+      "checks": [
+        {
+          "status": "supported",
+          "complete": true,
+          "span_count": 0
+        }
+      ],
+      "answer": "不能。ORD10002 已签收，订单里的马克杯是定制商品，即使签收未满 7 天，也不适用七天无理由退货。如果商品破损、错发或与描述严重不符，仍可申请退货。",
+      "answer_source": "verified_llm",
+      "citations": [
+        "return_policy_2f2e66b9_02"
+      ],
+      "refused": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 261,
+          "ms": 1940.9625999978743
+        },
+        {
+          "stage": "planner",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 999,
+          "ms": 3573.5167999991972
+        },
+        {
+          "stage": "business_generate",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 853,
+          "ms": 2527.2050999992643
+        },
+        {
+          "stage": "business_check",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 1001,
+          "ms": 1901.1841999999888
+        }
+      ],
+      "ms": 10882.339099996898,
+      "stage_ms": {
+        "planner": 3577.5749999993423,
+        "executor": 931.2728999975661,
+        "answer": 4428.634899999452
+      },
+      "passed": true
+    },
+    "cancel": {
+      "query": "帮我取消 ORD10003",
+      "expected": [
+        "get_order",
+        "cancel_order"
+      ],
+      "actual": [
+        "get_order",
+        "cancel_order"
+      ],
+      "plan": {
+        "steps": [
+          {
+            "step_id": 1,
+            "goal": "查询订单状态及是否符合取消条件",
+            "tool_name": "get_order",
+            "arguments": {
+              "order_id": "ORD10003"
+            },
+            "needs_retrieval": false
+          },
+          {
+            "step_id": 2,
+            "goal": "仅在订单符合取消条件时生成待确认的取消提案",
+            "tool_name": "cancel_order",
+            "arguments": {
+              "order_id": "ORD10003"
+            },
+            "needs_retrieval": false
+          }
+        ],
+        "rationale": "用户明确要求取消订单，先核验订单是否可取消，再按核验结果申请取消，不直接执行。"
+      },
+      "plan_source": "llm",
+      "plan_error": null,
+      "strategy": "agent",
+      "skill": "order_cancellation",
+      "path_match": true,
+      "arguments_match": true,
+      "tool_count": 2,
+      "tool_status": [
+        [
+          "read",
+          null,
+          "allowed",
+          "local"
+        ],
+        [
+          "pending",
+          null,
+          "confirmation_required",
+          "local"
+        ]
+      ],
+      "checks": [],
+      "answer": "模拟取消订单 ORD10003，等待确认，尚未执行。 确认或拒绝时使用操作编号 <action_id>。",
+      "answer_source": "template",
+      "citations": [],
+      "refused": false,
+      "calls": [
+        {
+          "stage": "intent",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 248,
+          "ms": 1648.8263999999617
+        },
+        {
+          "stage": "planner",
+          "model": "gpt-6.2-sol",
+          "success": true,
+          "tokens": 827,
+          "ms": 2887.045900002704
+        }
+      ],
+      "ms": 4557.99130000014,
+      "stage_ms": {
+        "planner": 2889.687099999719,
+        "executor": 16.25150000108988,
+        "answer": 0.019499999325489625
+      },
+      "passed": true
+    }
+  },
+  "warmup_ms": 9861.89739999827,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "bge-reranker-base",
+  "before": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "delivered",
+      "ORD10003": "paid",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 1,
+    "returns": 0,
+    "writes": 0,
+    "pending": 0
+  },
+  "proposed": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "delivered",
+      "ORD10003": "paid",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 1,
+    "returns": 0,
+    "writes": 0,
+    "pending": 1
+  },
+  "after": {
+    "orders": {
+      "ORD10001": "shipped",
+      "ORD10002": "delivered",
+      "ORD10003": "cancelled",
+      "ORD10004": "created",
+      "ORD10005": "cancelled",
+      "ORD10006": "refunding"
+    },
+    "refunds": 1,
+    "returns": 0,
+    "writes": 1,
+    "pending": 0
+  },
+  "cancel": [
+    "executed",
+    "replayed"
+  ],
+  "usage": {
+    "requests": 9,
+    "success": 9,
+    "failed": 0,
+    "known_tokens": 5684,
+    "unknown_usage": 0
+  },
+  "queries": 3,
+  "completed": 3,
+  "plan_match": 3,
+  "tools_match": 3,
+  "arguments_match": 3,
+  "tools": 6,
+  "unauthorized_writes": 0,
+  "duplicate_writes": 0
+}

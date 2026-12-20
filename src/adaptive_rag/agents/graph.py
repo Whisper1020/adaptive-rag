@@ -17,11 +17,13 @@ from ..pipeline import RAGPipeline, Result
 from ..providers.base import Embedder, LanguageModel
 from ..providers.metrics import Calls, usage
 from ..providers.reranker import PairScorer
+from ..repositories.db import Database
 from ..retrieval.base import Retriever
 from ..retrieval.context import Context
 from ..retrieval.ingest import Corpus
 from ..retrieval.self_rag import SelfRAGLoop
 from ..schemas.answer import Answer
+from .business import BusinessAgent
 from .intent import IntentClassifier
 from .router import AdaptiveRouter
 from .router import RetrievalStrategy as S
@@ -82,9 +84,16 @@ class AdaptiveRAG:
         self._loop = None
         self._dependencies = (corpus, embedder, retriever, scorer)
         self.classifier = IntentClassifier()
-        self.router = AdaptiveRouter()
+        self.router = AdaptiveRouter(self.settings.mcp_enabled)
         self.checker = FaithfulnessChecker()
+        self.database = Database(self.settings.business_db_path)
+        self.business = BusinessAgent(
+            self.database, self.settings, corpus, self.retrieval, self.checker
+        )
         self.graph = build_graph(self)
+
+    async def close(self):
+        await self.database.close()
 
     def retrieval(self) -> SelfRAGLoop:
         # Greetings and refusals must not load either local model.
@@ -139,12 +148,12 @@ class AdaptiveRAG:
         )
 
     async def agent(self, s, calls):
-        return dict(
-            answer=Answer(
-                answer="当前尚未接入订单、物流、退款查询或人工转接等业务能力，未执行任何操作。请通过商城官方渠道办理。",
-                citation_chunk_ids=[],
-                refused=False,
-            )
+        return await self.business.run(
+            s["user_query"],
+            s["intent"].label.value,
+            s["trace_id"],
+            calls,
+            self.retrieve_only,
         )
 
     async def retrieve(self, s, calls):
@@ -264,6 +273,8 @@ class AdaptiveRAG:
                 "validations",
             )
         }
+        if "business" in state:
+            trace["business"] = state["business"]
         trace.update(
             original=state["user_query"],
             strategy=state["strategy"].value,

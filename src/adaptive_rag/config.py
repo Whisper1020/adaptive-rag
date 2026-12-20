@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
 TextMode = Literal["body", "section", "full"]
@@ -29,11 +30,24 @@ class Settings:
     max_retrieval_hops: int = 3
     max_correction_attempts: int = 1
 
+    business_db_path: Path = Path.home() / ".adaptive-rag" / "demo.sqlite3"
+    demo_user: str = "u_demo"
+    session_id: str = "cli"
+    max_plan_steps: int = 6
+    max_tool_calls: int = 6
+    pending_action_ttl: int = 900
+    skills_enabled: bool = True
+    mcp_enabled: bool = False
+
     @classmethod
     def adaptive(cls, **overrides):
         return cls(**({"retriever": "hybrid", "rerank": True} | overrides))
 
     def __post_init__(self):
+        if min(
+            self.max_plan_steps, self.max_tool_calls, self.pending_action_ttl
+        ) < 1 or not all(x.strip() for x in (self.demo_user, self.session_id)):
+            raise ValueError("身份、步骤预算或确认期限无效")
         if self.multi_context not in {"chunk", "parent"} or self.max_retrieval_hops < 1:
             raise ValueError("无效的多轮证据设置")
         if self.max_correction_attempts not in (0, 1):

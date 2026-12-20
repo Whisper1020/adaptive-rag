@@ -15,6 +15,7 @@ from adaptive_rag.agents.router import (
 )
 from adaptive_rag.config import Settings
 from adaptive_rag.guardrails.injection import guardrail
+from adaptive_rag.repositories.db import Database
 from adaptive_rag.retrieval import Hit, load_corpus
 
 pytestmark = pytest.mark.asyncio
@@ -64,7 +65,11 @@ class Index:
 
 
 @pytest.fixture
-def db(tmp_path):
+def db(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "adaptive_rag.agents.graph.Database",
+        lambda path: Database(tmp_path / "test.db"),
+    )
     (tmp_path / "a.md").write_text(
         "# 跨境\n## 售后\n跨境不适用七天无理由。\n## 清关\n清关通常3-7天。",
         encoding="utf8",
@@ -188,10 +193,11 @@ async def test_routes_offline(db, q, strategy):
         assert t["faithfulness"] == "not_run" and not r.answer
 
 
-async def test_fast_and_agent_placeholder(db):
-    a = app(db, Fake(dict(INTENT, label="cancel_order")))
+async def test_fast_and_agent_proposal(db):
+    a = app(db, Fake(dict(INTENT, label="cancel_order"), "invalid"))
     assert not (await a.ask("你好")).answer.refused
     r = await a.ask("帮我取消 ORD10003")
+    assert r.trace["business"]["pending_action"]["status"] == "pending"
     assert "未执行" in r.answer.answer and not r.citations and a._loop is None
     assert r.trace["nodes"] == ["guardrail", "classify", "route", "agent"]
 

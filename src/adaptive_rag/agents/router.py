@@ -3,6 +3,7 @@ import re
 from enum import StrEnum
 
 from ..providers.base import LanguageModel
+from ..tools.permissions import SKU, explicit_writes, mcp_target
 from .intent import Decision, IntentLabel, IntentResult
 
 
@@ -70,9 +71,20 @@ FACETS = [
 ]
 
 
-def certain(q, intent):
+def certain(q, intent, mcp_enabled=False):
     if intent.label == IntentLabel.OUT_OF_SCOPE:
         return C.OUT_OF_SCOPE
+    if not mcp_enabled and mcp_target(q) == "mcp_store_hours" and not LIVE.search(q):
+        return C.SINGLE_HOP
+    if (
+        SKU.search(q)
+        or mcp_target(q)
+        or explicit_writes(q)
+        or re.search(
+            "我的退款|我的订单|推荐.{0,8}(耳机|马克杯|短袖|商品)|搜索商品|查找商品", q
+        )
+    ):
+        return C.TOOL_REQUIRED
     if LIVE.search(q):
         return C.TOOL_REQUIRED
     if intent.label == IntentLabel.HUMAN_HANDOFF and not re.search(
@@ -98,8 +110,11 @@ def fallback(q):
 
 
 class AdaptiveRouter:
+    def __init__(self, mcp_enabled=False):
+        self.mcp_enabled = mcp_enabled
+
     async def route(self, q: str, intent: IntentResult, model: LanguageModel | None):
-        hard = certain(q, intent)
+        hard = certain(q, intent, self.mcp_enabled)
         source = "rules"
         failure = None
         if hard is None and model is not None:

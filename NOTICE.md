@@ -10,4 +10,6 @@ Phase 2 参考同一版本 `app/retrieval/` 的分词、BM25、RRF、混合检�
 
 Phase 3 参考同一版本的 `app/agents/`、`app/retrieval/adaptive.py`、`app/retrieval/self_rag.py`、`app/guardrails/` 和 `app/prompts/`。沿用 14 个意图标签和五类策略，按本仓库的 Provider、证据预算与校验接口独立实现节点、条件边和反馈循环。评测使用上游 `eval/dataset/intent_100.jsonl` 及上述 RAG 样例，保留逐题指标、代表性问题和演示输出，见[Phase 3 报告](docs/phase3.md)。
 
+Phase 4 参考同一版本 `app/tools/`、`app/repositories/`、`app/services/seed.py`、`app/services/chat_service.py`、`app/agents/nodes/` 和 `app/skills/` 的业务工具、演示商品与订单、规划执行和四类 Skill 设计。对照上游 `app/mcp/` 的仓库截单示例，客服时间以本仓库政策为准。自建实现使用本地 SQLite 持久化确认和审计，通过官方 Python SDK 进行标准 MCP stdio 通信。演示数据、脚本与模型输出仅用于[隔离验收](docs/phase4.md)。
+
 以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。

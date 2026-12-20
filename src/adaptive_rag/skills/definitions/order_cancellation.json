@@ -1,0 +1,21 @@
+{
+  "name": "order_cancellation",
+  "description": "取消订单",
+  "triggers": [
+    "取消",
+    "不想要了",
+    "关单"
+  ],
+  "intents": [
+    "cancel_order"
+  ],
+  "steps": [
+    "查状态",
+    "判断未发货及售后条件",
+    "明确请求才提案"
+  ],
+  "tools": [
+    "get_order",
+    "cancel_order"
+  ]
+}
