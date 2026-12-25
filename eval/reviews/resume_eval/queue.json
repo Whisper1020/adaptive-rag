@@ -1,0 +1,5024 @@
+[
+  {
+    "code": "R001",
+    "reference": {
+      "id": "t082",
+      "corpus_version": "v2",
+      "case_group": "promo_present",
+      "query": "生日礼券谁能领，专区商品怎么看出来？",
+      "primary_type": "cross_document",
+      "tags": [
+        "coupon",
+        "promo_present"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "礼物专区商品有礼盒角标。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_present.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "已登记生日的正式会员可领生日礼券。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "礼物专区兑换(模拟细则)",
+        "标识",
+        "资格"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "礼物专区商品有礼盒角标。已登记生日的正式会员可领生日礼券。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_present.1": "礼物专区商品有礼盒角标。",
+      "promo_birthday.1": "已登记生日的正式会员可领生日礼券。"
+    },
+    "answer": {
+      "answer": "已登记生日的正式会员可领生日礼券，生日当月首日开放领取，每自然年限领一张。如果你指的是礼物专区，认准商品上的礼盒角标。",
+      "citation_chunk_ids": [
+        "promo_birthday_5ada5091_00",
+        "promo_birthday_5ada5091_01",
+        "promo_birthday_5ada5091_03",
+        "promo_present_77014cb2_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_present_77014cb2_00": "礼物专区商品有礼盒角标。",
+      "promo_birthday_5ada5091_00": "已登记生日的正式会员可领生日礼券。",
+      "promo_birthday_5ada5091_03": "每自然年限领一张生日礼券。",
+      "promo_birthday_5ada5091_05": "生日礼券仅供本人使用。",
+      "promo_birthday_5ada5091_01": "生日当月首日开放领取。"
+    }
+  },
+  {
+    "code": "R002",
+    "reference": {
+      "id": "t066",
+      "corpus_version": "v2",
+      "case_group": "pickup_school",
+      "query": "学校寄件台能帮我寄回冷链货吗？",
+      "primary_type": "scope",
+      "tags": [
+        "shipping",
+        "pickup_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "校园寄件柜台不受理冷链退回。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "pickup_school.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园退件服务(模拟细则)",
+        "限制"
+      ],
+      "inapplicable_evidence": [
+        "shipping_chilled.3"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_chilled.3"
+      ],
+      "gap": null,
+      "reference_answer": "校园寄件柜台不受理冷链退回。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "pickup_school.6": "校园寄件柜台不受理冷链退回。"
+    },
+    "answer": {
+      "answer": "不能，校园寄件柜台不受理冷链货退回。",
+      "citation_chunk_ids": [
+        "pickup_school_e4ea56fc_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "aftersale_test_dda309a7_02": "再检设备凭新的寄件指引发出。",
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。"
+    }
+  },
+  {
+    "code": "R003",
+    "reference": {
+      "id": "t050",
+      "corpus_version": "v2",
+      "case_group": "shipping_evening",
+      "query": "哪个图标代表夜配，具体几点送？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_evening"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "夜配仅限带月亮标记的同城线路。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_evening.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "夜配窗口为19点至21点。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_evening.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "同城夜间配送(模拟细则)",
+        "开通",
+        "时间"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "夜配仅限带月亮标记的同城线路。夜配窗口为19点至21点。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_evening.1": "夜配仅限带月亮标记的同城线路。",
+      "shipping_evening.2": "夜配窗口为19点至21点。"
+    },
+    "answer": {
+      "answer": "月亮图标代表同城夜配，配送时段为晚上19:00至21:00。根据当前获取的信息，暂时无法确认具体订单几点送达。",
+      "citation_chunk_ids": [
+        "shipping_evening_ec2375a7_00",
+        "shipping_evening_ec2375a7_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_evening_ec2375a7_01": "夜配窗口为19点至21点。",
+      "shipping_evening_ec2375a7_00": "夜配仅限带月亮标记的同城线路。",
+      "shipping_evening_ec2375a7_02": "夜配前通过应用推送确认在家。",
+      "shipping_evening_ec2375a7_04": "夜配无人接收将转次日协调。",
+      "shipping_morning_23d5f604_00": "早餐专送使用太阳图标。",
+      "shipping_evening_ec2375a7_03": "用户可选只发消息不按门铃。",
+      "shipping_evening_ec2375a7_05": "夜配不承接需要现场安装的订单。",
+      "shipping_morning_23d5f604_01": "早餐专送可选早上7点至9点。",
+      "shipping_morning_23d5f604_02": "次日早餐单须在前一晚21点前提交。",
+      "shipping_morning_23d5f604_03": "保温餐袋不得挂在楼道扶手。",
+      "shipping_morning_23d5f604_04": "骑手到达后通过订单虚拟号联系。",
+      "shipping_morning_23d5f604_05": "可重复使用的餐袋在下次配送时回收。"
+    }
+  },
+  {
+    "code": "R004",
+    "reference": {
+      "id": "t124",
+      "corpus_version": "v2",
+      "case_group": "product_band",
+      "query": "表带磨旧机芯保不保，自己买怎么量宽？",
+      "primary_type": "cross_document",
+      "tags": [
+        "product",
+        "product_band"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "表带宽度量表耳内侧间距。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_band.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "表带日常磨损不在机芯保修范围。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "warranty_watch.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "表带选型(模拟细则)",
+        "尺寸",
+        "表带"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "表带宽度量表耳内侧间距。表带日常磨损不在机芯保修范围。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_band.1": "表带宽度量表耳内侧间距。",
+      "warranty_watch.2": "表带日常磨损不在机芯保修范围。"
+    },
+    "answer": {
+      "answer": "表带日常磨损不在机芯保修范围内。如果是机芯本身出了故障，根据当前获取的信息，暂时无法确认是否保修，还需核对机芯的保修条款和故障情况。\n自己买表带时，量表壳上安装表带的两个表耳之间的内侧距离，按这个宽度选购。",
+      "citation_chunk_ids": [
+        "warranty_watch_2782929d_01",
+        "product_band_475069ee_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "warranty_watch_2782929d_01": "表带日常磨损不在机芯保修范围。",
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "repair_quote_743410d3_04": "过保自费更换的旧件可在开工前申请保留。",
+      "product_band_475069ee_03": "表带标称长度不含表扣。",
+      "product_band_475069ee_01": "皮革表带不建议浸泡清洗。",
+      "warranty_watch_2782929d_00": "防护等级以表背型号对应说明书为准。",
+      "warranty_watch_2782929d_02": "表盘起雾先记录发生场景与持续时间。",
+      "warranty_watch_2782929d_03": "智能表送检需解除手表与手机配对。",
+      "warranty_watch_2782929d_04": "密封检测报告列出密封圈状态。",
+      "warranty_watch_2782929d_05": "更换密封圈后可申请复测。",
+      "product_band_475069ee_02": "快拆款须先按住背面拨杆。",
+      "product_band_475069ee_04": "备用生耳在包装卡背面。",
+      "product_band_475069ee_05": "安装后轻拉两端核对是否锁紧。",
+      "repair_quote_743410d3_00": "过保维修单须分列工时费与配件费。",
+      "repair_quote_743410d3_01": "报价经用户确认才可更换配件。",
+      "repair_quote_743410d3_02": "维修报价出具后保留5个工作日。",
+      "repair_quote_743410d3_03": "新增维修项目须重新确认。",
+      "repair_quote_743410d3_05": "拒绝维修报价可申请返还原机。"
+    }
+  },
+  {
+    "code": "R005",
+    "reference": {
+      "id": "t034",
+      "corpus_version": "v2",
+      "case_group": "shipping_farm",
+      "query": "基质袋在乡镇站裂了站员能协助看包装吗，要记录啥？",
+      "primary_type": "cross_document",
+      "tags": [
+        "shipping",
+        "shipping_farm"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "包装开裂由交接人标记破袋数量。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_farm.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "提货时可要求站员协助核对外包装。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "农资整袋交付(模拟细则)",
+        "破包",
+        "验件"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "包装开裂由交接人标记破袋数量。提货时可要求站员协助核对外包装。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_farm.2": "包装开裂由交接人标记破袋数量。",
+      "shipping_village.6": "提货时可要求站员协助核对外包装。"
+    },
+    "answer": {
+      "answer": "可以。到乡镇接驳站提货时，可请站员协助检查外包装。发现基质袋开裂，由交接人标记破袋数量。",
+      "citation_chunk_ids": [
+        "shipping_village_f607d606_05",
+        "shipping_farm_187cc8f7_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_village_f607d606_05": "提货时可要求站员协助核对外包装。",
+      "shipping_farm_187cc8f7_01": "包装开裂由交接人标记破袋数量。",
+      "shipping_farm_187cc8f7_03": "整袋农资不在站点分装。",
+      "pickup_school_e4ea56fc_03": "自带完好纸箱可免购站点包装。",
+      "shipping_farm_187cc8f7_00": "整袋基质按袋数交付。",
+      "shipping_village_f607d606_00": "标有乡镇接驳的订单止送至所选接驳站。",
+      "shipping_village_f607d606_01": "到站通知包含站点代码与营业时间。",
+      "shipping_village_f607d606_02": "出库前可联系站点协调接驳点变更。",
+      "shipping_village_f607d606_03": "接驳站自到站次日起保管3天。",
+      "shipping_village_f607d606_04": "超期由站点先联系收件人确认去向。",
+      "shipping_farm_187cc8f7_02": "净重异议需拍完整称重读数和袋标。",
+      "shipping_farm_187cc8f7_04": "自提装车需自行准备防雨覆盖物。",
+      "shipping_farm_187cc8f7_05": "袋标褪色可提交批次喷码核实。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "pickup_school_e4ea56fc_01": "到站寄回出示退寄条码。",
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。",
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。"
+    }
+  },
+  {
+    "code": "R006",
+    "reference": {
+      "id": "t067",
+      "corpus_version": "v2",
+      "case_group": "promo_stamp",
+      "query": "帆布袋换购要攒几个章？",
+      "primary_type": "single",
+      "tags": [
+        "coupon",
+        "promo_stamp"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "集齐6枚可换购一件专区帆布袋。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "集章换购(模拟细则)",
+        "门槛"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "集齐6枚可换购一件专区帆布袋。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_stamp.2": "集齐6枚可换购一件专区帆布袋。"
+    },
+    "answer": {
+      "answer": "集齐6枚章，就可以换购一件专区帆布袋。",
+      "citation_chunk_ids": [
+        "promo_stamp_3be1d96f_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_stamp_3be1d96f_01": "集齐6枚可换购一件专区帆布袋。",
+      "promo_stamp_refund_1e0d325a_03": "换购款式变更需重新核对所需章数。",
+      "promo_stamp_refund_1e0d325a_02": "跨季退换购品不补上季集章。",
+      "promo_stamp_refund_1e0d325a_01": "当季换购品退完可恢复所用集章。",
+      "promo_stamp_refund_1e0d325a_00": "集章换购品以加付金额为现金退款上限。"
+    }
+  },
+  {
+    "code": "R007",
+    "reference": {
+      "id": "t070",
+      "corpus_version": "v2",
+      "case_group": "promo_stamp_refund",
+      "query": "集章换购品现金最多退多少，原来赚章的单全退了章还在吗？",
+      "primary_type": "cross_document",
+      "tags": [
+        "coupon",
+        "promo_stamp_refund"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "集章换购品以加付金额为现金退款上限。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp_refund.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "整笔退款会撤销对应集章。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "换购品售后(模拟细则)",
+        "核算",
+        "退单"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "集章换购品以加付金额为现金退款上限。整笔退款会撤销对应集章。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_stamp_refund.1": "集章换购品以加付金额为现金退款上限。",
+      "promo_stamp.4": "整笔退款会撤销对应集章。"
+    },
+    "answer": {
+      "answer": "1. 换购品的现金退款最多不超过换购时加付的金额。\n2. 原来赚章的订单整笔退款后，该订单获得的章会被撤销，不会保留。",
+      "citation_chunk_ids": [
+        "promo_stamp_refund_1e0d325a_00",
+        "promo_stamp_3be1d96f_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_stamp_refund_1e0d325a_00": "集章换购品以加付金额为现金退款上限。",
+      "promo_stamp_refund_1e0d325a_01": "当季换购品退完可恢复所用集章。",
+      "promo_stamp_3be1d96f_03": "整笔退款会撤销对应集章。",
+      "promo_stamp_refund_1e0d325a_02": "跨季退换购品不补上季集章。",
+      "payment_dupe_6ff35417_05": "核实多收款后多余一笔原路退回。",
+      "promo_stamp_refund_1e0d325a_03": "换购款式变更需重新核对所需章数。",
+      "promo_stamp_refund_1e0d325a_04": "兑付缺货可撤销换购。",
+      "promo_stamp_refund_1e0d325a_05": "恢复的集章在集章账本显示。",
+      "promo_stamp_3be1d96f_00": "集章专区每笔完成订单发一枚章。",
+      "promo_stamp_3be1d96f_01": "集齐6枚可换购一件专区帆布袋。",
+      "promo_stamp_3be1d96f_02": "当季集章在季末统一清空。",
+      "promo_stamp_3be1d96f_04": "集章不能跨账号合并。",
+      "promo_stamp_3be1d96f_05": "换购商品可随下次专区订单发出。",
+      "payment_dupe_6ff35417_00": "同一订单出现两笔成功扣款才进入重复扣款核对。",
+      "payment_dupe_6ff35417_01": "仅有一条冻结通知不视为二次扣款。",
+      "payment_dupe_6ff35417_02": "重复扣款提交两笔支付流水尾六位和扣款时间。",
+      "payment_dupe_6ff35417_03": "付款截图须遮住完整卡号和余额。",
+      "payment_dupe_6ff35417_04": "重复扣款由支付团队与渠道逐笔勾对。"
+    }
+  },
+  {
+    "code": "R008",
+    "reference": {
+      "id": "t157",
+      "corpus_version": "v2",
+      "case_group": "account_delegate",
+      "query": "子账号默认看谁的订单，团队单怎么开权限？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "account",
+        "account_delegate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "子账号默认仅可查询本人采购单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_delegate.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "查看团队采购记录须另授查询权限。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_delegate.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "企业子账号权限(模拟细则)",
+        "默认",
+        "授权"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "子账号默认仅可查询本人采购单。查看团队采购记录须另授查询权限。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "account_delegate.2": "子账号默认仅可查询本人采购单。",
+      "account_delegate.3": "查看团队采购记录须另授查询权限。"
+    },
+    "answer": {
+      "answer": "子账号默认只能查看自己的采购单。要查看团队采购记录，需要单独授予查询权限。根据当前获取的信息，暂时无法确认由谁授权、在哪里设置以及具体操作步骤。",
+      "citation_chunk_ids": [
+        "account_delegate_4ee06973_01",
+        "account_delegate_4ee06973_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "account_delegate_4ee06973_01": "子账号默认仅可查询本人采购单。",
+      "account_delegate_4ee06973_02": "查看团队采购记录须另授查询权限。",
+      "account_delegate_4ee06973_00": "采购管理员通过企业后台邀请子账号。",
+      "privacy_cs_0c4fad81_01": "客服可核验:收货人姓名、手机号后 4 位、最近订单号。不可在聊天中复述完整手机号。",
+      "membership_family_e9f2c770_02": "清单成员仅能看到共享的商品和勾选状态。"
+    }
+  },
+  {
+    "code": "R009",
+    "reference": {
+      "id": "t173",
+      "corpus_version": "v2",
+      "case_group": "cross_border_liquid",
+      "query": "进口液体禁运哪里显示，分小瓶绕过去成吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "cross_border",
+        "cross_border_liquid"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "受限液体商品在结算页显示禁运。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "受限液体不可拆瓶绕过承运限制。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "跨境液体限寄(模拟细则)",
+        "标记",
+        "拆包"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "受限液体商品在结算页显示禁运。受限液体不可拆瓶绕过承运限制。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "cross_border_liquid.2": "受限液体商品在结算页显示禁运。",
+      "cross_border_liquid.3": "受限液体不可拆瓶绕过承运限制。"
+    },
+    "answer": {
+      "answer": "我只能协助处理电商客服范围的问题。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {}
+  },
+  {
+    "code": "R010",
+    "reference": {
+      "id": "t037",
+      "corpus_version": "v2",
+      "case_group": "shipping_chilled",
+      "query": "一个周转冷藏箱压多少钱，交还扫哪儿？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_chilled"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "每个周转冷藏箱收押金30元。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chilled.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "归还时扫描箱体二维码。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chilled.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "冷藏箱周转押金(模拟细则)",
+        "金额",
+        "归还"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "每个周转冷藏箱收押金30元。归还时扫描箱体二维码。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_chilled.2": "每个周转冷藏箱收押金30元。",
+      "shipping_chilled.3": "归还时扫描箱体二维码。"
+    },
+    "answer": {
+      "answer": "周转冷藏箱每个押金30元。归还时扫箱体上的二维码，验收完好后，押金原路退回。",
+      "citation_chunk_ids": [
+        "shipping_chilled_bf3d3a30_01",
+        "shipping_chilled_bf3d3a30_02",
+        "shipping_chilled_bf3d3a30_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_chilled_bf3d3a30_01": "每个周转冷藏箱收押金30元。",
+      "shipping_chill_shop_41ce2af5_00": "归还网点须有冷箱回收标识。",
+      "shipping_chill_shop_41ce2af5_01": "租用冷箱支持同城跨店归还。",
+      "shipping_chill_shop_41ce2af5_04": "交箱前须清空箱内私人物品。",
+      "shipping_cold_266072ef_05": "保温箱可在交接时交还配送员。",
+      "shipping_chilled_bf3d3a30_00": "标注周转箱租用的生鲜单单列押金。",
+      "shipping_chilled_bf3d3a30_02": "归还时扫描箱体二维码。",
+      "shipping_chilled_bf3d3a30_03": "箱盖缺失转人工核损。",
+      "shipping_chilled_bf3d3a30_04": "扫码验收完好后押金原路退回。",
+      "shipping_chilled_bf3d3a30_05": "一次性泡沫箱不收周转押金。",
+      "shipping_chill_shop_41ce2af5_02": "到店还箱以门店回收台开放时间为准。",
+      "shipping_chill_shop_41ce2af5_03": "回收台签收后出电子还箱凭条。",
+      "shipping_chill_shop_41ce2af5_05": "无法识别二维码可由店员录入箱号。",
+      "shipping_cold_266072ef_00": "冷链包裹须由收件人或事先指定的成年人到场。",
+      "shipping_cold_266072ef_01": "冷链不投普通快递柜,也不在门卫室过夜。",
+      "shipping_cold_266072ef_02": "变色温标需与冷链箱编号同框留影。",
+      "shipping_cold_266072ef_03": "冰袋融化不能单独作为食品变质结论。",
+      "shipping_cold_266072ef_04": "冷链改约仅可选承运页显示的保冷时段。"
+    }
+  },
+  {
+    "code": "R011",
+    "reference": {
+      "id": "t080",
+      "corpus_version": "v2",
+      "case_group": "promo_birthday",
+      "query": "生日礼哪天能领，一年能领多少？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "coupon",
+        "promo_birthday"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "生日当月首日开放领取。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "每自然年限领一张生日礼券。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "生日礼券(模拟细则)",
+        "时点",
+        "上限"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "生日当月首日开放领取。每自然年限领一张生日礼券。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_birthday.2": "生日当月首日开放领取。",
+      "promo_birthday.4": "每自然年限领一张生日礼券。"
+    },
+    "answer": {
+      "answer": "已登记生日的正式会员，可从生日当月的1日开始领取生日礼券，每个自然年限领1张。",
+      "citation_chunk_ids": [
+        "promo_birthday_5ada5091_00",
+        "promo_birthday_5ada5091_01",
+        "promo_birthday_5ada5091_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_birthday_5ada5091_03": "每自然年限领一张生日礼券。",
+      "promo_birthday_5ada5091_01": "生日当月首日开放领取。",
+      "promo_birthday_5ada5091_00": "已登记生日的正式会员可领生日礼券。",
+      "promo_birthday_5ada5091_05": "生日礼券仅供本人使用。",
+      "promo_birthday_5ada5091_04": "修改生日不补发当年已领礼券。",
+      "promo_birthday_5ada5091_02": "BDAY9仅限礼物专区抵9元。"
+    }
+  },
+  {
+    "code": "R012",
+    "reference": {
+      "id": "t162",
+      "corpus_version": "v2",
+      "case_group": "account_invite",
+      "query": "我收到好几个邀请链接，有个打不开怎么办？",
+      "primary_type": "boundary",
+      "tags": [
+        "account",
+        "account_invite"
+      ],
+      "answerability": "clarification_required",
+      "expected_behavior": "clarify",
+      "expected_claims": [],
+      "conditions": [
+        "企业成员邀请(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "请说明邀请类型、发出时间和页面提示",
+      "reference_answer": "请说明邀请类型、发出时间和页面提示。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "请问打不开的是企业成员邀请链接吗？如果是，企业邀请链接发出后24小时失效，每条邀请只能绑定一个账号。根据当前获取的信息，暂时无法确认这条链接打不开的原因。请先确认链接的发出时间，以及是否已绑定过账号。",
+      "citation_chunk_ids": [
+        "account_invite_cc2a0f46_00",
+        "account_invite_cc2a0f46_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "account_invite_cc2a0f46_00": "企业邀请链接发出后24小时失效。",
+      "aftersale_record_5d7d1d2c_05": "链接失效后需重新申请导出。",
+      "account_invite_cc2a0f46_01": "每条企业邀请仅能绑定一个账号。",
+      "account_mail_7ef0dd5b_03": "链接过期在通知设置重新发送。",
+      "account_mail_7ef0dd5b_00": "通知邮箱只接收订单提醒,不作登录名。"
+    }
+  },
+  {
+    "code": "R013",
+    "reference": {
+      "id": "t148",
+      "corpus_version": "v2",
+      "case_group": "membership_renew",
+      "query": "年卡暂停时能续费不，到时间要手动恢复吗？",
+      "primary_type": "cross_document",
+      "tags": [
+        "account",
+        "membership_renew"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "暂停期间暂不受理年卡续期。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_renew.4"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "暂停期结束自动恢复资格。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_pause.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "年卡续期(模拟细则)",
+        "限制",
+        "恢复"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "暂停期间暂不受理年卡续期。暂停期结束自动恢复资格。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "membership_renew.4": "暂停期间暂不受理年卡续期。",
+      "membership_pause.6": "暂停期结束自动恢复资格。"
+    },
+    "answer": {
+      "answer": "暂停期间不能续费。暂停期结束后，会员资格会自动恢复，不用手动操作。年卡到期日会按实际暂停天数顺延，恢复后可在顺延后的到期日前30天内手动续费。",
+      "citation_chunk_ids": [
+        "membership_renew_9970f6cf_03",
+        "membership_pause_b2d6f299_05",
+        "membership_pause_b2d6f299_04",
+        "membership_renew_9970f6cf_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "membership_pause_b2d6f299_05": "暂停期结束自动恢复资格。",
+      "membership_renew_9970f6cf_00": "年卡到期前30天开放手动续期。",
+      "membership_renew_9970f6cf_03": "暂停期间暂不受理年卡续期。",
+      "membership_pause_b2d6f299_04": "年卡到期日按实际暂停天数顺延。",
+      "membership_pause_b2d6f299_00": "仅未到期的正式年卡可申请暂停。",
+      "membership_pause_b2d6f299_01": "每个年卡周期仅允许暂停一次。",
+      "membership_pause_b2d6f299_02": "暂停期固定为14天。",
+      "membership_pause_b2d6f299_03": "暂停期间不可使用会员专享价。",
+      "membership_renew_9970f6cf_01": "未到期年卡续期从原到期日次日起算。",
+      "membership_renew_9970f6cf_02": "续期回单可在会员订单查找。",
+      "membership_renew_9970f6cf_04": "续期价格以确认页为准。",
+      "membership_renew_9970f6cf_05": "续期成功会更新会员页截止日期。"
+    }
+  },
+  {
+    "code": "R014",
+    "reference": {
+      "id": "t020",
+      "corpus_version": "v2",
+      "case_group": "return_sport",
+      "query": "试穿鞋垫能抽掉吗，退件光用鞋盒行吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "return_policy",
+        "return_sport"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "原鞋盒不得直接当运输箱。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_sport.3"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "试穿时请保留原配鞋垫。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_sport.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "运动鞋试穿(模拟细则)",
+        "鞋盒",
+        "鞋垫"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "原鞋盒不得直接当运输箱。试穿时请保留原配鞋垫。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "return_sport.3": "原鞋盒不得直接当运输箱。",
+      "return_sport.4": "试穿时请保留原配鞋垫。"
+    },
+    "answer": {
+      "answer": "试穿时请保留原配鞋垫，不要抽掉。退寄时不能只用原鞋盒，因为原鞋盒不能直接当运输箱。根据当前获取的信息，暂时无法确认具体的外包装要求。",
+      "citation_chunk_ids": [
+        "return_sport_8a20748b_03",
+        "return_sport_8a20748b_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "return_sample_7c15bad7_03": "未用的随箱试吃包随退件交回。",
+      "return_sport_8a20748b_03": "试穿时请保留原配鞋垫。",
+      "return_sport_8a20748b_02": "原鞋盒不得直接当运输箱。",
+      "return_lens_fd820019_04": "返寄前取出可拆卸干燥盒。",
+      "exchange_shoe_dc802cab_05": "换回的鞋需重新核对鞋舌尺码。",
+      "return_sample_7c15bad7_00": "试吃装须独立封口且标有试吃字样。",
+      "return_sample_7c15bad7_01": "仅开启独立试吃装不视为拆封食品正装。",
+      "return_sample_7c15bad7_02": "撕开共用封膜即视为正装已开封。",
+      "return_sample_7c15bad7_04": "个人口味不合不属于食品变质。",
+      "return_sample_7c15bad7_05": "试吃品异常取证需拍试吃袋批号。",
+      "return_sport_8a20748b_00": "室内干净地面短时试穿才可申请试穿核查。",
+      "return_sport_8a20748b_01": "户外磨损影响二次销售。",
+      "return_sport_8a20748b_04": "左右鞋码不同需同时拍两只鞋舌尺码。",
+      "return_sport_8a20748b_05": "泥污清洗后仍按使用痕迹复核。",
+      "return_lens_fd820019_00": "仅试装无芯片遮光罩不构成电子激活。",
+      "return_lens_fd820019_01": "镜片划痕用侧光拍摄,避免反光遮挡。",
+      "return_lens_fd820019_02": "镜头编号取自镜筒,勿用包装批次替代。",
+      "return_lens_fd820019_03": "寄回镜头须盖好前后盖。",
+      "return_lens_fd820019_05": "光斑争议可附原始样张,保留拍摄参数。",
+      "exchange_shoe_dc802cab_00": "鞋类内长按毫米标示。",
+      "exchange_shoe_dc802cab_01": "不同鞋楦请分别核对内长表。",
+      "exchange_shoe_dc802cab_02": "加宽款需选带W标记的鞋楦。",
+      "exchange_shoe_dc802cab_03": "换码需将完整一双鞋寄回。",
+      "exchange_shoe_dc802cab_04": "鞋类换码保留原配色。"
+    }
+  },
+  {
+    "code": "R015",
+    "reference": {
+      "id": "t041",
+      "corpus_version": "v2",
+      "case_group": "shipping_chill_shop",
+      "query": "租的保温周转箱能在同城别家店还不？",
+      "primary_type": "single",
+      "tags": [
+        "shipping",
+        "shipping_chill_shop"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "租用冷箱支持同城跨店归还。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chill_shop.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "冷藏箱门店归还(模拟细则)",
+        "跨店"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "租用冷箱支持同城跨店归还。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_chill_shop.2": "租用冷箱支持同城跨店归还。"
+    },
+    "answer": {
+      "answer": "如果你租的是冷箱，可以在同城其他门店归还，到店时间以该门店回收台的开放时间为准。根据当前获取的信息，暂时无法确认你租的保温周转箱是否属于这类冷箱，请先确认租用箱型。",
+      "citation_chunk_ids": [
+        "shipping_chill_shop_41ce2af5_01",
+        "shipping_chill_shop_41ce2af5_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_chill_shop_41ce2af5_01": "租用冷箱支持同城跨店归还。",
+      "shipping_cold_266072ef_05": "保温箱可在交接时交还配送员。",
+      "shipping_morning_23d5f604_03": "保温餐袋不得挂在楼道扶手。",
+      "shipping_chilled_bf3d3a30_00": "标注周转箱租用的生鲜单单列押金。",
+      "shipping_chill_shop_41ce2af5_02": "到店还箱以门店回收台开放时间为准。"
+    }
+  },
+  {
+    "code": "R016",
+    "reference": {
+      "id": "t087",
+      "corpus_version": "v2",
+      "case_group": "promo_trial",
+      "query": "每批净水试用名额固定留给候补百分之几？",
+      "primary_type": "boundary",
+      "tags": [
+        "coupon",
+        "promo_trial"
+      ],
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_claims": [],
+      "conditions": [
+        "试用招募(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "候补名额比例",
+      "reference_answer": "现有材料不足以确定候补名额比例。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "根据当前获取的信息，暂时无法确认每批净水试用是否固定预留候补名额，也无法确认预留比例。现有材料仅说明未确认的试用资格会顺延给候补，建议核对该批次的活动细则。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {
+      "promo_trial_c923b2b8_01": "试用名单由活动页公示。",
+      "promo_team_782c341b_03": "同一账号不能在一个团占多个名额。",
+      "promo_trial_c923b2b8_03": "未确认资格顺延给候补。",
+      "product_filter_9a620560_00": "F2滤芯仅适配净水器P2系列。",
+      "product_filter_9a620560_04": "滤芯寿命提醒按实际用水记录估算。"
+    }
+  },
+  {
+    "code": "R017",
+    "reference": {
+      "id": "t065",
+      "corpus_version": "v2",
+      "case_group": "pickup_school",
+      "query": "校园寄回要提前封死吗？",
+      "primary_type": "single",
+      "tags": [
+        "shipping",
+        "pickup_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "校园退寄请验件后再封箱。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "pickup_school.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园退件服务(模拟细则)",
+        "封箱"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "校园退寄请验件后再封箱。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "pickup_school.3": "校园退寄请验件后再封箱。"
+    },
+    "answer": {
+      "answer": "不用提前封死。校园退寄请先验件，再封箱。",
+      "citation_chunk_ids": [
+        "pickup_school_e4ea56fc_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。",
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "return_book_pack_03385388_00": "精装书寄回须保护四角。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。"
+    }
+  },
+  {
+    "code": "R018",
+    "reference": {
+      "id": "t032",
+      "corpus_version": "v2",
+      "case_group": "shipping_village",
+      "query": "乡镇站从哪天起保管多久，过期直接退吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_village"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "接驳站自到站次日起保管3天。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.4"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "超期由站点先联系收件人确认去向。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "乡镇接驳点(模拟细则)",
+        "保管",
+        "超期"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "接驳站自到站次日起保管3天。超期由站点先联系收件人确认去向。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_village.4": "接驳站自到站次日起保管3天。",
+      "shipping_village.5": "超期由站点先联系收件人确认去向。"
+    },
+    "answer": {
+      "answer": "乡镇接驳站从包裹到站的第二天起保管3天。超期不会直接退回，站点会先联系收件人确认包裹去向。",
+      "citation_chunk_ids": [
+        "shipping_village_f607d606_03",
+        "shipping_village_f607d606_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_village_f607d606_03": "接驳站自到站次日起保管3天。",
+      "shipping_school_56db9d63_02": "校园站自入站当日起免费保管2天。",
+      "shipping_box_ff92d594_01": "普通柜自入柜通知发出起免费保管18小时。",
+      "shipping_box_ff92d594_03": "普通柜超期未取转网点保管。",
+      "membership_pause_b2d6f299_02": "暂停期固定为14天。",
+      "shipping_village_f607d606_00": "标有乡镇接驳的订单止送至所选接驳站。",
+      "shipping_village_f607d606_01": "到站通知包含站点代码与营业时间。",
+      "shipping_village_f607d606_02": "出库前可联系站点协调接驳点变更。",
+      "shipping_village_f607d606_04": "超期由站点先联系收件人确认去向。",
+      "shipping_village_f607d606_05": "提货时可要求站员协助核对外包装。",
+      "shipping_school_56db9d63_00": "开放校园自提的地址须选校区。",
+      "shipping_school_56db9d63_01": "校园站凭校园自提码验件。",
+      "shipping_school_56db9d63_03": "寒暑假暂停自提的站点会关闭选择入口。",
+      "shipping_school_56db9d63_04": "需代领时生成实名代领邀请。",
+      "shipping_school_56db9d63_05": "逾期退回前发站内提醒。",
+      "shipping_box_ff92d594_00": "普通快件投柜前须取得收件人同意。",
+      "shipping_box_ff92d594_02": "取件码失效在柜机页重新验证取码。",
+      "shipping_box_ff92d594_04": "网点续存费用按转存通知展示。",
+      "shipping_box_ff92d594_05": "代取应使用柜机的一次性授权码。",
+      "membership_pause_b2d6f299_00": "仅未到期的正式年卡可申请暂停。",
+      "membership_pause_b2d6f299_01": "每个年卡周期仅允许暂停一次。",
+      "membership_pause_b2d6f299_03": "暂停期间不可使用会员专享价。",
+      "membership_pause_b2d6f299_04": "年卡到期日按实际暂停天数顺延。",
+      "membership_pause_b2d6f299_05": "暂停期结束自动恢复资格。"
+    }
+  },
+  {
+    "code": "R019",
+    "reference": {
+      "id": "t096",
+      "corpus_version": "v2",
+      "case_group": "promo_school_set",
+      "query": "文具套装同一单买四套能翻倍送两支笔吗？",
+      "primary_type": "scope",
+      "tags": [
+        "coupon",
+        "promo_school_set"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "同一文具订单只赠一支笔。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_school_set.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园套装赠笔(模拟细则)",
+        "限领"
+      ],
+      "inapplicable_evidence": [
+        "promo_school_set.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 promo_school_set.1"
+      ],
+      "gap": null,
+      "reference_answer": "同一文具订单只赠一支笔。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_school_set.5": "同一文具订单只赠一支笔。"
+    },
+    "answer": {
+      "answer": "不能翻倍。购买两套指定文具套装可领赠笔，但同一文具订单最多赠一支，所以同一单买四套指定套装也只赠一支。",
+      "citation_chunk_ids": [
+        "promo_school_set_d762edda_00",
+        "promo_school_set_d762edda_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_school_set_d762edda_04": "同一文具订单只赠一支笔。",
+      "promo_school_set_d762edda_00": "购买两套指定文具套装可领赠笔。",
+      "promo_school_set_d762edda_02": "赠笔与文具套装同包发出。",
+      "return_bundle_1b8eec4d_00": "同一货号下按整套定价的商品按固定套装处理。",
+      "promo_school_set_d762edda_05": "赠笔在订单赠送栏单独显示。"
+    }
+  },
+  {
+    "code": "R020",
+    "reference": {
+      "id": "t146",
+      "corpus_version": "v2",
+      "case_group": "membership_pause",
+      "query": "会员体验卡也能暂停吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "membership_pause"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "仅未到期的正式年卡可申请暂停。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_pause.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "年卡暂停(模拟细则)",
+        "资格"
+      ],
+      "inapplicable_evidence": [
+        "membership_pass.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 membership_pass.2"
+      ],
+      "gap": null,
+      "reference_answer": "仅未到期的正式年卡可申请暂停。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "membership_pause.1": "仅未到期的正式年卡可申请暂停。"
+    },
+    "answer": {
+      "answer": "会员体验卡不能申请暂停。只有尚未到期的正式年卡才可以申请暂停。",
+      "citation_chunk_ids": [
+        "membership_pause_b2d6f299_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "membership_pause_b2d6f299_00": "仅未到期的正式年卡可申请暂停。",
+      "membership_renew_9970f6cf_03": "暂停期间暂不受理年卡续期。",
+      "membership_pause_b2d6f299_03": "暂停期间不可使用会员专享价。",
+      "membership_pass_1b96bed9_04": "体验中购买年卡立即切换为正式会员。",
+      "membership_pass_1b96bed9_03": "体验期间不发年卡月度运费券。"
+    }
+  },
+  {
+    "code": "R021",
+    "reference": {
+      "id": "t162",
+      "corpus_version": "v2",
+      "case_group": "account_invite",
+      "query": "我收到好几个邀请链接，有个打不开怎么办？",
+      "primary_type": "boundary",
+      "tags": [
+        "account",
+        "account_invite"
+      ],
+      "answerability": "clarification_required",
+      "expected_behavior": "clarify",
+      "expected_claims": [],
+      "conditions": [
+        "企业成员邀请(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "请说明邀请类型、发出时间和页面提示",
+      "reference_answer": "请说明邀请类型、发出时间和页面提示。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "请问打不开的是企业成员邀请链接吗？如果是，链接发出后 24 小时失效，每条邀请只能绑定一个账号。根据当前获取的信息，暂时无法确认这条链接打不开的原因。请先核对发送时间和链接是否已绑定账号；如果已超过 24 小时，可以联系邀请人确认能否重新发出邀请。",
+      "citation_chunk_ids": [
+        "account_invite_cc2a0f46_00",
+        "account_invite_cc2a0f46_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "account_invite_cc2a0f46_00": "企业邀请链接发出后24小时失效。",
+      "aftersale_record_5d7d1d2c_05": "链接失效后需重新申请导出。",
+      "account_invite_cc2a0f46_01": "每条企业邀请仅能绑定一个账号。",
+      "account_mail_7ef0dd5b_03": "链接过期在通知设置重新发送。",
+      "account_mail_7ef0dd5b_00": "通知邮箱只接收订单提醒,不作登录名。"
+    }
+  },
+  {
+    "code": "R022",
+    "reference": {
+      "id": "t109",
+      "corpus_version": "v2",
+      "case_group": "invoice_title",
+      "query": "普票抬头最多存几条？",
+      "primary_type": "single",
+      "tags": [
+        "payment",
+        "invoice_title"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "个人账户可保存8条常用普票抬头。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "invoice_title.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "普票抬头簿(模拟细则)",
+        "容量"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "个人账户可保存8条常用普票抬头。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "invoice_title.1": "个人账户可保存8条常用普票抬头。"
+    },
+    "answer": {
+      "answer": "个人账户最多可保存 8 条常用普票抬头。",
+      "citation_chunk_ids": [
+        "invoice_title_f6a3a564_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_00": "个人账户可保存8条常用普票抬头。",
+      "invoice_title_f6a3a564_01": "仅一条普票抬头可设为默认。",
+      "invoice_vat_d600f1a3_02": "个人抬头不能改专票。已开普通发票改专票须先作废,每月限 1 次。",
+      "invoice_title_f6a3a564_04": "最近使用的抬头优先展示。",
+      "invoice_title_f6a3a564_05": "普票抬头不支持批量导入。"
+    }
+  },
+  {
+    "code": "R023",
+    "reference": {
+      "id": "t152",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "捐完有啥纪念，我的名字会亮出来吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "捐赠成功可下载电子纪念卡。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.3"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "捐赠默认匿名展示。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "凭据",
+        "署名"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "捐赠成功可下载电子纪念卡。捐赠默认匿名展示。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.3": "捐赠成功可下载电子纪念卡。",
+      "points_donate.6": "捐赠默认匿名展示。"
+    },
+    "answer": {
+      "answer": "我只能协助处理电商客服范围的问题。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {}
+  },
+  {
+    "code": "R024",
+    "reference": {
+      "id": "t063",
+      "corpus_version": "v2",
+      "case_group": "shipping_school",
+      "query": "校园自提先选啥，放假停运入口还在吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "开放校园自提的地址须选校区。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_school.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "寒暑假暂停自提的站点会关闭选择入口。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_school.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园自提(模拟细则)",
+        "准入",
+        "假期"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "开放校园自提的地址须选校区。寒暑假暂停自提的站点会关闭选择入口。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_school.1": "开放校园自提的地址须选校区。",
+      "shipping_school.4": "寒暑假暂停自提的站点会关闭选择入口。"
+    },
+    "answer": {
+      "answer": "地址支持校园自提的话，先选校区。寒暑假期间，暂停自提的站点会关闭选择入口。根据当前获取的信息，暂时无法确认你所在校区的站点是否已暂停自提。",
+      "citation_chunk_ids": [
+        "shipping_school_56db9d63_00",
+        "shipping_school_56db9d63_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_school_56db9d63_03": "寒暑假暂停自提的站点会关闭选择入口。",
+      "shipping_school_56db9d63_00": "开放校园自提的地址须选校区。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "shipping_school_56db9d63_01": "校园站凭校园自提码验件。",
+      "shipping_snow_55e971c1_01": "暴雪停运的在途件留在最近中转站。",
+      "shipping_school_56db9d63_02": "校园站自入站当日起免费保管2天。",
+      "shipping_school_56db9d63_04": "需代领时生成实名代领邀请。",
+      "shipping_school_56db9d63_05": "逾期退回前发站内提醒。",
+      "pickup_school_e4ea56fc_01": "到站寄回出示退寄条码。",
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。",
+      "pickup_school_e4ea56fc_03": "自带完好纸箱可免购站点包装。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。",
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。",
+      "shipping_snow_55e971c1_00": "承运页显示天气停运时暂停该线路新预约。",
+      "shipping_snow_55e971c1_02": "复运后按原揽收先后恢复派送。",
+      "shipping_snow_55e971c1_03": "复运时间更新在物流详情的线路公告。",
+      "shipping_snow_55e971c1_04": "天气停运不重置偏远延误券的揽收计时。",
+      "shipping_snow_55e971c1_05": "停运期间申请退运须先取得承运站确认。"
+    }
+  },
+  {
+    "code": "R025",
+    "reference": {
+      "id": "t146",
+      "corpus_version": "v2",
+      "case_group": "membership_pause",
+      "query": "会员体验卡也能暂停吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "membership_pause"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "仅未到期的正式年卡可申请暂停。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_pause.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "年卡暂停(模拟细则)",
+        "资格"
+      ],
+      "inapplicable_evidence": [
+        "membership_pass.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 membership_pass.2"
+      ],
+      "gap": null,
+      "reference_answer": "仅未到期的正式年卡可申请暂停。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "membership_pause.1": "仅未到期的正式年卡可申请暂停。"
+    },
+    "answer": {
+      "answer": "会员体验卡不能申请暂停。只有未到期的正式年卡才可申请暂停。",
+      "citation_chunk_ids": [
+        "membership_pause_b2d6f299_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "membership_pause_b2d6f299_00": "仅未到期的正式年卡可申请暂停。",
+      "membership_renew_9970f6cf_03": "暂停期间暂不受理年卡续期。",
+      "membership_pause_b2d6f299_03": "暂停期间不可使用会员专享价。",
+      "membership_pass_1b96bed9_04": "体验中购买年卡立即切换为正式会员。",
+      "membership_pass_1b96bed9_03": "体验期间不发年卡月度运费券。"
+    }
+  },
+  {
+    "code": "R026",
+    "reference": {
+      "id": "t097",
+      "corpus_version": "v2",
+      "case_group": "payment_bank",
+      "query": "公司网银汇款备注写啥？",
+      "primary_type": "single",
+      "tags": [
+        "payment",
+        "payment_bank"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "汇款附言填写采购单识别码。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "payment_bank.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "网银转账识别(模拟细则)",
+        "附言"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "汇款附言填写采购单识别码。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "payment_bank.2": "汇款附言填写采购单识别码。"
+    },
+    "answer": {
+      "answer": "公司网银汇款的备注（附言）填写采购单识别码。对公网银转账仅适用于已核准的企业采购单。",
+      "citation_chunk_ids": [
+        "payment_bank_43fcda4d_01",
+        "payment_bank_43fcda4d_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "payment_bank_43fcda4d_01": "汇款附言填写采购单识别码。",
+      "complaint_access_3e8c48fd_01": "需要文字回访请在投诉单勾选免电话。",
+      "payment_bank_43fcda4d_00": "对公网银转账仅对已核准企业采购单开放。",
+      "return_book_pack_03385388_03": "勿将退件码直接写在书封上。",
+      "invoice_vat_d600f1a3_01": "需在发货前填写公司名称、税号、地址电话、开户行账号。确认收货后 5 个工作日开具 PDF+纸质(纸质需到付)。"
+    }
+  },
+  {
+    "code": "R027",
+    "reference": {
+      "id": "t132",
+      "corpus_version": "v2",
+      "case_group": "install_light",
+      "query": "吊灯勘察员用的测距仪型号是哪款？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "install_light"
+      ],
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_claims": [],
+      "conditions": [
+        "吊灯安装勘察(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "勘察测距仪型号",
+      "reference_answer": "现有材料不足以确定勘察测距仪型号。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "根据当前获取的信息，暂时无法确认吊灯勘察员使用的测距仪型号。现有勘察材料未提供设备型号，建议向负责勘察的人员确认。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {
+      "warranty_light_be8d6297_02": "灯具批次号可从保修卡查找。",
+      "install_light_35cbb19b_00": "吊灯安装勘察需上传天花板全景。",
+      "install_light_35cbb19b_01": "勘察单注明吊顶材质和预留位置。",
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "warranty_light_be8d6297_04": "灯罩支持按型号单独购买。"
+    }
+  },
+  {
+    "code": "R028",
+    "reference": {
+      "id": "t148",
+      "corpus_version": "v2",
+      "case_group": "membership_renew",
+      "query": "年卡暂停时能续费不，到时间要手动恢复吗？",
+      "primary_type": "cross_document",
+      "tags": [
+        "account",
+        "membership_renew"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "暂停期间暂不受理年卡续期。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_renew.4"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "暂停期结束自动恢复资格。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "membership_pause.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "年卡续期(模拟细则)",
+        "限制",
+        "恢复"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "暂停期间暂不受理年卡续期。暂停期结束自动恢复资格。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "membership_renew.4": "暂停期间暂不受理年卡续期。",
+      "membership_pause.6": "暂停期结束自动恢复资格。"
+    },
+    "answer": {
+      "answer": "暂停期间不能续费。暂停期结束后，年卡资格会自动恢复，不用手动操作。到期日会按实际暂停天数顺延，手动续费在到期前30天开放。",
+      "citation_chunk_ids": [
+        "membership_renew_9970f6cf_03",
+        "membership_pause_b2d6f299_05",
+        "membership_pause_b2d6f299_04",
+        "membership_renew_9970f6cf_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "membership_pause_b2d6f299_05": "暂停期结束自动恢复资格。",
+      "membership_renew_9970f6cf_00": "年卡到期前30天开放手动续期。",
+      "membership_renew_9970f6cf_03": "暂停期间暂不受理年卡续期。",
+      "membership_pause_b2d6f299_04": "年卡到期日按实际暂停天数顺延。",
+      "membership_pause_b2d6f299_00": "仅未到期的正式年卡可申请暂停。"
+    }
+  },
+  {
+    "code": "R029",
+    "reference": {
+      "id": "t029",
+      "corpus_version": "v2",
+      "case_group": "shipping_art",
+      "query": "有玻璃框的画用画筒还是要特别加固？",
+      "primary_type": "scope",
+      "tags": [
+        "shipping",
+        "shipping_art"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "玻璃画框采用木箱加固。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_art.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "装裱作品运输(模拟细则)",
+        "玻璃"
+      ],
+      "inapplicable_evidence": [
+        "shipping_art.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_art.2"
+      ],
+      "gap": null,
+      "reference_answer": "玻璃画框采用木箱加固。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_art.3": "玻璃画框采用木箱加固。"
+    },
+    "answer": {
+      "answer": "有玻璃框的画要用木箱加固。硬质画筒用于卷轴类作品；根据当前获取的信息，暂时无法确认玻璃框的画能否在木箱加固的基础上搭配画筒使用。",
+      "citation_chunk_ids": [
+        "shipping_art_a5ca00d4_02",
+        "shipping_art_a5ca00d4_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_art_a5ca00d4_02": "玻璃画框采用木箱加固。",
+      "shipping_art_a5ca00d4_01": "卷轴类使用硬质画筒运输。",
+      "return_art_dd5eb832_05": "返修空框前取出个人画作。",
+      "return_book_pack_03385388_04": "作者签绘页需单独垫纸防蹭。",
+      "return_art_dd5eb832_03": "有机玻璃划痕应先区分保护膜表面痕迹。"
+    }
+  },
+  {
+    "code": "R030",
+    "reference": {
+      "id": "t138",
+      "corpus_version": "v2",
+      "case_group": "product_tripod",
+      "query": "借的脚架最晚啥时候还，晚五分钟罚多少？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "product_tripod"
+      ],
+      "answerability": "partially_answerable",
+      "expected_behavior": "partial",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "脚架最迟在借出当日闭店前归还。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_tripod.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "试拍脚架借用(模拟细则)",
+        "期限"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "脚架逾时罚金",
+      "reference_answer": "脚架最迟在借出当日闭店前归还。现有材料不足以确定脚架逾时罚金。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_tripod.3": "脚架最迟在借出当日闭店前归还。"
+    },
+    "answer": {
+      "answer": "脚架最晚要在借出当天闭店前归还。根据当前获取的信息，暂时无法确认晚还5分钟是否会被罚款，也无法确认罚款金额，因为现有材料未提供逾期收费规则。",
+      "citation_chunk_ids": [
+        "product_tripod_a87bb07d_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_tripod_a87bb07d_02": "脚架最迟在借出当日闭店前归还。",
+      "product_tripod_a87bb07d_03": "脚架续用须先向门店确认余量。",
+      "product_tripod_a87bb07d_01": "租用脚架押金为80元。",
+      "product_tripod_a87bb07d_04": "脚架损坏按门店检测单核损。",
+      "promo_evening_2a394653_04": "晚场优惠须在当晚22点前完成支付。"
+    }
+  },
+  {
+    "code": "R031",
+    "reference": {
+      "id": "t087",
+      "corpus_version": "v2",
+      "case_group": "promo_trial",
+      "query": "每批净水试用名额固定留给候补百分之几？",
+      "primary_type": "boundary",
+      "tags": [
+        "coupon",
+        "promo_trial"
+      ],
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_claims": [],
+      "conditions": [
+        "试用招募(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "候补名额比例",
+      "reference_answer": "现有材料不足以确定候补名额比例。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {
+      "promo_trial_c923b2b8_01": "试用名单由活动页公示。",
+      "promo_team_782c341b_03": "同一账号不能在一个团占多个名额。",
+      "promo_trial_c923b2b8_03": "未确认资格顺延给候补。",
+      "product_filter_9a620560_00": "F2滤芯仅适配净水器P2系列。",
+      "product_filter_9a620560_04": "滤芯寿命提醒按实际用水记录估算。"
+    }
+  },
+  {
+    "code": "R032",
+    "reference": {
+      "id": "t046",
+      "corpus_version": "v2",
+      "case_group": "shipping_value",
+      "query": "贵重保价件谁验货，写字楼前台授权能收不？",
+      "primary_type": "cross_document",
+      "tags": [
+        "shipping",
+        "shipping_value"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "贵重保价件仅限指定收件人当面验收。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_value.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "贵重保价件不开放前台代收。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_office.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "贵重保价件交接(模拟细则)",
+        "验收",
+        "范围"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "贵重保价件仅限指定收件人当面验收。贵重保价件不开放前台代收。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_value.1": "贵重保价件仅限指定收件人当面验收。",
+      "shipping_office.6": "贵重保价件不开放前台代收。"
+    },
+    "answer": {
+      "answer": "贵重保价件只能由指定收件人当面验收，开箱时由配送员见证。写字楼前台即使获得授权也不能代收；如果指定收件人无法当面收件，可以申请另约派送。",
+      "citation_chunk_ids": [
+        "shipping_value_1e7cec6a_00",
+        "shipping_value_1e7cec6a_03",
+        "shipping_office_7ec2596f_05",
+        "shipping_value_1e7cec6a_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_office_7ec2596f_05": "贵重保价件不开放前台代收。",
+      "shipping_sign_dcd111ac_00": "普通件交门卫需收件人明确授权。",
+      "shipping_value_1e7cec6a_00": "贵重保价件仅限指定收件人当面验收。",
+      "shipping_office_7ec2596f_02": "公司前台代收需在配送页授权。",
+      "shipping_office_7ec2596f_04": "派件前可撤回前台代收授权。",
+      "shipping_office_7ec2596f_00": "园区配送请注明楼栋与前台编号。",
+      "shipping_office_7ec2596f_01": "禁止外人进入的楼宇需下楼交接。",
+      "shipping_office_7ec2596f_03": "交前台后轨迹标注交接台编号。",
+      "shipping_sign_dcd111ac_01": "门卫代收留存交接时间和包裹尾号。",
+      "shipping_sign_dcd111ac_02": "门卫否认收件时请站点调交接记录。",
+      "shipping_sign_dcd111ac_03": "未经同意由门卫签收可登记代签异议。",
+      "shipping_sign_dcd111ac_04": "找回包裹后在异议工单点已找回。",
+      "shipping_sign_dcd111ac_05": "监控由站点核查,不在聊天内公开。",
+      "shipping_value_1e7cec6a_01": "保价封条编号可在物流页核对。",
+      "shipping_value_1e7cec6a_02": "封条不一致时暂停交接并联系承运站。",
+      "shipping_value_1e7cec6a_03": "贵重件在配送员见证下开箱。",
+      "shipping_value_1e7cec6a_04": "验收后签署电子交接单。",
+      "shipping_value_1e7cec6a_05": "无法当面收件可申请另约派送。"
+    }
+  },
+  {
+    "code": "R033",
+    "reference": {
+      "id": "t181",
+      "corpus_version": "v2",
+      "case_group": "complaint_access",
+      "query": "听障投诉不方便接电话勾哪个？",
+      "primary_type": "single",
+      "tags": [
+        "aftersale",
+        "complaint_access"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "需要文字回访请在投诉单勾选免电话。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "complaint_access.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "无障碍投诉受理(模拟细则)",
+        "备注"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "需要文字回访请在投诉单勾选免电话。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "complaint_access.2": "需要文字回访请在投诉单勾选免电话。"
+    },
+    "answer": {
+      "answer": "在投诉单上勾选「免电话」，即可选择文字回访。听障用户也可以选择全程文字沟通。",
+      "citation_chunk_ids": [
+        "complaint_access_3e8c48fd_01",
+        "complaint_access_3e8c48fd_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "complaint_access_3e8c48fd_01": "需要文字回访请在投诉单勾选免电话。",
+      "complaint_access_3e8c48fd_00": "听障用户可选择全程文字沟通。",
+      "complaint_media_e4f04b59_01": "投诉单个附件不超过20MB。",
+      "payment_dupe_6ff35417_04": "重复扣款由支付团队与渠道逐笔勾对。",
+      "complaint_access_3e8c48fd_02": "无障碍投诉可附带字幕的录屏。"
+    }
+  },
+  {
+    "code": "R034",
+    "reference": {
+      "id": "t163",
+      "corpus_version": "v2",
+      "case_group": "account_address",
+      "query": "改常用地址跟改已经付的钱那张单是一回事吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "account_address"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "修改地址簿不联动已提交订单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_address.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "常用地址簿(模拟细则)",
+        "变更"
+      ],
+      "inapplicable_evidence": [
+        "shipping_address.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_address.1"
+      ],
+      "gap": null,
+      "reference_answer": "修改地址簿不联动已提交订单。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "account_address.4": "修改地址簿不联动已提交订单。"
+    },
+    "answer": {
+      "answer": "不是一回事。修改常用地址不会更改已提交订单的收货地址，你已付款的那笔订单也不会随之更新。根据当前获取的信息，暂时无法确认这笔订单能否单独修改收货地址，缺少已付款订单的改址条件。",
+      "citation_chunk_ids": [
+        "account_address_c14d97e5_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_02": "修改常用抬头不回写已开票据。",
+      "logistics_transfer_cb19ade4_02": "错分转回若换新单号应同步原订单。",
+      "account_address_c14d97e5_03": "修改地址簿不联动已提交订单。",
+      "shipping_village_f607d606_02": "出库前可联系站点协调接驳点变更。",
+      "shipping_route_c1a72025_04": "承运方联运换单不另收改号费。"
+    }
+  },
+  {
+    "code": "R035",
+    "reference": {
+      "id": "t157",
+      "corpus_version": "v2",
+      "case_group": "account_delegate",
+      "query": "子账号默认看谁的订单，团队单怎么开权限？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "account",
+        "account_delegate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "子账号默认仅可查询本人采购单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_delegate.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "查看团队采购记录须另授查询权限。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_delegate.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "企业子账号权限(模拟细则)",
+        "默认",
+        "授权"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "子账号默认仅可查询本人采购单。查看团队采购记录须另授查询权限。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "account_delegate.2": "子账号默认仅可查询本人采购单。",
+      "account_delegate.3": "查看团队采购记录须另授查询权限。"
+    },
+    "answer": {
+      "answer": "子账号默认只能查询本人的采购单。查看团队采购记录需要另行授予查询权限。根据当前获取的信息，暂时无法确认由谁授权、在哪里设置。",
+      "citation_chunk_ids": [
+        "account_delegate_4ee06973_01",
+        "account_delegate_4ee06973_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "account_delegate_4ee06973_01": "子账号默认仅可查询本人采购单。",
+      "account_delegate_4ee06973_02": "查看团队采购记录须另授查询权限。",
+      "account_delegate_4ee06973_00": "采购管理员通过企业后台邀请子账号。",
+      "privacy_cs_0c4fad81_01": "客服可核验:收货人姓名、手机号后 4 位、最近订单号。不可在聊天中复述完整手机号。",
+      "membership_family_e9f2c770_02": "清单成员仅能看到共享的商品和勾选状态。",
+      "membership_renew_9970f6cf_02": "续期回单可在会员订单查找。",
+      "invoice_company_4d3b389e_04": "开票申请按采购批次列出。",
+      "account_delegate_4ee06973_04": "移除子账号不删除历史采购记录。",
+      "account_delegate_4ee06973_03": "询价权限与付款权限分开配置。",
+      "account_delegate_4ee06973_05": "管理员可查权限调整日志。",
+      "privacy_cs_0c4fad81_02": "其他收货地址全文、历史支付账号、浏览记录。涉及诉讼的调证走法务工单 LW 开头,不在客服会话完成。",
+      "privacy_cs_0c4fad81_03": "监护人要求注销账号需提供关系证明,处理时限 7 个工作日。",
+      "membership_family_e9f2c770_00": "PLUS主账号可创建一个家庭采购清单。",
+      "membership_family_e9f2c770_01": "家庭清单最多邀请4位成员。",
+      "membership_family_e9f2c770_03": "加入家庭清单不会继承主账号运费券。",
+      "membership_family_e9f2c770_04": "成员退出后失去清单查看权限。",
+      "membership_family_e9f2c770_05": "主账号解散清单不影响成员已下订单。",
+      "membership_renew_9970f6cf_00": "年卡到期前30天开放手动续期。",
+      "membership_renew_9970f6cf_01": "未到期年卡续期从原到期日次日起算。",
+      "membership_renew_9970f6cf_03": "暂停期间暂不受理年卡续期。",
+      "membership_renew_9970f6cf_04": "续期价格以确认页为准。",
+      "membership_renew_9970f6cf_05": "续期成功会更新会员页截止日期。",
+      "invoice_company_4d3b389e_00": "企业开票档案从已认证主体导入。",
+      "invoice_company_4d3b389e_01": "变更企业名称应先更新认证档案。",
+      "invoice_company_4d3b389e_02": "主体变更后采购专员重新审核开票权限。",
+      "invoice_company_4d3b389e_03": "企业电子票可设置财务接收邮箱。",
+      "invoice_company_4d3b389e_05": "同一采购批次不能重复提交相同申请。"
+    }
+  },
+  {
+    "code": "R036",
+    "reference": {
+      "id": "t076",
+      "corpus_version": "v2",
+      "case_group": "refund_team",
+      "query": "拼团等多少小时算失败，谁发起退钱？",
+      "primary_type": "cross_document",
+      "tags": [
+        "return_policy",
+        "refund_team"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "拼团超时未成由系统统一发起退款。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "refund_team.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "拼团开放12小时。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_team.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "未成团退款(模拟细则)",
+        "发起",
+        "截止"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "拼团超时未成由系统统一发起退款。拼团开放12小时。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "refund_team.1": "拼团超时未成由系统统一发起退款。",
+      "promo_team.3": "拼团开放12小时。"
+    },
+    "answer": {
+      "answer": "从团长支付成功时起算，满12小时仍未成团就算失败。退款由系统统一发起，团员无需逐个申请售后。",
+      "citation_chunk_ids": [
+        "promo_team_782c341b_01",
+        "promo_team_782c341b_02",
+        "refund_team_49f4687a_00",
+        "refund_team_49f4687a_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "refund_team_49f4687a_00": "拼团超时未成由系统统一发起退款。",
+      "promo_team_782c341b_02": "拼团开放12小时。",
+      "promo_team_782c341b_01": "团长支付成功开始计时。",
+      "refund_team_49f4687a_01": "失败团无需团员逐人申请售后。",
+      "refund_team_49f4687a_02": "团购详情按参团支付记录查退款。"
+    }
+  },
+  {
+    "code": "R037",
+    "reference": {
+      "id": "t020",
+      "corpus_version": "v2",
+      "case_group": "return_sport",
+      "query": "试穿鞋垫能抽掉吗，退件光用鞋盒行吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "return_policy",
+        "return_sport"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "原鞋盒不得直接当运输箱。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_sport.3"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "试穿时请保留原配鞋垫。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_sport.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "运动鞋试穿(模拟细则)",
+        "鞋盒",
+        "鞋垫"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "原鞋盒不得直接当运输箱。试穿时请保留原配鞋垫。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "return_sport.3": "原鞋盒不得直接当运输箱。",
+      "return_sport.4": "试穿时请保留原配鞋垫。"
+    },
+    "answer": {
+      "answer": "试穿时请保留原配鞋垫，不要抽掉。退件不能只用原鞋盒，原鞋盒外需另加运输包装。",
+      "citation_chunk_ids": [
+        "return_sport_8a20748b_03",
+        "return_sport_8a20748b_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "return_sample_7c15bad7_03": "未用的随箱试吃包随退件交回。",
+      "return_sport_8a20748b_03": "试穿时请保留原配鞋垫。",
+      "return_sport_8a20748b_02": "原鞋盒不得直接当运输箱。",
+      "return_lens_fd820019_04": "返寄前取出可拆卸干燥盒。",
+      "exchange_shoe_dc802cab_05": "换回的鞋需重新核对鞋舌尺码。"
+    }
+  },
+  {
+    "code": "R038",
+    "reference": {
+      "id": "t082",
+      "corpus_version": "v2",
+      "case_group": "promo_present",
+      "query": "生日礼券谁能领，专区商品怎么看出来？",
+      "primary_type": "cross_document",
+      "tags": [
+        "coupon",
+        "promo_present"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "礼物专区商品有礼盒角标。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_present.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "已登记生日的正式会员可领生日礼券。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "礼物专区兑换(模拟细则)",
+        "标识",
+        "资格"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "礼物专区商品有礼盒角标。已登记生日的正式会员可领生日礼券。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_present.1": "礼物专区商品有礼盒角标。",
+      "promo_birthday.1": "已登记生日的正式会员可领生日礼券。"
+    },
+    "answer": {
+      "answer": "生日礼券：已登记生日的正式会员可领，生日当月首日开放领取，每自然年限领一张。\n礼物专区商品：认准商品上的礼盒角标。",
+      "citation_chunk_ids": [
+        "promo_birthday_5ada5091_00",
+        "promo_birthday_5ada5091_01",
+        "promo_birthday_5ada5091_03",
+        "promo_present_77014cb2_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_present_77014cb2_00": "礼物专区商品有礼盒角标。",
+      "promo_birthday_5ada5091_00": "已登记生日的正式会员可领生日礼券。",
+      "promo_birthday_5ada5091_03": "每自然年限领一张生日礼券。",
+      "promo_birthday_5ada5091_05": "生日礼券仅供本人使用。",
+      "promo_birthday_5ada5091_01": "生日当月首日开放领取。",
+      "promo_present_77014cb2_01": "兑换备注不公开展示在礼物评价区。",
+      "promo_present_77014cb2_02": "礼物专区兑换支持填写受赠人地址。",
+      "promo_present_77014cb2_03": "兑换完成仅提醒下单人。",
+      "promo_present_77014cb2_04": "兑换漏件通过礼物订单登记。",
+      "promo_present_77014cb2_05": "兑换码状态在礼物中心查验。",
+      "promo_birthday_5ada5091_02": "BDAY9仅限礼物专区抵9元。",
+      "promo_birthday_5ada5091_04": "修改生日不补发当年已领礼券。"
+    }
+  },
+  {
+    "code": "R039",
+    "reference": {
+      "id": "t076",
+      "corpus_version": "v2",
+      "case_group": "refund_team",
+      "query": "拼团等多少小时算失败，谁发起退钱？",
+      "primary_type": "cross_document",
+      "tags": [
+        "return_policy",
+        "refund_team"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "拼团超时未成由系统统一发起退款。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "refund_team.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "拼团开放12小时。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_team.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "未成团退款(模拟细则)",
+        "发起",
+        "截止"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "拼团超时未成由系统统一发起退款。拼团开放12小时。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "refund_team.1": "拼团超时未成由系统统一发起退款。",
+      "promo_team.3": "拼团开放12小时。"
+    },
+    "answer": {
+      "answer": "从团长支付成功开始计时，满12小时仍未成团就算失败。退款由系统统一发起，团员无需自行申请售后。",
+      "citation_chunk_ids": [
+        "promo_team_782c341b_01",
+        "promo_team_782c341b_02",
+        "refund_team_49f4687a_00",
+        "refund_team_49f4687a_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "refund_team_49f4687a_00": "拼团超时未成由系统统一发起退款。",
+      "promo_team_782c341b_02": "拼团开放12小时。",
+      "promo_team_782c341b_01": "团长支付成功开始计时。",
+      "refund_team_49f4687a_01": "失败团无需团员逐人申请售后。",
+      "refund_team_49f4687a_02": "团购详情按参团支付记录查退款。",
+      "refund_team_49f4687a_03": "超时后不能再补入新成员。",
+      "refund_team_49f4687a_04": "失败团锁定库存随解散释放。",
+      "refund_team_49f4687a_05": "再次开团按新团价格支付。",
+      "promo_team_782c341b_00": "团购页标注三人成团时须3个不同账号支付。",
+      "promo_team_782c341b_03": "同一账号不能在一个团占多个名额。",
+      "promo_team_782c341b_04": "团满后订单进入备货。",
+      "promo_team_782c341b_05": "成团前团员可退出原团。"
+    }
+  },
+  {
+    "code": "R040",
+    "reference": {
+      "id": "t041",
+      "corpus_version": "v2",
+      "case_group": "shipping_chill_shop",
+      "query": "租的保温周转箱能在同城别家店还不？",
+      "primary_type": "single",
+      "tags": [
+        "shipping",
+        "shipping_chill_shop"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "租用冷箱支持同城跨店归还。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chill_shop.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "冷藏箱门店归还(模拟细则)",
+        "跨店"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "租用冷箱支持同城跨店归还。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_chill_shop.2": "租用冷箱支持同城跨店归还。"
+    },
+    "answer": {
+      "answer": "如果您租的是冷箱，可以在同城其他门店归还，到店时间以该门店回收台的开放时间为准。根据当前获取的信息，暂时无法确认您租的保温周转箱是否属于这类冷箱，请先确认箱型。",
+      "citation_chunk_ids": [
+        "shipping_chill_shop_41ce2af5_01",
+        "shipping_chill_shop_41ce2af5_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_chill_shop_41ce2af5_01": "租用冷箱支持同城跨店归还。",
+      "shipping_cold_266072ef_05": "保温箱可在交接时交还配送员。",
+      "shipping_morning_23d5f604_03": "保温餐袋不得挂在楼道扶手。",
+      "shipping_chilled_bf3d3a30_00": "标注周转箱租用的生鲜单单列押金。",
+      "shipping_chill_shop_41ce2af5_02": "到店还箱以门店回收台开放时间为准。"
+    }
+  },
+  {
+    "code": "R041",
+    "reference": {
+      "id": "t151",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "公益捐积分最少捐多少？",
+      "primary_type": "single",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "每次捐赠至少100积分。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "门槛"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "每次捐赠至少100积分。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.1": "每次捐赠至少100积分。"
+    },
+    "answer": {
+      "answer": "公益捐赠每次至少捐100积分，且只能捐赠可用积分。",
+      "citation_chunk_ids": [
+        "points_donate_a4b9953c_00",
+        "points_donate_a4b9953c_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "points_donate_a4b9953c_00": "每次捐赠至少100积分。",
+      "points_donate_a4b9953c_01": "仅可捐赠可用积分。",
+      "points_expiry_52095870_00": "政策版本:2024-12-v3\n\n主规则:实付 1 元积 1 分,100 分抵 1 元。",
+      "faq_1021b2da_02": "实付 1 元积 1 分,100 积分可抵 1 元,不与优惠券同时抵扣运费。",
+      "points_donate_a4b9953c_04": "公益项目进度在捐赠详情更新。"
+    }
+  },
+  {
+    "code": "R042",
+    "reference": {
+      "id": "t034",
+      "corpus_version": "v2",
+      "case_group": "shipping_farm",
+      "query": "基质袋在乡镇站裂了站员能协助看包装吗，要记录啥？",
+      "primary_type": "cross_document",
+      "tags": [
+        "shipping",
+        "shipping_farm"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "包装开裂由交接人标记破袋数量。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_farm.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "提货时可要求站员协助核对外包装。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "农资整袋交付(模拟细则)",
+        "破包",
+        "验件"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "包装开裂由交接人标记破袋数量。提货时可要求站员协助核对外包装。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_farm.2": "包装开裂由交接人标记破袋数量。",
+      "shipping_village.6": "提货时可要求站员协助核对外包装。"
+    },
+    "answer": {
+      "answer": "可以。提货时可请乡镇站站员协助核对外包装。发现基质袋开裂，由交接人记录破袋数量，也就是有几袋开裂。",
+      "citation_chunk_ids": [
+        "shipping_village_f607d606_05",
+        "shipping_farm_187cc8f7_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_village_f607d606_05": "提货时可要求站员协助核对外包装。",
+      "shipping_farm_187cc8f7_01": "包装开裂由交接人标记破袋数量。",
+      "shipping_farm_187cc8f7_03": "整袋农资不在站点分装。",
+      "pickup_school_e4ea56fc_03": "自带完好纸箱可免购站点包装。",
+      "shipping_farm_187cc8f7_00": "整袋基质按袋数交付。"
+    }
+  },
+  {
+    "code": "R043",
+    "reference": {
+      "id": "t084",
+      "corpus_version": "v2",
+      "case_group": "promo_present",
+      "query": "礼物能寄给朋友吗，有没有指定到分钟的送达时间表？",
+      "primary_type": "boundary",
+      "tags": [
+        "coupon",
+        "promo_present"
+      ],
+      "answerability": "partially_answerable",
+      "expected_behavior": "partial",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "礼物专区兑换支持填写受赠人地址。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_present.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "礼物专区兑换(模拟细则)",
+        "配送"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "精确到分钟的礼物送达表",
+      "reference_answer": "礼物专区兑换支持填写受赠人地址。现有材料不足以确定精确到分钟的礼物送达表。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_present.3": "礼物专区兑换支持填写受赠人地址。"
+    },
+    "answer": {
+      "answer": "寄给朋友：根据当前获取的信息，暂时无法确认礼物订单能否填写朋友为收件人并寄到对方地址，需确认该订单的收件人和地址填写规则。\n送达时间：大件出库后可在物流卡选择送达日期，选中的时段会保留20分钟，需点击确认。这20分钟是确认期限，不是送达时间。根据当前获取的信息，暂时无法确认是否有精确到分钟的送达时间表，需核实该订单可选的预约时段。",
+      "citation_chunk_ids": [
+        "shipping_slot_9fe788fc_00",
+        "shipping_slot_9fe788fc_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_slot_9fe788fc_01": "大件送达时段选中后保留20分钟,需点确认。",
+      "shipping_slot_9fe788fc_00": "大件出库后可在物流卡选送达日期。",
+      "shipping_cold_266072ef_00": "冷链包裹须由收件人或事先指定的成年人到场。",
+      "promo_present_77014cb2_00": "礼物专区商品有礼盒角标。",
+      "promo_stamp_3be1d96f_05": "换购商品可随下次专区订单发出。"
+    }
+  },
+  {
+    "code": "R044",
+    "reference": {
+      "id": "t124",
+      "corpus_version": "v2",
+      "case_group": "product_band",
+      "query": "表带磨旧机芯保不保，自己买怎么量宽？",
+      "primary_type": "cross_document",
+      "tags": [
+        "product",
+        "product_band"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "表带宽度量表耳内侧间距。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_band.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "表带日常磨损不在机芯保修范围。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "warranty_watch.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "表带选型(模拟细则)",
+        "尺寸",
+        "表带"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "表带宽度量表耳内侧间距。表带日常磨损不在机芯保修范围。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_band.1": "表带宽度量表耳内侧间距。",
+      "warranty_watch.2": "表带日常磨损不在机芯保修范围。"
+    },
+    "answer": {
+      "answer": "表带日常磨损不属于机芯保修范围。如果是机芯本身出了故障，根据当前获取的信息，暂时无法确认是否保修，还需要核对机芯故障的保修条件。\n自己买表带时，量表壳上两个表耳内侧之间的距离，按这个宽度选购。",
+      "citation_chunk_ids": [
+        "warranty_watch_2782929d_01",
+        "product_band_475069ee_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "warranty_watch_2782929d_01": "表带日常磨损不在机芯保修范围。",
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "repair_quote_743410d3_04": "过保自费更换的旧件可在开工前申请保留。",
+      "product_band_475069ee_03": "表带标称长度不含表扣。",
+      "product_band_475069ee_01": "皮革表带不建议浸泡清洗。"
+    }
+  },
+  {
+    "code": "R045",
+    "reference": {
+      "id": "t151",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "公益捐积分最少捐多少？",
+      "primary_type": "single",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "每次捐赠至少100积分。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "门槛"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "每次捐赠至少100积分。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.1": "每次捐赠至少100积分。"
+    },
+    "answer": {
+      "answer": "公益捐赠每次至少捐100积分，且只能捐赠可用积分。",
+      "citation_chunk_ids": [
+        "points_donate_a4b9953c_00",
+        "points_donate_a4b9953c_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "points_donate_a4b9953c_00": "每次捐赠至少100积分。",
+      "points_donate_a4b9953c_01": "仅可捐赠可用积分。",
+      "points_expiry_52095870_00": "政策版本:2024-12-v3\n\n主规则:实付 1 元积 1 分,100 分抵 1 元。",
+      "faq_1021b2da_02": "实付 1 元积 1 分,100 积分可抵 1 元,不与优惠券同时抵扣运费。",
+      "points_donate_a4b9953c_04": "公益项目进度在捐赠详情更新。"
+    }
+  },
+  {
+    "code": "R046",
+    "reference": {
+      "id": "t109",
+      "corpus_version": "v2",
+      "case_group": "invoice_title",
+      "query": "普票抬头最多存几条？",
+      "primary_type": "single",
+      "tags": [
+        "payment",
+        "invoice_title"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "个人账户可保存8条常用普票抬头。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "invoice_title.1"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "普票抬头簿(模拟细则)",
+        "容量"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "个人账户可保存8条常用普票抬头。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "invoice_title.1": "个人账户可保存8条常用普票抬头。"
+    },
+    "answer": {
+      "answer": "个人账户最多可保存 8 条常用普票抬头。",
+      "citation_chunk_ids": [
+        "invoice_title_f6a3a564_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_00": "个人账户可保存8条常用普票抬头。",
+      "invoice_title_f6a3a564_01": "仅一条普票抬头可设为默认。",
+      "invoice_vat_d600f1a3_02": "个人抬头不能改专票。已开普通发票改专票须先作废,每月限 1 次。",
+      "invoice_title_f6a3a564_04": "最近使用的抬头优先展示。",
+      "invoice_title_f6a3a564_05": "普票抬头不支持批量导入。"
+    }
+  },
+  {
+    "code": "R047",
+    "reference": {
+      "id": "t067",
+      "corpus_version": "v2",
+      "case_group": "promo_stamp",
+      "query": "帆布袋换购要攒几个章？",
+      "primary_type": "single",
+      "tags": [
+        "coupon",
+        "promo_stamp"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "集齐6枚可换购一件专区帆布袋。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "集章换购(模拟细则)",
+        "门槛"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "集齐6枚可换购一件专区帆布袋。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_stamp.2": "集齐6枚可换购一件专区帆布袋。"
+    },
+    "answer": {
+      "answer": "集齐6枚章，就可以换购一件专区帆布袋。",
+      "citation_chunk_ids": [
+        "promo_stamp_3be1d96f_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_stamp_3be1d96f_01": "集齐6枚可换购一件专区帆布袋。",
+      "promo_stamp_refund_1e0d325a_03": "换购款式变更需重新核对所需章数。",
+      "promo_stamp_refund_1e0d325a_02": "跨季退换购品不补上季集章。",
+      "promo_stamp_refund_1e0d325a_01": "当季换购品退完可恢复所用集章。",
+      "promo_stamp_refund_1e0d325a_00": "集章换购品以加付金额为现金退款上限。"
+    }
+  },
+  {
+    "code": "R048",
+    "reference": {
+      "id": "t153",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "退款冻结的积分能拿去捐吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "仅可捐赠可用积分。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "范围"
+      ],
+      "inapplicable_evidence": [
+        "points_expiry.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 points_expiry.2"
+      ],
+      "gap": null,
+      "reference_answer": "仅可捐赠可用积分。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.2": "仅可捐赠可用积分。"
+    },
+    "answer": {
+      "answer": "不能。公益捐赠仅限可用积分，因退款被冻结的积分不属于可用积分，会被冻结并扣除。",
+      "citation_chunk_ids": [
+        "points_expiry_52095870_02",
+        "points_donate_a4b9953c_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "points_expiry_52095870_02": "发生退款时,该单已发放积分冻结并扣除。若已抵现,从退款中扣回对应金额。",
+      "points_donate_a4b9953c_01": "仅可捐赠可用积分。",
+      "points_back_5f965443_01": "部分退货按该退货明细抵扣的积分返还。",
+      "points_back_5f965443_00": "返还只针对下单时已实际抵扣的积分。",
+      "points_back_5f965443_03": "退款处理中到期的抵扣积分不延期。"
+    }
+  },
+  {
+    "code": "R049",
+    "reference": {
+      "id": "t080",
+      "corpus_version": "v2",
+      "case_group": "promo_birthday",
+      "query": "生日礼哪天能领，一年能领多少？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "coupon",
+        "promo_birthday"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "生日当月首日开放领取。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "每自然年限领一张生日礼券。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_birthday.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "生日礼券(模拟细则)",
+        "时点",
+        "上限"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "生日当月首日开放领取。每自然年限领一张生日礼券。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_birthday.2": "生日当月首日开放领取。",
+      "promo_birthday.4": "每自然年限领一张生日礼券。"
+    },
+    "answer": {
+      "answer": "已登记生日的正式会员，可从生日所在月份的 1 日起领取生日礼券，每个自然年限领 1 张。",
+      "citation_chunk_ids": [
+        "promo_birthday_5ada5091_00",
+        "promo_birthday_5ada5091_01",
+        "promo_birthday_5ada5091_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_birthday_5ada5091_03": "每自然年限领一张生日礼券。",
+      "promo_birthday_5ada5091_01": "生日当月首日开放领取。",
+      "promo_birthday_5ada5091_00": "已登记生日的正式会员可领生日礼券。",
+      "promo_birthday_5ada5091_05": "生日礼券仅供本人使用。",
+      "promo_birthday_5ada5091_04": "修改生日不补发当年已领礼券。"
+    }
+  },
+  {
+    "code": "R050",
+    "reference": {
+      "id": "t132",
+      "corpus_version": "v2",
+      "case_group": "install_light",
+      "query": "吊灯勘察员用的测距仪型号是哪款？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "install_light"
+      ],
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "expected_claims": [],
+      "conditions": [
+        "吊灯安装勘察(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "勘察测距仪型号",
+      "reference_answer": "现有材料不足以确定勘察测距仪型号。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "现有政策证据不足，请补充条件或联系人工客服。",
+      "citation_chunk_ids": [],
+      "refused": true
+    },
+    "visible": {
+      "warranty_light_be8d6297_02": "灯具批次号可从保修卡查找。",
+      "install_light_35cbb19b_00": "吊灯安装勘察需上传天花板全景。",
+      "install_light_35cbb19b_01": "勘察单注明吊顶材质和预留位置。",
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "warranty_light_be8d6297_04": "灯罩支持按型号单独购买。"
+    }
+  },
+  {
+    "code": "R051",
+    "reference": {
+      "id": "t037",
+      "corpus_version": "v2",
+      "case_group": "shipping_chilled",
+      "query": "一个周转冷藏箱压多少钱，交还扫哪儿？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_chilled"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "每个周转冷藏箱收押金30元。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chilled.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "归还时扫描箱体二维码。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_chilled.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "冷藏箱周转押金(模拟细则)",
+        "金额",
+        "归还"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "每个周转冷藏箱收押金30元。归还时扫描箱体二维码。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_chilled.2": "每个周转冷藏箱收押金30元。",
+      "shipping_chilled.3": "归还时扫描箱体二维码。"
+    },
+    "answer": {
+      "answer": "每个周转冷藏箱押金30元。归还时，请找有“冷箱回收”标识的网点。根据当前获取的信息，暂时无法确认交还时是否需要扫码、具体扫哪里。",
+      "citation_chunk_ids": [
+        "shipping_chilled_bf3d3a30_01",
+        "shipping_chill_shop_41ce2af5_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_chilled_bf3d3a30_01": "每个周转冷藏箱收押金30元。",
+      "shipping_chill_shop_41ce2af5_00": "归还网点须有冷箱回收标识。",
+      "shipping_chill_shop_41ce2af5_01": "租用冷箱支持同城跨店归还。",
+      "shipping_chill_shop_41ce2af5_04": "交箱前须清空箱内私人物品。",
+      "shipping_cold_266072ef_05": "保温箱可在交接时交还配送员。"
+    }
+  },
+  {
+    "code": "R052",
+    "reference": {
+      "id": "t029",
+      "corpus_version": "v2",
+      "case_group": "shipping_art",
+      "query": "有玻璃框的画用画筒还是要特别加固？",
+      "primary_type": "scope",
+      "tags": [
+        "shipping",
+        "shipping_art"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "玻璃画框采用木箱加固。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_art.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "装裱作品运输(模拟细则)",
+        "玻璃"
+      ],
+      "inapplicable_evidence": [
+        "shipping_art.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_art.2"
+      ],
+      "gap": null,
+      "reference_answer": "玻璃画框采用木箱加固。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_art.3": "玻璃画框采用木箱加固。"
+    },
+    "answer": {
+      "answer": "有玻璃框的画要用木箱加固运输，不用画筒。硬质画筒适用于卷轴类作品。",
+      "citation_chunk_ids": [
+        "shipping_art_a5ca00d4_02",
+        "shipping_art_a5ca00d4_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_art_a5ca00d4_02": "玻璃画框采用木箱加固。",
+      "shipping_art_a5ca00d4_01": "卷轴类使用硬质画筒运输。",
+      "return_art_dd5eb832_05": "返修空框前取出个人画作。",
+      "return_book_pack_03385388_04": "作者签绘页需单独垫纸防蹭。",
+      "return_art_dd5eb832_03": "有机玻璃划痕应先区分保护膜表面痕迹。"
+    }
+  },
+  {
+    "code": "R053",
+    "reference": {
+      "id": "t126",
+      "corpus_version": "v2",
+      "case_group": "product_band",
+      "query": "帮我挑个能装的表带？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "product_band"
+      ],
+      "answerability": "clarification_required",
+      "expected_behavior": "clarify",
+      "expected_claims": [],
+      "conditions": [
+        "表带选型(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "请提供表耳间距及接口类型",
+      "reference_answer": "请提供表耳间距及接口类型。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "请量一下手表两侧表耳内侧的间距，告诉我是多少毫米。这个间距用来确定要选多宽的表带。根据当前获取的信息，暂时无法确认哪款能装，还缺你的测量结果和候选表带的宽度。",
+      "citation_chunk_ids": [
+        "product_band_475069ee_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "exchange_shoe_dc802cab_02": "加宽款需选带W标记的鞋楦。",
+      "product_band_475069ee_03": "表带标称长度不含表扣。",
+      "exchange_shoe_dc802cab_01": "不同鞋楦请分别核对内长表。",
+      "warranty_watch_2782929d_01": "表带日常磨损不在机芯保修范围。"
+    }
+  },
+  {
+    "code": "R054",
+    "reference": {
+      "id": "t163",
+      "corpus_version": "v2",
+      "case_group": "account_address",
+      "query": "改常用地址跟改已经付的钱那张单是一回事吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "account_address"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "修改地址簿不联动已提交订单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "account_address.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "常用地址簿(模拟细则)",
+        "变更"
+      ],
+      "inapplicable_evidence": [
+        "shipping_address.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_address.1"
+      ],
+      "gap": null,
+      "reference_answer": "修改地址簿不联动已提交订单。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "account_address.4": "修改地址簿不联动已提交订单。"
+    },
+    "answer": {
+      "answer": "不是一回事。修改常用地址不会同步修改已经提交的订单，所以你已付款的那张单不会跟着改。如果你想改的是那张单的收货地址，根据当前获取的信息，暂时无法确认该订单是否支持单独改址。",
+      "citation_chunk_ids": [
+        "account_address_c14d97e5_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_02": "修改常用抬头不回写已开票据。",
+      "logistics_transfer_cb19ade4_02": "错分转回若换新单号应同步原订单。",
+      "account_address_c14d97e5_03": "修改地址簿不联动已提交订单。",
+      "shipping_village_f607d606_02": "出库前可联系站点协调接驳点变更。",
+      "shipping_route_c1a72025_04": "承运方联运换单不另收改号费。"
+    }
+  },
+  {
+    "code": "R055",
+    "reference": {
+      "id": "t111",
+      "corpus_version": "v2",
+      "case_group": "invoice_title",
+      "query": "个人抬头簿也能一口气导一批吗？",
+      "primary_type": "scope",
+      "tags": [
+        "payment",
+        "invoice_title"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "普票抬头不支持批量导入。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "invoice_title.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "普票抬头簿(模拟细则)",
+        "导入"
+      ],
+      "inapplicable_evidence": [
+        "invoice_company.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 invoice_company.1"
+      ],
+      "gap": null,
+      "reference_answer": "普票抬头不支持批量导入。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "invoice_title.6": "普票抬头不支持批量导入。"
+    },
+    "answer": {
+      "answer": "个人账户的普票抬头簿不支持批量导入，最多可保存 8 条常用普票抬头。",
+      "citation_chunk_ids": [
+        "invoice_title_f6a3a564_05",
+        "invoice_title_f6a3a564_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_05": "普票抬头不支持批量导入。",
+      "invoice_vat_d600f1a3_02": "个人抬头不能改专票。已开普通发票改专票须先作废,每月限 1 次。",
+      "invoice_title_f6a3a564_00": "个人账户可保存8条常用普票抬头。",
+      "invoice_title_f6a3a564_01": "仅一条普票抬头可设为默认。",
+      "account_address_c14d97e5_01": "个人地址簿最多保存20条地址。"
+    }
+  },
+  {
+    "code": "R056",
+    "reference": {
+      "id": "t070",
+      "corpus_version": "v2",
+      "case_group": "promo_stamp_refund",
+      "query": "集章换购品现金最多退多少，原来赚章的单全退了章还在吗？",
+      "primary_type": "cross_document",
+      "tags": [
+        "coupon",
+        "promo_stamp_refund"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "集章换购品以加付金额为现金退款上限。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp_refund.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "整笔退款会撤销对应集章。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_stamp.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "换购品售后(模拟细则)",
+        "核算",
+        "退单"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "集章换购品以加付金额为现金退款上限。整笔退款会撤销对应集章。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_stamp_refund.1": "集章换购品以加付金额为现金退款上限。",
+      "promo_stamp.4": "整笔退款会撤销对应集章。"
+    },
+    "answer": {
+      "answer": "现金最多退到换购时实际加付的金额。原来赚章的订单如果都整笔退款，这些订单赚到的章也会全部撤销。换购品退货是另一回事：当季换购品退完可恢复换购时用掉的章，跨季退则不补上季的章。",
+      "citation_chunk_ids": [
+        "promo_stamp_refund_1e0d325a_00",
+        "promo_stamp_3be1d96f_03",
+        "promo_stamp_refund_1e0d325a_01",
+        "promo_stamp_refund_1e0d325a_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_stamp_refund_1e0d325a_00": "集章换购品以加付金额为现金退款上限。",
+      "promo_stamp_refund_1e0d325a_01": "当季换购品退完可恢复所用集章。",
+      "promo_stamp_3be1d96f_03": "整笔退款会撤销对应集章。",
+      "promo_stamp_refund_1e0d325a_02": "跨季退换购品不补上季集章。",
+      "payment_dupe_6ff35417_05": "核实多收款后多余一笔原路退回。"
+    }
+  },
+  {
+    "code": "R057",
+    "reference": {
+      "id": "t138",
+      "corpus_version": "v2",
+      "case_group": "product_tripod",
+      "query": "借的脚架最晚啥时候还，晚五分钟罚多少？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "product_tripod"
+      ],
+      "answerability": "partially_answerable",
+      "expected_behavior": "partial",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "脚架最迟在借出当日闭店前归还。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_tripod.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "试拍脚架借用(模拟细则)",
+        "期限"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "脚架逾时罚金",
+      "reference_answer": "脚架最迟在借出当日闭店前归还。现有材料不足以确定脚架逾时罚金。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_tripod.3": "脚架最迟在借出当日闭店前归还。"
+    },
+    "answer": {
+      "answer": "脚架最晚要在借出当天门店闭店前归还。根据当前获取的信息，暂时无法确认晚还5分钟是否收费、收多少，因为现有材料未提供脚架逾期收费条款。",
+      "citation_chunk_ids": [
+        "product_tripod_a87bb07d_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_tripod_a87bb07d_02": "脚架最迟在借出当日闭店前归还。",
+      "product_tripod_a87bb07d_03": "脚架续用须先向门店确认余量。",
+      "product_tripod_a87bb07d_01": "租用脚架押金为80元。",
+      "product_tripod_a87bb07d_04": "脚架损坏按门店检测单核损。",
+      "promo_evening_2a394653_04": "晚场优惠须在当晚22点前完成支付。",
+      "install_light_35cbb19b_03": "特殊支架另行列入材料清单。",
+      "logistics_transfer_cb19ade4_03": "错分纠正不向收件人收费。",
+      "shipping_slot_9fe788fc_03": "超过改期截止时间须联系配送站协商。",
+      "product_tripod_a87bb07d_00": "脚架与试拍机分开登记。",
+      "product_tripod_a87bb07d_05": "完好归还后凭借用联退押。",
+      "promo_evening_2a394653_00": "晚场NIGHT8仅在20点至22点开放加购。",
+      "promo_evening_2a394653_01": "晚场标记商品同款满两件减8元。",
+      "promo_evening_2a394653_02": "不同颜色同款可合计,跨款不累计。",
+      "promo_evening_2a394653_03": "晚场折扣不叠加秒杀价。",
+      "promo_evening_2a394653_05": "错过晚场折扣不支持事后补领。",
+      "install_light_35cbb19b_00": "吊灯安装勘察需上传天花板全景。",
+      "install_light_35cbb19b_01": "勘察单注明吊顶材质和预留位置。",
+      "install_light_35cbb19b_02": "挑高空间须先确认登高设备条件。",
+      "install_light_35cbb19b_04": "通电试灯后核对各档亮度。",
+      "install_light_35cbb19b_05": "更换安装位置需重新勘察。",
+      "logistics_transfer_cb19ade4_00": "错分件由中转站标注偏离线路。",
+      "logistics_transfer_cb19ade4_01": "中转错分由承运方安排转回正确线路。",
+      "logistics_transfer_cb19ade4_02": "错分转回若换新单号应同步原订单。",
+      "logistics_transfer_cb19ade4_04": "预计到达时间以纠正后轨迹为准。",
+      "logistics_transfer_cb19ade4_05": "错分复核需提供最后一个异常站点名。",
+      "shipping_slot_9fe788fc_00": "大件出库后可在物流卡选送达日期。",
+      "shipping_slot_9fe788fc_01": "大件送达时段选中后保留20分钟,需点确认。",
+      "shipping_slot_9fe788fc_02": "预约日前一天18点前可在线更改大件送货时段。",
+      "shipping_slot_9fe788fc_04": "多个大件运单需分别预约,不自动合并时段。",
+      "shipping_slot_9fe788fc_05": "送货前配送站以站内信提醒。"
+    }
+  },
+  {
+    "code": "R058",
+    "reference": {
+      "id": "t111",
+      "corpus_version": "v2",
+      "case_group": "invoice_title",
+      "query": "个人抬头簿也能一口气导一批吗？",
+      "primary_type": "scope",
+      "tags": [
+        "payment",
+        "invoice_title"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "普票抬头不支持批量导入。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "invoice_title.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "普票抬头簿(模拟细则)",
+        "导入"
+      ],
+      "inapplicable_evidence": [
+        "invoice_company.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 invoice_company.1"
+      ],
+      "gap": null,
+      "reference_answer": "普票抬头不支持批量导入。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "invoice_title.6": "普票抬头不支持批量导入。"
+    },
+    "answer": {
+      "answer": "如果你指的是个人账户的普票抬头簿，不支持批量导入。",
+      "citation_chunk_ids": [
+        "invoice_title_f6a3a564_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "invoice_title_f6a3a564_05": "普票抬头不支持批量导入。",
+      "invoice_vat_d600f1a3_02": "个人抬头不能改专票。已开普通发票改专票须先作废,每月限 1 次。",
+      "invoice_title_f6a3a564_00": "个人账户可保存8条常用普票抬头。",
+      "invoice_title_f6a3a564_01": "仅一条普票抬头可设为默认。",
+      "account_address_c14d97e5_01": "个人地址簿最多保存20条地址。"
+    }
+  },
+  {
+    "code": "R059",
+    "reference": {
+      "id": "t175",
+      "corpus_version": "v2",
+      "case_group": "cross_border_powder",
+      "query": "跨境粉末和液体各看包装上的什么量？",
+      "primary_type": "cross_document",
+      "tags": [
+        "cross_border",
+        "cross_border_powder"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "粉末验核读取包装净重。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_powder.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "跨境液体容量按瓶身标注复核。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "跨境粉末验核(模拟细则)",
+        "标量",
+        "规格"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "粉末验核读取包装净重。跨境液体容量按瓶身标注复核。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "cross_border_powder.2": "粉末验核读取包装净重。",
+      "cross_border_liquid.5": "跨境液体容量按瓶身标注复核。"
+    },
+    "answer": {
+      "answer": "跨境粉末看包装上标注的净重；跨境液体看瓶身上标注的容量。",
+      "citation_chunk_ids": [
+        "cross_border_powder_0d4d711d_01",
+        "cross_border_liquid_82cc1d09_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "cross_border_liquid_82cc1d09_04": "跨境液体容量按瓶身标注复核。",
+      "cross_border_powder_0d4d711d_01": "粉末验核读取包装净重。",
+      "cross_border_liquid_82cc1d09_00": "跨境液体按目的线路逐件检查承运资格。",
+      "cross_border_powder_0d4d711d_00": "粉末类进口件按原厂密封袋识别。",
+      "return_scent_92f4a718_01": "外包装浸湿时另拍内衬污染范围。",
+      "cross_border_liquid_82cc1d09_01": "受限液体商品在结算页显示禁运。",
+      "cross_border_liquid_82cc1d09_02": "受限液体不可拆瓶绕过承运限制。",
+      "cross_border_liquid_82cc1d09_03": "液体退运先申请跨境承运审核。",
+      "cross_border_liquid_82cc1d09_05": "承运审核可能要求提供外包装成分表。",
+      "cross_border_powder_0d4d711d_02": "粉末成分文件由商家向承运方提交。",
+      "cross_border_powder_0d4d711d_03": "无原厂标识的散装粉末不支持转运。",
+      "cross_border_powder_0d4d711d_04": "对粉末归类有疑问可申请复验。",
+      "cross_border_powder_0d4d711d_05": "复验期请勿丢弃外袋。",
+      "return_scent_92f4a718_00": "香水漏液先拍瓶口和液面。",
+      "return_scent_92f4a718_02": "试喷后单纯不喜欢香味不认定为渗漏。",
+      "return_scent_92f4a718_03": "漏液瓶需单独装入防漏袋并直立存放。",
+      "return_scent_92f4a718_04": "含酒精香水先核对承运限制,勿自行空寄。",
+      "return_scent_92f4a718_05": "运输挥发争议可申请同批次灌装量复核。"
+    }
+  },
+  {
+    "code": "R060",
+    "reference": {
+      "id": "t066",
+      "corpus_version": "v2",
+      "case_group": "pickup_school",
+      "query": "学校寄件台能帮我寄回冷链货吗？",
+      "primary_type": "scope",
+      "tags": [
+        "shipping",
+        "pickup_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "校园寄件柜台不受理冷链退回。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "pickup_school.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园退件服务(模拟细则)",
+        "限制"
+      ],
+      "inapplicable_evidence": [
+        "shipping_chilled.3"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 shipping_chilled.3"
+      ],
+      "gap": null,
+      "reference_answer": "校园寄件柜台不受理冷链退回。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "pickup_school.6": "校园寄件柜台不受理冷链退回。"
+    },
+    "answer": {
+      "answer": "不能，校园寄件柜台不受理冷链商品退回。",
+      "citation_chunk_ids": [
+        "pickup_school_e4ea56fc_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "aftersale_test_dda309a7_02": "再检设备凭新的寄件指引发出。",
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。"
+    }
+  },
+  {
+    "code": "R061",
+    "reference": {
+      "id": "t097",
+      "corpus_version": "v2",
+      "case_group": "payment_bank",
+      "query": "公司网银汇款备注写啥？",
+      "primary_type": "single",
+      "tags": [
+        "payment",
+        "payment_bank"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "汇款附言填写采购单识别码。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "payment_bank.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "网银转账识别(模拟细则)",
+        "附言"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "汇款附言填写采购单识别码。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "payment_bank.2": "汇款附言填写采购单识别码。"
+    },
+    "answer": {
+      "answer": "公司网银汇款的备注（附言）栏请填写采购单识别码。对公网银转账仅适用于已核准的企业采购单。",
+      "citation_chunk_ids": [
+        "payment_bank_43fcda4d_01",
+        "payment_bank_43fcda4d_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "payment_bank_43fcda4d_01": "汇款附言填写采购单识别码。",
+      "complaint_access_3e8c48fd_01": "需要文字回访请在投诉单勾选免电话。",
+      "payment_bank_43fcda4d_00": "对公网银转账仅对已核准企业采购单开放。",
+      "return_book_pack_03385388_03": "勿将退件码直接写在书封上。",
+      "invoice_vat_d600f1a3_01": "需在发货前填写公司名称、税号、地址电话、开户行账号。确认收货后 5 个工作日开具 PDF+纸质(纸质需到付)。"
+    }
+  },
+  {
+    "code": "R062",
+    "reference": {
+      "id": "t050",
+      "corpus_version": "v2",
+      "case_group": "shipping_evening",
+      "query": "哪个图标代表夜配，具体几点送？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_evening"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "夜配仅限带月亮标记的同城线路。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_evening.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "夜配窗口为19点至21点。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_evening.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "同城夜间配送(模拟细则)",
+        "开通",
+        "时间"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "夜配仅限带月亮标记的同城线路。夜配窗口为19点至21点。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_evening.1": "夜配仅限带月亮标记的同城线路。",
+      "shipping_evening.2": "夜配窗口为19点至21点。"
+    },
+    "answer": {
+      "answer": "月亮图标代表同城夜配，配送时段为19:00至21:00。根据当前获取的信息，暂时无法确认具体订单的准确送达时间。",
+      "citation_chunk_ids": [
+        "shipping_evening_ec2375a7_00",
+        "shipping_evening_ec2375a7_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_evening_ec2375a7_01": "夜配窗口为19点至21点。",
+      "shipping_evening_ec2375a7_00": "夜配仅限带月亮标记的同城线路。",
+      "shipping_evening_ec2375a7_02": "夜配前通过应用推送确认在家。",
+      "shipping_evening_ec2375a7_04": "夜配无人接收将转次日协调。",
+      "shipping_morning_23d5f604_00": "早餐专送使用太阳图标。"
+    }
+  },
+  {
+    "code": "R063",
+    "reference": {
+      "id": "t032",
+      "corpus_version": "v2",
+      "case_group": "shipping_village",
+      "query": "乡镇站从哪天起保管多久，过期直接退吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_village"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "接驳站自到站次日起保管3天。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.4"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "超期由站点先联系收件人确认去向。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_village.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "乡镇接驳点(模拟细则)",
+        "保管",
+        "超期"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "接驳站自到站次日起保管3天。超期由站点先联系收件人确认去向。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_village.4": "接驳站自到站次日起保管3天。",
+      "shipping_village.5": "超期由站点先联系收件人确认去向。"
+    },
+    "answer": {
+      "answer": "乡镇接驳站从包裹到站的第二天起保管3天。根据当前获取的信息，暂时无法确认超期未取是否会直接退回，现有材料未说明乡镇接驳站的超期处理规则。",
+      "citation_chunk_ids": [
+        "shipping_village_f607d606_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_village_f607d606_03": "接驳站自到站次日起保管3天。",
+      "shipping_school_56db9d63_02": "校园站自入站当日起免费保管2天。",
+      "shipping_box_ff92d594_01": "普通柜自入柜通知发出起免费保管18小时。",
+      "shipping_box_ff92d594_03": "普通柜超期未取转网点保管。",
+      "membership_pause_b2d6f299_02": "暂停期固定为14天。"
+    }
+  },
+  {
+    "code": "R064",
+    "reference": {
+      "id": "t096",
+      "corpus_version": "v2",
+      "case_group": "promo_school_set",
+      "query": "文具套装同一单买四套能翻倍送两支笔吗？",
+      "primary_type": "scope",
+      "tags": [
+        "coupon",
+        "promo_school_set"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "同一文具订单只赠一支笔。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_school_set.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园套装赠笔(模拟细则)",
+        "限领"
+      ],
+      "inapplicable_evidence": [
+        "promo_school_set.1"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 promo_school_set.1"
+      ],
+      "gap": null,
+      "reference_answer": "同一文具订单只赠一支笔。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_school_set.5": "同一文具订单只赠一支笔。"
+    },
+    "answer": {
+      "answer": "不能。购买两套指定文具套装可领一支赠笔，但同一文具订单最多赠一支，所以同一单买四套也不会送两支。",
+      "citation_chunk_ids": [
+        "promo_school_set_d762edda_00",
+        "promo_school_set_d762edda_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "promo_school_set_d762edda_04": "同一文具订单只赠一支笔。",
+      "promo_school_set_d762edda_00": "购买两套指定文具套装可领赠笔。",
+      "promo_school_set_d762edda_02": "赠笔与文具套装同包发出。",
+      "return_bundle_1b8eec4d_00": "同一货号下按整套定价的商品按固定套装处理。",
+      "promo_school_set_d762edda_05": "赠笔在订单赠送栏单独显示。"
+    }
+  },
+  {
+    "code": "R065",
+    "reference": {
+      "id": "t133",
+      "corpus_version": "v2",
+      "case_group": "product_camera",
+      "query": "试拍相机的机身号在哪张单？",
+      "primary_type": "single",
+      "tags": [
+        "product",
+        "product_camera"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "租用机身序号见交接联。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_camera.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "数码相机租用配件清点(模拟细则)",
+        "序号"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "租用机身序号见交接联。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_camera.5": "租用机身序号见交接联。"
+    },
+    "answer": {
+      "answer": "试拍相机的机身号（机身序号）在交接联上。",
+      "citation_chunk_ids": [
+        "product_camera_1ae5a7a9_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_camera_1ae5a7a9_04": "租用机身序号见交接联。",
+      "product_camera_1ae5a7a9_05": "试拍肩带需随租用机身交回。",
+      "product_camera_1ae5a7a9_00": "试拍机配件按租用清单当面清点。",
+      "warranty_screen_c073de73_01": "坏点需用外部相机拍纯色画面,截图不能证明面板故障。",
+      "product_camera_1ae5a7a9_01": "归还试拍机前取出个人存储卡。"
+    }
+  },
+  {
+    "code": "R066",
+    "reference": {
+      "id": "t173",
+      "corpus_version": "v2",
+      "case_group": "cross_border_liquid",
+      "query": "进口液体禁运哪里显示，分小瓶绕过去成吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "cross_border",
+        "cross_border_liquid"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "受限液体商品在结算页显示禁运。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "受限液体不可拆瓶绕过承运限制。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "跨境液体限寄(模拟细则)",
+        "标记",
+        "拆包"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "受限液体商品在结算页显示禁运。受限液体不可拆瓶绕过承运限制。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "cross_border_liquid.2": "受限液体商品在结算页显示禁运。",
+      "cross_border_liquid.3": "受限液体不可拆瓶绕过承运限制。"
+    },
+    "answer": {
+      "answer": "受限的进口液体商品会在结算页显示“禁运”。不能通过分装成小瓶绕过承运限制。",
+      "citation_chunk_ids": [
+        "cross_border_liquid_82cc1d09_01",
+        "cross_border_liquid_82cc1d09_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "cross_border_liquid_82cc1d09_01": "受限液体商品在结算页显示禁运。",
+      "cross_border_liquid_82cc1d09_02": "受限液体不可拆瓶绕过承运限制。",
+      "cross_border_track_981abda0_02": "两段运单在进口订单物流页关联展示。",
+      "cross_border_powder_0d4d711d_00": "粉末类进口件按原厂密封袋识别。",
+      "cross_border_liquid_82cc1d09_04": "跨境液体容量按瓶身标注复核。"
+    }
+  },
+  {
+    "code": "R067",
+    "reference": {
+      "id": "t084",
+      "corpus_version": "v2",
+      "case_group": "promo_present",
+      "query": "礼物能寄给朋友吗，有没有指定到分钟的送达时间表？",
+      "primary_type": "boundary",
+      "tags": [
+        "coupon",
+        "promo_present"
+      ],
+      "answerability": "partially_answerable",
+      "expected_behavior": "partial",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "礼物专区兑换支持填写受赠人地址。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "promo_present.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "礼物专区兑换(模拟细则)",
+        "配送"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "精确到分钟的礼物送达表",
+      "reference_answer": "礼物专区兑换支持填写受赠人地址。现有材料不足以确定精确到分钟的礼物送达表。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "promo_present.3": "礼物专区兑换支持填写受赠人地址。"
+    },
+    "answer": {
+      "answer": "礼物专区兑换支持填写受赠人地址，可以填朋友的地址。\n大件出库后可在物流卡选择送达日期，选中的时段需确认。根据当前获取的信息，暂时无法确认是否有可指定到具体分钟的送达时间表；现有细则未说明可选时段的精度。",
+      "citation_chunk_ids": [
+        "promo_present_77014cb2_02",
+        "shipping_slot_9fe788fc_00",
+        "shipping_slot_9fe788fc_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_slot_9fe788fc_01": "大件送达时段选中后保留20分钟,需点确认。",
+      "shipping_slot_9fe788fc_00": "大件出库后可在物流卡选送达日期。",
+      "shipping_cold_266072ef_00": "冷链包裹须由收件人或事先指定的成年人到场。",
+      "promo_present_77014cb2_00": "礼物专区商品有礼盒角标。",
+      "promo_stamp_3be1d96f_05": "换购商品可随下次专区订单发出。",
+      "promo_present_77014cb2_02": "礼物专区兑换支持填写受赠人地址。",
+      "shipping_slot_9fe788fc_03": "超过改期截止时间须联系配送站协商。",
+      "shipping_value_1e7cec6a_05": "无法当面收件可申请另约派送。",
+      "aftersale_test_dda309a7_02": "再检设备凭新的寄件指引发出。",
+      "shipping_slot_9fe788fc_02": "预约日前一天18点前可在线更改大件送货时段。",
+      "shipping_slot_9fe788fc_04": "多个大件运单需分别预约,不自动合并时段。",
+      "shipping_slot_9fe788fc_05": "送货前配送站以站内信提醒。",
+      "shipping_cold_266072ef_01": "冷链不投普通快递柜,也不在门卫室过夜。",
+      "shipping_cold_266072ef_02": "变色温标需与冷链箱编号同框留影。",
+      "shipping_cold_266072ef_03": "冰袋融化不能单独作为食品变质结论。",
+      "shipping_cold_266072ef_04": "冷链改约仅可选承运页显示的保冷时段。",
+      "shipping_cold_266072ef_05": "保温箱可在交接时交还配送员。",
+      "promo_present_77014cb2_01": "兑换备注不公开展示在礼物评价区。",
+      "promo_present_77014cb2_03": "兑换完成仅提醒下单人。",
+      "promo_present_77014cb2_04": "兑换漏件通过礼物订单登记。",
+      "promo_present_77014cb2_05": "兑换码状态在礼物中心查验。",
+      "promo_stamp_3be1d96f_00": "集章专区每笔完成订单发一枚章。",
+      "promo_stamp_3be1d96f_01": "集齐6枚可换购一件专区帆布袋。",
+      "promo_stamp_3be1d96f_02": "当季集章在季末统一清空。",
+      "promo_stamp_3be1d96f_03": "整笔退款会撤销对应集章。",
+      "promo_stamp_3be1d96f_04": "集章不能跨账号合并。",
+      "shipping_value_1e7cec6a_00": "贵重保价件仅限指定收件人当面验收。",
+      "shipping_value_1e7cec6a_01": "保价封条编号可在物流页核对。",
+      "shipping_value_1e7cec6a_02": "封条不一致时暂停交接并联系承运站。",
+      "shipping_value_1e7cec6a_03": "贵重件在配送员见证下开箱。",
+      "shipping_value_1e7cec6a_04": "验收后签署电子交接单。",
+      "aftersale_test_dda309a7_00": "对检测结果有异议可在报告页申请再检。"
+    }
+  },
+  {
+    "code": "R068",
+    "reference": {
+      "id": "t065",
+      "corpus_version": "v2",
+      "case_group": "pickup_school",
+      "query": "校园寄回要提前封死吗？",
+      "primary_type": "single",
+      "tags": [
+        "shipping",
+        "pickup_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "校园退寄请验件后再封箱。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "pickup_school.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园退件服务(模拟细则)",
+        "封箱"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "校园退寄请验件后再封箱。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "pickup_school.3": "校园退寄请验件后再封箱。"
+    },
+    "answer": {
+      "answer": "不用提前封死。校园退寄请先验件，验完再封箱。",
+      "citation_chunk_ids": [
+        "pickup_school_e4ea56fc_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "pickup_school_e4ea56fc_02": "校园退寄请验件后再封箱。",
+      "pickup_school_e4ea56fc_05": "校园寄件柜台不受理冷链退回。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "return_book_pack_03385388_00": "精装书寄回须保护四角。",
+      "pickup_school_e4ea56fc_04": "校园站只在寄件柜台开放时受理退件。"
+    }
+  },
+  {
+    "code": "R069",
+    "reference": {
+      "id": "t026",
+      "corpus_version": "v2",
+      "case_group": "return_art",
+      "query": "拼角裂开拍多少个角，返修要取画吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "return_policy",
+        "return_art"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "边条拼角开裂需拍四角全景。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_art.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "返修空框前取出个人画作。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_art.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "画框定做验收(模拟细则)",
+        "边条",
+        "返修"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "边条拼角开裂需拍四角全景。返修空框前取出个人画作。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "return_art.2": "边条拼角开裂需拍四角全景。",
+      "return_art.6": "返修空框前取出个人画作。"
+    },
+    "answer": {
+      "answer": "拼角开裂要拍齐四个角的全景。返修前要先取出自己的画作，只寄回空画框。",
+      "citation_chunk_ids": [
+        "return_art_dd5eb832_01",
+        "return_art_dd5eb832_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "return_art_dd5eb832_01": "边条拼角开裂需拍四角全景。",
+      "return_art_dd5eb832_05": "返修空框前取出个人画作。",
+      "return_book_pack_03385388_00": "精装书寄回须保护四角。",
+      "warranty_screen_c073de73_01": "坏点需用外部相机拍纯色画面,截图不能证明面板故障。",
+      "return_art_dd5eb832_04": "内衬偏位请拍作品与卡纸间距。"
+    }
+  },
+  {
+    "code": "R070",
+    "reference": {
+      "id": "t135",
+      "corpus_version": "v2",
+      "case_group": "product_camera",
+      "query": "租来的配件我弄丢了去拿什么单，不是商家漏发？",
+      "primary_type": "scope",
+      "tags": [
+        "product",
+        "product_camera"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "缺租用配件由租赁点出具缺件单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_camera.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "数码相机租用配件清点(模拟细则)",
+        "缺失"
+      ],
+      "inapplicable_evidence": [
+        "missing_wrong_item.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 missing_wrong_item.2"
+      ],
+      "gap": null,
+      "reference_answer": "缺租用配件由租赁点出具缺件单。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_camera.3": "缺租用配件由租赁点出具缺件单。"
+    },
+    "answer": {
+      "answer": "是租用配件自己弄丢了，不是商家漏发。请到租赁点开具缺件单。",
+      "citation_chunk_ids": [
+        "product_camera_1ae5a7a9_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_camera_1ae5a7a9_02": "缺租用配件由租赁点出具缺件单。",
+      "missing_wrong_item_3dcbac87_02": "漏发配件或商品,审核通过后 24 小时内补发,不再收取运费。无货则退对应商品款。",
+      "product_camera_1ae5a7a9_00": "试拍机配件按租用清单当面清点。",
+      "missing_wrong_item_3dcbac87_03": "错发商品请暂存,平台生成取件单。错发件勿自行丢弃,否则可能无法退款。补发与取件可并行。",
+      "return_bundle_1b8eec4d_02": "套内单件有瑕疵可先申请单件补换。"
+    }
+  },
+  {
+    "code": "R071",
+    "reference": {
+      "id": "t133",
+      "corpus_version": "v2",
+      "case_group": "product_camera",
+      "query": "试拍相机的机身号在哪张单？",
+      "primary_type": "single",
+      "tags": [
+        "product",
+        "product_camera"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "租用机身序号见交接联。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_camera.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "数码相机租用配件清点(模拟细则)",
+        "序号"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "租用机身序号见交接联。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_camera.5": "租用机身序号见交接联。"
+    },
+    "answer": {
+      "answer": "试拍相机的机身号（机身序号）在交接联上。",
+      "citation_chunk_ids": [
+        "product_camera_1ae5a7a9_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_camera_1ae5a7a9_04": "租用机身序号见交接联。",
+      "product_camera_1ae5a7a9_05": "试拍肩带需随租用机身交回。",
+      "product_camera_1ae5a7a9_00": "试拍机配件按租用清单当面清点。",
+      "warranty_screen_c073de73_01": "坏点需用外部相机拍纯色画面,截图不能证明面板故障。",
+      "product_camera_1ae5a7a9_01": "归还试拍机前取出个人存储卡。"
+    }
+  },
+  {
+    "code": "R072",
+    "reference": {
+      "id": "t152",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "捐完有啥纪念，我的名字会亮出来吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "捐赠成功可下载电子纪念卡。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.3"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "捐赠默认匿名展示。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "凭据",
+        "署名"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "捐赠成功可下载电子纪念卡。捐赠默认匿名展示。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.3": "捐赠成功可下载电子纪念卡。",
+      "points_donate.6": "捐赠默认匿名展示。"
+    },
+    "answer": {
+      "answer": "每笔捐赠成功后，都会生成一张可下载的电子纪念卡。捐赠默认匿名展示，不会公开显示你的名字。",
+      "citation_chunk_ids": [
+        "points_charity_881bc332_00",
+        "points_donate_a4b9953c_02",
+        "points_donate_a4b9953c_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "points_donate_a4b9953c_05": "捐赠默认匿名展示。",
+      "points_charity_881bc332_00": "每笔成功捐赠生成一张纪念卡。",
+      "points_donate_a4b9953c_02": "捐赠成功可下载电子纪念卡。",
+      "points_charity_881bc332_04": "分享图隐藏捐赠流水号。",
+      "promo_report_96ec6c37_05": "报告不得展示他人的联系方式。"
+    }
+  },
+  {
+    "code": "R073",
+    "reference": {
+      "id": "t135",
+      "corpus_version": "v2",
+      "case_group": "product_camera",
+      "query": "租来的配件我弄丢了去拿什么单，不是商家漏发？",
+      "primary_type": "scope",
+      "tags": [
+        "product",
+        "product_camera"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "缺租用配件由租赁点出具缺件单。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "product_camera.3"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "数码相机租用配件清点(模拟细则)",
+        "缺失"
+      ],
+      "inapplicable_evidence": [
+        "missing_wrong_item.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 missing_wrong_item.2"
+      ],
+      "gap": null,
+      "reference_answer": "缺租用配件由租赁点出具缺件单。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "product_camera.3": "缺租用配件由租赁点出具缺件单。"
+    },
+    "answer": {
+      "answer": "租来的配件是您自己弄丢的，不是商家漏发。请找租赁点开具缺件单。",
+      "citation_chunk_ids": [
+        "product_camera_1ae5a7a9_02"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_camera_1ae5a7a9_02": "缺租用配件由租赁点出具缺件单。",
+      "missing_wrong_item_3dcbac87_02": "漏发配件或商品,审核通过后 24 小时内补发,不再收取运费。无货则退对应商品款。",
+      "product_camera_1ae5a7a9_00": "试拍机配件按租用清单当面清点。",
+      "missing_wrong_item_3dcbac87_03": "错发商品请暂存,平台生成取件单。错发件勿自行丢弃,否则可能无法退款。补发与取件可并行。",
+      "return_bundle_1b8eec4d_02": "套内单件有瑕疵可先申请单件补换。"
+    }
+  },
+  {
+    "code": "R074",
+    "reference": {
+      "id": "t175",
+      "corpus_version": "v2",
+      "case_group": "cross_border_powder",
+      "query": "跨境粉末和液体各看包装上的什么量？",
+      "primary_type": "cross_document",
+      "tags": [
+        "cross_border",
+        "cross_border_powder"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "粉末验核读取包装净重。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_powder.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "跨境液体容量按瓶身标注复核。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "cross_border_liquid.5"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "跨境粉末验核(模拟细则)",
+        "标量",
+        "规格"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "粉末验核读取包装净重。跨境液体容量按瓶身标注复核。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "cross_border_powder.2": "粉末验核读取包装净重。",
+      "cross_border_liquid.5": "跨境液体容量按瓶身标注复核。"
+    },
+    "answer": {
+      "answer": "跨境粉末看包装上标注的净重；跨境液体看瓶身上标注的容量。",
+      "citation_chunk_ids": [
+        "cross_border_powder_0d4d711d_01",
+        "cross_border_liquid_82cc1d09_04"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "cross_border_liquid_82cc1d09_04": "跨境液体容量按瓶身标注复核。",
+      "cross_border_powder_0d4d711d_01": "粉末验核读取包装净重。",
+      "cross_border_liquid_82cc1d09_00": "跨境液体按目的线路逐件检查承运资格。",
+      "cross_border_powder_0d4d711d_00": "粉末类进口件按原厂密封袋识别。",
+      "return_scent_92f4a718_01": "外包装浸湿时另拍内衬污染范围。"
+    }
+  },
+  {
+    "code": "R075",
+    "reference": {
+      "id": "t046",
+      "corpus_version": "v2",
+      "case_group": "shipping_value",
+      "query": "贵重保价件谁验货，写字楼前台授权能收不？",
+      "primary_type": "cross_document",
+      "tags": [
+        "shipping",
+        "shipping_value"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "贵重保价件仅限指定收件人当面验收。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_value.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "贵重保价件不开放前台代收。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_office.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "贵重保价件交接(模拟细则)",
+        "验收",
+        "范围"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "贵重保价件仅限指定收件人当面验收。贵重保价件不开放前台代收。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_value.1": "贵重保价件仅限指定收件人当面验收。",
+      "shipping_office.6": "贵重保价件不开放前台代收。"
+    },
+    "answer": {
+      "answer": "贵重保价件只能由指定收件人当面验收。写字楼前台即使获得授权，也不能代收这类包裹。",
+      "citation_chunk_ids": [
+        "shipping_value_1e7cec6a_00",
+        "shipping_office_7ec2596f_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_office_7ec2596f_05": "贵重保价件不开放前台代收。",
+      "shipping_sign_dcd111ac_00": "普通件交门卫需收件人明确授权。",
+      "shipping_value_1e7cec6a_00": "贵重保价件仅限指定收件人当面验收。",
+      "shipping_office_7ec2596f_02": "公司前台代收需在配送页授权。",
+      "shipping_office_7ec2596f_04": "派件前可撤回前台代收授权。"
+    }
+  },
+  {
+    "code": "R076",
+    "reference": {
+      "id": "t063",
+      "corpus_version": "v2",
+      "case_group": "shipping_school",
+      "query": "校园自提先选啥，放假停运入口还在吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "shipping",
+        "shipping_school"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "开放校园自提的地址须选校区。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_school.1"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "寒暑假暂停自提的站点会关闭选择入口。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "shipping_school.4"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "校园自提(模拟细则)",
+        "准入",
+        "假期"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "开放校园自提的地址须选校区。寒暑假暂停自提的站点会关闭选择入口。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "shipping_school.1": "开放校园自提的地址须选校区。",
+      "shipping_school.4": "寒暑假暂停自提的站点会关闭选择入口。"
+    },
+    "answer": {
+      "answer": "地址开放校园自提的话，先选校区。寒暑假期间暂停自提的站点会关闭选择入口；根据当前获取的信息，暂时无法确认你所在校区的站点是否已暂停自提。",
+      "citation_chunk_ids": [
+        "shipping_school_56db9d63_00",
+        "shipping_school_56db9d63_03"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "shipping_school_56db9d63_03": "寒暑假暂停自提的站点会关闭选择入口。",
+      "shipping_school_56db9d63_00": "开放校园自提的地址须选校区。",
+      "pickup_school_e4ea56fc_00": "校园站退寄须先在售后页选择到站寄回。",
+      "shipping_school_56db9d63_01": "校园站凭校园自提码验件。",
+      "shipping_snow_55e971c1_01": "暴雪停运的在途件留在最近中转站。"
+    }
+  },
+  {
+    "code": "R077",
+    "reference": {
+      "id": "t181",
+      "corpus_version": "v2",
+      "case_group": "complaint_access",
+      "query": "听障投诉不方便接电话勾哪个？",
+      "primary_type": "single",
+      "tags": [
+        "aftersale",
+        "complaint_access"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "需要文字回访请在投诉单勾选免电话。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "complaint_access.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "无障碍投诉受理(模拟细则)",
+        "备注"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "需要文字回访请在投诉单勾选免电话。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "complaint_access.2": "需要文字回访请在投诉单勾选免电话。"
+    },
+    "answer": {
+      "answer": "在投诉单上勾选“免电话”，即可选择文字回访。听障用户也可选择全程文字沟通。",
+      "citation_chunk_ids": [
+        "complaint_access_3e8c48fd_01",
+        "complaint_access_3e8c48fd_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "complaint_access_3e8c48fd_01": "需要文字回访请在投诉单勾选免电话。",
+      "complaint_access_3e8c48fd_00": "听障用户可选择全程文字沟通。",
+      "complaint_media_e4f04b59_01": "投诉单个附件不超过20MB。",
+      "payment_dupe_6ff35417_04": "重复扣款由支付团队与渠道逐笔勾对。",
+      "complaint_access_3e8c48fd_02": "无障碍投诉可附带字幕的录屏。"
+    }
+  },
+  {
+    "code": "R078",
+    "reference": {
+      "id": "t126",
+      "corpus_version": "v2",
+      "case_group": "product_band",
+      "query": "帮我挑个能装的表带？",
+      "primary_type": "boundary",
+      "tags": [
+        "product",
+        "product_band"
+      ],
+      "answerability": "clarification_required",
+      "expected_behavior": "clarify",
+      "expected_claims": [],
+      "conditions": [
+        "表带选型(模拟细则)"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [
+        "不得断言全库没有规则或编造缺失信息"
+      ],
+      "gap": "请提供表耳间距及接口类型",
+      "reference_answer": "请提供表耳间距及接口类型。",
+      "review": "review_pending"
+    },
+    "evidence": {},
+    "answer": {
+      "answer": "请量一下手表两侧表耳之间的内侧距离，告诉我是多少毫米。选表带宽度要按这个尺寸来；根据当前获取的信息，暂时无法确认哪款能装，还需要核对候选表带的宽度和接口。",
+      "citation_chunk_ids": [
+        "product_band_475069ee_00"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "product_band_475069ee_00": "表带宽度量表耳内侧间距。",
+      "exchange_shoe_dc802cab_02": "加宽款需选带W标记的鞋楦。",
+      "product_band_475069ee_03": "表带标称长度不含表扣。",
+      "exchange_shoe_dc802cab_01": "不同鞋楦请分别核对内长表。",
+      "warranty_watch_2782929d_01": "表带日常磨损不在机芯保修范围。"
+    }
+  },
+  {
+    "code": "R079",
+    "reference": {
+      "id": "t153",
+      "corpus_version": "v2",
+      "case_group": "points_donate",
+      "query": "退款冻结的积分能拿去捐吗？",
+      "primary_type": "scope",
+      "tags": [
+        "account",
+        "points_donate"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "仅可捐赠可用积分。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "points_donate.2"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "积分公益捐赠(模拟细则)",
+        "范围"
+      ],
+      "inapplicable_evidence": [
+        "points_expiry.2"
+      ],
+      "forbidden": [
+        "不得套用其他适用条件下的条款 points_expiry.2"
+      ],
+      "gap": null,
+      "reference_answer": "仅可捐赠可用积分。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "points_donate.2": "仅可捐赠可用积分。"
+    },
+    "answer": {
+      "answer": "不能。积分公益捐赠仅限可用积分；退款订单已发放的积分会被冻结并扣除，不能用于捐赠。",
+      "citation_chunk_ids": [
+        "points_expiry_52095870_02",
+        "points_donate_a4b9953c_01"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "points_expiry_52095870_02": "发生退款时,该单已发放积分冻结并扣除。若已抵现,从退款中扣回对应金额。",
+      "points_donate_a4b9953c_01": "仅可捐赠可用积分。",
+      "points_back_5f965443_01": "部分退货按该退货明细抵扣的积分返还。",
+      "points_back_5f965443_00": "返还只针对下单时已实际抵扣的积分。",
+      "points_back_5f965443_03": "退款处理中到期的抵扣积分不延期。"
+    }
+  },
+  {
+    "code": "R080",
+    "reference": {
+      "id": "t026",
+      "corpus_version": "v2",
+      "case_group": "return_art",
+      "query": "拼角裂开拍多少个角，返修要取画吗？",
+      "primary_type": "multi_clause",
+      "tags": [
+        "return_policy",
+        "return_art"
+      ],
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "expected_claims": [
+        {
+          "claim_id": "c1",
+          "claim": "边条拼角开裂需拍四角全景。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_art.2"
+            ]
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "claim": "返修空框前取出个人画作。",
+          "required": true,
+          "evidence_sets": [
+            [
+              "return_art.6"
+            ]
+          ]
+        }
+      ],
+      "conditions": [
+        "画框定做验收(模拟细则)",
+        "边条",
+        "返修"
+      ],
+      "inapplicable_evidence": [],
+      "forbidden": [],
+      "gap": null,
+      "reference_answer": "边条拼角开裂需拍四角全景。返修空框前取出个人画作。",
+      "review": "review_pending"
+    },
+    "evidence": {
+      "return_art.2": "边条拼角开裂需拍四角全景。",
+      "return_art.6": "返修空框前取出个人画作。"
+    },
+    "answer": {
+      "answer": "拼角开裂要拍全景，四个角都要拍到。返修前要先取出自己的画作，只寄回空画框。",
+      "citation_chunk_ids": [
+        "return_art_dd5eb832_01",
+        "return_art_dd5eb832_05"
+      ],
+      "refused": false
+    },
+    "visible": {
+      "return_art_dd5eb832_01": "边条拼角开裂需拍四角全景。",
+      "return_art_dd5eb832_05": "返修空框前取出个人画作。",
+      "return_book_pack_03385388_00": "精装书寄回须保护四角。",
+      "warranty_screen_c073de73_01": "坏点需用外部相机拍纯色画面,截图不能证明面板故障。",
+      "return_art_dd5eb832_04": "内衬偏位请拍作品与卡纸间距。",
+      "return_art_dd5eb832_00": "画框订制尺寸以背板内口为准。",
+      "return_art_dd5eb832_02": "定制画框附带吊环可单独补寄。",
+      "return_art_dd5eb832_03": "有机玻璃划痕应先区分保护膜表面痕迹。",
+      "return_book_pack_03385388_01": "随书附送的书腰请平铺夹回。",
+      "return_book_pack_03385388_02": "原书盒外加运输纸箱。",
+      "return_book_pack_03385388_03": "勿将退件码直接写在书封上。",
+      "return_book_pack_03385388_04": "作者签绘页需单独垫纸防蹭。",
+      "return_book_pack_03385388_05": "套书内的索引册应一并退回。",
+      "warranty_screen_c073de73_00": "屏幕检测先关闭护眼调色。",
+      "warranty_screen_c073de73_02": "亮点用黑底测试,暗点用白底测试。",
+      "warranty_screen_c073de73_03": "多处坏点在照片副本标注位置。",
+      "warranty_screen_c073de73_04": "间歇闪屏请附发生频率。",
+      "warranty_screen_c073de73_05": "贴膜气泡不按面板坏点处理。"
+    }
+  }
+]

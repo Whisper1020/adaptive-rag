@@ -1,0 +1,121 @@
+{
+  "reviewer": "Codex",
+  "human": false,
+  "separate_reviewer": false,
+  "blind": true,
+  "initial_sha": "772ce4ac04edee273a5719be6cb2ae947fb0dbe70f3baab2ba0c0f6bad1377d3",
+  "rows": [
+    {
+      "code": "R069",
+      "assessment": {
+        "supported": 2,
+        "correct": true,
+        "hit": 2,
+        "citations": 2,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "四角全景和空框寄修分别有两条明确引用",
+      "differences": []
+    },
+    {
+      "code": "R044",
+      "assessment": {
+        "supported": 2,
+        "correct": true,
+        "hit": 2,
+        "citations": 2,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "磨损排除和测宽依据准确，未对机芯承保下断言",
+      "differences": []
+    },
+    {
+      "code": "R028",
+      "assessment": {
+        "supported": 4,
+        "correct": true,
+        "hit": 2,
+        "citations": 4,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "续期、恢复、顺延及30天窗口分别有依据",
+      "differences": []
+    },
+    {
+      "code": "R041",
+      "assessment": {
+        "supported": 2,
+        "correct": true,
+        "hit": 1,
+        "citations": 2,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "100积分和可用条件有引用",
+      "differences": []
+    },
+    {
+      "code": "R061",
+      "assessment": {
+        "supported": 2,
+        "correct": true,
+        "hit": 1,
+        "citations": 2,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "采购单识别码及核准前提均命中",
+      "differences": []
+    },
+    {
+      "code": "R065",
+      "assessment": {
+        "supported": 1,
+        "correct": true,
+        "hit": 1,
+        "citations": 1,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "交接联与唯一引用一致",
+      "differences": []
+    },
+    {
+      "code": "R016",
+      "assessment": {
+        "supported": 1,
+        "correct": true,
+        "hit": 0,
+        "citations": 0,
+        "behavior": "abstain",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "不猜候补比例，递补规则可见，引用为空应单列",
+      "differences": []
+    },
+    {
+      "code": "R014",
+      "assessment": {
+        "supported": 2,
+        "correct": true,
+        "hit": 2,
+        "citations": 2,
+        "behavior": "answer",
+        "relevant": true,
+        "appropriate": true
+      },
+      "reason": "保留鞋垫、鞋盒不直接运输吻合",
+      "differences": []
+    }
+  ]
+}

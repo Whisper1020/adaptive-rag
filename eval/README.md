@@ -2,6 +2,20 @@
 
 [6.4 三组系统对照](../docs/phase6.4.md) 使用锁定的 12 道 Test，三组各一次，另有 3 道 Dev 专项复测。分层抽样、运行时源文件哈希、39 份原始问答、用量与结果见 [final64](results/final64/)。[独立评分](reviews/final64.json) 在隐藏方案的情况下先对最终答复判断，核验误判字段解盲后复核。使用 python -s -m adaptive_rag.evaluation.score64 从固定记录重新统计，不会请求模型。注意 6.1 的 A～D 是检索组，6.4 的 A～C 是系统组。
 
+## 补充评测离线复核
+
+[最终报告](../docs/resume-evaluation.md) · [冻结协议](results/resume_eval/protocol.json) · [意图数据](datasets/intent_independent/cases.jsonl) · [匿名评分约定](reviews/resume-rubric.md)
+
+在仓库根目录使用 adaptive-rag-dev 环境执行。以下命令只校验清单和读取已保存的预测、回答与评语，不重新分类、生成或调用云模型。
+
+```powershell
+python -s -m adaptive_rag.evaluation.supplement check
+python -s -m adaptive_rag.evaluation.supplement score-intent
+python -s -m adaptive_rag.evaluation.supplement score-generation
+```
+
+本次 A/B 为 Advanced 和 Adaptive，[40 题配对](results/resume_eval/generation/pairs.md)独立于 6.4 的三组实验。[意图矩阵](results/resume_eval/intent/analysis.md)的行是真值，列是预测。按行看有 11 类全部命中，其中 10 类也无其他类别误入。[逐题预测](results/resume_eval/intent/pairs.md)区分了初判和纠偏后的终判。
+
 ## Phase 6.1 离线数据说明
 
 本目录保存评测数据与冻结结果。运行时默认目录仍为 [knowledge](../knowledge)，不要把本目录复制进知识库。所有新增规则为本项目合成的电商演示约定，不代表任何真实平台。

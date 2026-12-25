@@ -1,0 +1,24 @@
+{
+  "generation": {
+    "count": 80,
+    "requests": 228,
+    "input_tokens": 165207,
+    "output_tokens": 16539,
+    "tokens": 181746,
+    "ledger_entries": 684,
+    "records_sha": "a328b7dc2a7e5aefa7f65066f17f4b56b92f9c5ecf2de2121b041348a4177220",
+    "protocol": "9b655402fe3eb9d9f3bc5309a8f04deac552aae90faad25b282f1534ecd19588",
+    "reservations_checked": true
+  },
+  "intent": {
+    "count": 140,
+    "requests": 137,
+    "input_tokens": 33643,
+    "output_tokens": 6038,
+    "tokens": 39681,
+    "ledger_entries": 411,
+    "records_sha": "88c09e8ce272d27f7d452658f09f178f1c69e8cbd02192bc816174d541d3b938",
+    "protocol": "9b655402fe3eb9d9f3bc5309a8f04deac552aae90faad25b282f1534ecd19588",
+    "reservations_checked": true
+  }
+}

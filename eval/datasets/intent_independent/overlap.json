@@ -1,0 +1,110 @@
+{
+  "dataset": "7ff176e0b797e8e9b9e8fe7fba2e957aa743fe4c3e448f79ce0f9df0cd378cbf",
+  "upstream_sha": "b342f37a65972bba787262a01df0fe7e28ceb930a50ae6a826189f3ecc39dbff",
+  "upstream": 100,
+  "live_subset": [
+    "i001",
+    "i006",
+    "i011",
+    "i021",
+    "i026",
+    "i031",
+    "i036",
+    "i041",
+    "i046",
+    "i051",
+    "i056",
+    "i061",
+    "i066",
+    "i071"
+  ],
+  "other_sources": {
+    "docs/phase1-live.json": {
+      "n": 2,
+      "sha": "6542a113c5f8564a0891f93a6c23328d589a3b1a85b58b4e0d59fb04153a0fbd"
+    },
+    "docs/phase2-results.json": {
+      "n": 4,
+      "sha": "bbc3440b41244e63ca632e6e05588f1232107b24589a27dcfdfd3f5dff48ac01"
+    },
+    "docs/phase3/checks.json": {
+      "n": 7,
+      "sha": "72265f4335d5544e3cea5caed29bb1bb08de9d5151a1a86e7ef16efaa1b3dafc"
+    },
+    "docs/phase3/rag-initial.json": {
+      "n": 8,
+      "sha": "07080b434e8c38ae8081449762ce42d7280d63a8081100e8e1c471b222660c29"
+    },
+    "docs/phase3/rag-retest.json": {
+      "n": 3,
+      "sha": "9a9fd0649f94acf4d97f0330a0411de08950502ee947787aeaf27114a2a777cd"
+    },
+    "docs/phase3/routes-final.json": {
+      "n": 20,
+      "sha": "3ec52f7395d79cabed2051f5d16f63cd679ce8776fea301a5abb3c84d371d97f"
+    },
+    "docs/phase3/routes-initial.json": {
+      "n": 20,
+      "sha": "9984d63f352a988fe97b6bebf024d6bcf4bb203c7d144d1a5c3002d70d978a40"
+    },
+    "docs/phase4-live.json": {
+      "n": 3,
+      "sha": "244a4fa3f67c6a279eba877c3bbd49d968c7e488e69e8c52c8000ab74cbd41c2"
+    },
+    "docs/phase4-offline.json": {
+      "n": 13,
+      "sha": "2d9ee7a2e6a91b268f7cebffb2cf8121da8c4c9c50f34b01ffd9beb39f52e181"
+    },
+    "docs/phase5-crack-review.json": {
+      "n": 1,
+      "sha": "ef17ecaf4bb67264d39b034047da4b3d0bd914529daeeec508f11a984313e0d5"
+    },
+    "docs/phase5-live.json": {
+      "n": 7,
+      "sha": "a1bed8b508b04acc9534856e9975c532eb0c57035590a09bb666f6d7948e3e9a"
+    },
+    "eval/datasets/development/cases.jsonl": {
+      "n": 100,
+      "sha": "2ee8ec31ba8a7ba765167e61e4fada35a34e85862cecd30ebdf53edf85f2820c"
+    },
+    "eval/datasets/regression/probes.jsonl": {
+      "n": 16,
+      "sha": "c357c2e3d50ce434d7a789acb1d5ef19123ecdb5c53140d73eb1e1820f1f7a86"
+    },
+    "eval/datasets/regression/rag_eval.jsonl": {
+      "n": 65,
+      "sha": "2de6a3676428d57ecc45379889f4e79403a343711ba93bca11dda2d05534a3d9"
+    },
+    "eval/datasets/test/cases.jsonl": {
+      "n": 200,
+      "sha": "ed71e4130cabb7a1c827c4ec4774e37fb89b6fb372e92400c3558a8ab59aa1b1"
+    },
+    "eval/results/final64/business-v1.json": {
+      "n": 13,
+      "sha": "9f9aa41366889c5be6a2410a21accbcf7a09af88cad36b3406e1956a4012376b"
+    },
+    "eval/results/final64/dev-live.jsonl": {
+      "n": 6,
+      "sha": "44bd549f76b0ea0339bd6ac7dfb849163716216e8ac2c9fa1061cb48055039fc"
+    },
+    "eval/results/final64/samples.jsonl": {
+      "n": 14,
+      "sha": "6cda993b082294f39d89e4b35cda76ea5e5774dddb97b9381219188046dfff53"
+    },
+    "eval/results/live61/pairs.jsonl": {
+      "n": 15,
+      "sha": "f344eb98a0d18cca9853e3680b9406c080fbd2a123ab628cc62f290e9e53fdc8"
+    }
+  },
+  "unique_history": 528,
+  "internal_pairs": 9730,
+  "threshold": 0.7,
+  "historical": {
+    "flagged": [],
+    "max_ratio": 0.6666666666666666
+  },
+  "internal": {
+    "flagged": [],
+    "max_ratio": 0.42857142857142855
+  }
+}

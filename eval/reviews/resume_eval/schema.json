@@ -1,0 +1,140 @@
+{
+  "$defs": {
+    "Judgment": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "passed",
+        "reason"
+      ],
+      "title": "Judgment",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "correct": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Correct"
+        },
+        "support": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "contradicted",
+            "na"
+          ],
+          "title": "Support",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "correct",
+        "support",
+        "evidence",
+        "reason"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "minLength": 1,
+      "title": "Code",
+      "type": "string"
+    },
+    "statements": {
+      "items": {
+        "$ref": "#/$defs/Statement"
+      },
+      "minItems": 1,
+      "title": "Statements",
+      "type": "array"
+    },
+    "necessary": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Judgment"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Necessary",
+      "type": "object"
+    },
+    "citations": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Judgment"
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Citations",
+      "type": "object"
+    },
+    "relevant": {
+      "$ref": "#/$defs/Judgment"
+    },
+    "behavior": {
+      "enum": [
+        "answer",
+        "partial",
+        "abstain",
+        "clarify"
+      ],
+      "title": "Behavior",
+      "type": "string"
+    },
+    "appropriate": {
+      "$ref": "#/$defs/Judgment"
+    }
+  },
+  "required": [
+    "code",
+    "statements",
+    "necessary",
+    "citations",
+    "relevant",
+    "behavior",
+    "appropriate"
+  ],
+  "title": "Rating",
+  "type": "object"
+}
