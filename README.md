@@ -4,7 +4,19 @@
 
 一个用模拟商城数据复现和评测检索增强生成（RAG）的电商客服项目。系统能检索政策并给出引用，结合订单回答追问，也能在用户确认后执行模拟业务操作。提供 React 工作台、FastAPI 接口和两种 Docker 部署模式。
 
-[快速启动](#快速启动) · [Docker 部署](#docker-部署) · [六组演示](docs/demo.md) · [逐题对照](docs/phase6.4-cases.md) · [技术交接](PROJECT_HANDOFF.md)
+[快速启动](#快速启动) · [Docker 部署](#docker-部署) · [六组演示](docs/demo.md) · [逐题对照](docs/phase6.4-cases.md) · [技术设计](PROJECT_HANDOFF.md)
+
+## 关键结果
+
+| 评测 | 结果 | 样本与条件 |
+|---|---|---|
+| 文档检索 | Recall@5 **98.92%**，MRR@5 **0.9671** | 扩展知识库中有必要证据的 185 道留出题 |
+| 必要证据全部进入上下文 | **90.27% → 97.84%** | 同一批 185 题，固定排名和 4,000 字符预算，从子块切换至父文展开 |
+| 正确且完整回答 | **94.12%**（32/34） | 40 道对照题中的 34 道完全可答题，Advanced 与 Adaptive 持平 |
+| 意图识别 | Accuracy **92.86%**，Macro-F1 **0.9211** | 14 类独立模拟题，每类 10 题，共 130/140 题判对 |
+| 自动化测试 | Python 373 项，前端 12 项 | 本地离线验收，见 [CI 工作流](.github/workflows/ci.yml) |
+
+评测使用模拟商城数据与 AI 辅助标注。检索命中、证据覆盖和最终回答分别计分。[完整报告](docs/supplementary-evaluation.md)列出逐题差异、响应时间和模型消耗。
 
 ## 项目演示
 
@@ -89,7 +101,7 @@ V2 留出集中有 185 道题需要回答至少一个事实。[固定排名对�
 
 ### 补充评测
 
-[完整报告与逐题分析](docs/resume-evaluation.md)覆盖另抽的 40 道政策题。Advanced 和 Adaptive 在 34 道完全可答题上均有 32 道正确且完整（94.12%）。Adaptive 的整体行为达标 38/40，补齐了部分条款，也出现了两次检索前误拒。两组平均耗时分别为 3.59 秒和 13.99 秒。
+[完整报告与逐题分析](docs/supplementary-evaluation.md)覆盖另抽的 40 道政策题。Advanced 和 Adaptive 在 34 道完全可答题上均有 32 道正确且完整（94.12%）。Adaptive 的整体行为达标 38/40，补齐了部分条款，也出现了两次检索前误拒。两组平均耗时分别为 3.59 秒和 13.99 秒。
 
 在 14 类、140 道独立单轮意图题上，完整流程准确率为 130/140（92.86%），Macro-F1 为 0.9211。以上均为模拟数据，采用 AI 辅助标注和评分，未与上表 12 道历史题合并，不能外推到真实客服流量。
 
@@ -104,16 +116,34 @@ V2 留出集中有 185 道题需要回答至少一个事实。[固定排名对�
 
 ## 快速启动
 
-以下命令在仓库根目录用 PowerShell 运行。首次安装需要网络，演示关闭云端模型。
+使用 Git、Conda 和 Python 3.12。下面是 PowerShell 示例。首次安装依赖需要联网，最小演示只跑 BM25，无需模型权重、API Key 或 Docker。
 
 ```powershell
+git clone https://github.com/Whisper1020/adaptive-rag.git
+cd adaptive-rag
 conda env create -f environment.yml
 conda activate adaptive-rag-dev
-python -m pip install -e ".[dev,bge]"
-python -m adaptive_rag --offline --retriever bm25 --retrieve-only "NEW10 满多少能用？"
+python -m pip install -e .
+python -m adaptive_rag --offline --retriever bm25 --retrieve-only "新客券 NEW10 满多少能用？"
 ```
 
-这条命令可直接查看 V1 候选，无需权重。网页和混合精排使用 [BGE-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) 与 [bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base)。将完整模型目录分别放在 `models/bge-small-zh-v1.5` 和 `models/bge-reranker-base`。仓库不分发权重。
+预期在 V1 知识库看到以下首条候选。后面的“实际证据”会列出满 99 减 10 等条款。
+
+```text
+1. bm25 13.3202 [coupons_2d68704d_00] 新客券 NEW10
+```
+
+### 准备网页与混合检索模型
+
+本地工作台和 Docker 都需要 [BGE-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5) 与 [bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base)。在仓库根目录执行以下命令，将两个模型下载到本机。已有完整目录时可跳过。仅使用 Docker 时，也可手动下载到相同路径，跳过 Python 环境安装。
+
+```powershell
+python -m pip install -e ".[dev,bge]"
+python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-small-zh-v1.5', local_dir='models/bge-small-zh-v1.5')"
+python -c "from huggingface_hub import snapshot_download; snapshot_download('BAAI/bge-reranker-base', local_dir='models/bge-reranker-base')"
+```
+
+离线模式使用本地检索、原文摘录和模拟业务工具。开启[在线问答](docs/usage.md)需要能访问配置模型的 OpenAI API 凭证，会发送问题和相关证据并可能产生费用。请只用模拟数据，勿将凭证提交到 Git。
 
 ### 本地工作台
 
@@ -169,6 +199,23 @@ docker compose -p rag-full -f compose.yaml -f compose.full.yaml up --build -d --
 
 完整模式中 PostgreSQL 保存会话、订单与回执，Qdrant 保存向量，Redis 用于候选缓存和限流。如何核对实际后端、重启与保留数据见[部署说明](docs/usage.md#docker-部署)。
 
+## 离线检查
+
+激活上述 Conda 环境，安装 Node.js 24，在仓库根目录执行。测试使用本地测试替身和临时数据库，不需要下载 BGE 或提供模型密钥。
+
+```powershell
+python -m pip install -e ".[dev]" "beautifulsoup4>=4.12,<5"
+python -m pip check
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest -q
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+```
+
+[GitHub Actions](https://github.com/Whisper1020/adaptive-rag/actions/workflows/ci.yml) 在推送到 main 或向 main 发起拉取请求时运行以上检查。依赖安装需要网络，测试阶段不执行真实模型实验。
+
 ## 项目目录
 
 ```text
@@ -187,7 +234,7 @@ docs/                 架构、演示、阶段报告及截图
 | 阅读目标 | 入口 |
 |---|---|
 | 体验与复现 | [六组演示](docs/demo.md) · [使用指南](docs/usage.md) · [评测说明](eval/README.md) |
-| 理解实现 | [系统架构](docs/architecture.md) · [分块导读](docs/chunking.md) · [技术交接](PROJECT_HANDOFF.md) |
+| 理解实现 | [系统架构](docs/architecture.md) · [分块导读](docs/chunking.md) · [技术设计](PROJECT_HANDOFF.md) |
 | 查看开发历程 | [路线图](docs/roadmap.md) · [基础 RAG](docs/phase1.md) · [混合检索](docs/phase2.md) · [自适应工作流](docs/phase3.md) · [业务工具](docs/phase4.md) · [工程化](docs/phase5.md) |
 | 复核实验 | [检索基线](docs/phase6.1.md) · [Dev 真实模型](docs/phase6.1-live.md) · [最终验收](docs/phase6.4.md) · [逐题分析](docs/phase6.4-cases.md) |
 
@@ -197,4 +244,4 @@ docs/                 架构、演示、阶段报告及截图
 
 ## 许可、参考与致谢
 
-感谢 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 提供技术路线和示例。本项目参考并改写了部分解析与检索逻辑，复用 39 篇政策和历史回归题，独立组织应用、工作流、业务确认和证据评测。详见 [NOTICE](NOTICE.md) 与[上游 MIT 许可](knowledge/LICENSE)。本仓库自建部分尚未单独声明开源许可。
+感谢 [JEen-wang/Adaptive-rag](https://github.com/JEen-wang/Adaptive-rag) 提供技术路线和示例。本项目参考并改写了部分解析与检索逻辑，复用 39 篇政策和历史回归题，独立组织应用、工作流、业务确认和证据评测。详见 [NOTICE](NOTICE.md) 与[上游 MIT 许可](knowledge/LICENSE)。本项目自建部分采用 [MIT 许可](LICENSE)。

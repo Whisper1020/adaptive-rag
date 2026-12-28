@@ -4,7 +4,7 @@
 
 ## 补充评测离线复核
 
-[最终报告](../docs/resume-evaluation.md) · [冻结协议](results/resume_eval/protocol.json) · [意图数据](datasets/intent_independent/cases.jsonl) · [匿名评分约定](reviews/resume-rubric.md)
+[最终报告](../docs/supplementary-evaluation.md) · [冻结协议](results/resume_eval/protocol.json) · [意图数据](datasets/intent_independent/cases.jsonl) · [匿名评分约定](reviews/resume-rubric.md)
 
 在仓库根目录使用 adaptive-rag-dev 环境执行。以下命令只校验清单和读取已保存的预测、回答与评语，不重新分类、生成或调用云模型。
 

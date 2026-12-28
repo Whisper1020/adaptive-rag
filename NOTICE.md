@@ -14,7 +14,7 @@ Phase 4 参考同一版本 `app/tools/`、`app/repositories/`、`app/services/se
 
 Phase 5 参考同一版本的 `app/asgi.py`、`app/api/`、`app/services/container.py`、`app/services/chat_service.py`、`app/memory/`、`app/infra/` 和 `app/observability/` 的分层及工程方向。在本仓库独立实现 FastAPI、React 工作台、核验后分段输出、摘要检查点、确认回执、双模式部署与监控。向量对照沿用上游 65 题，保存本地测得的排名和耗时，见 [Phase 5 报告](docs/phase5.md)。
 
-以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。两个知识库中的 LICENSE 保留 JEen-wang 的原始署名及许可文本。本项目自建部分尚未另行指定开源许可。
+以上复用材料随附[原始 MIT 许可与版权声明](knowledge/LICENSE)。本仓库不分发模型权重、第三方解析工具或密钥。两个知识库中的 LICENSE 保留 JEen-wang 的原始署名及许可文本。本项目自建代码及文档采用 [MIT 许可](LICENSE)，署名 Whisper1020。复用部分保留上游版权声明。
 
 Phase 6.1 将上述固定提交的 39 篇原始文档原样复制到 [knowledge_expanded](knowledge_expanded)，保留[上游许可](knowledge_expanded/LICENSE)。[历史回归题](eval/datasets/regression/rag_eval.jsonl) 来自同一提交的 eval/dataset/rag_eval.jsonl，原始许可见[版权声明](knowledge/LICENSE)。历史探针沿用或改写部分旧问题，仅作回归。上述文件和原始条款的规范化摘录均按原 MIT 许可保留来源。
 
